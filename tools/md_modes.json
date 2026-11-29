@@ -1,0 +1,714 @@
+{
+ "_doc": "Memorial dungeons whose modes share one instance map. Read by build_mob_spawns.py after md_spawns.py. For each MD (name as the script spawns it) list its modes: ids = the monsters of that mode only (added even if the script reader missed them); rest = the monsters no other mode claims; also = shared monsters added to this mode; stats = values the script sets in this mode (monster id -> fields), shown as a separate monster entry. Taken by hand from the server's npc/instances scripts. dmgRate = share of damage taken from NPC_RELIEVE_ON cast by the script (level n: takes 100 - min(10n, 99) %). levels = choices the player makes inside the MD (monster id -> list of {label, stats, pct}); pct = % added to the monster's own value, as the script does.",
+ "modes": {
+  "Old Glast Heim": {
+   "Old Glast Heim": {
+    "rest": true
+   },
+   "Old Glast Heim (Nightmare)": {
+    "ids": [
+     3139,
+     3140,
+     3141,
+     3142,
+     3143,
+     3144,
+     3145,
+     3146,
+     3147,
+     3148,
+     3149,
+     3150,
+     3151
+    ]
+   }
+  },
+  "Hidden Flower Garden": {
+   "Hidden Flower Garden": {
+    "rest": true
+   },
+   "Security Area 1": {
+    "ids": [
+     20620,
+     20622,
+     20624,
+     20626
+    ]
+   },
+   "Security Area 2": {
+    "ids": [
+     20621,
+     20623,
+     20625,
+     20627
+    ]
+   }
+  },
+  "Water Garden": {
+   "Water Garden": {
+    "ids": [
+     20677,
+     20669,
+     20622,
+     20665,
+     20667,
+     20671,
+     20674,
+     20673,
+     20676
+    ]
+   },
+   "Water Garden Hard": {
+    "ids": [
+     20678,
+     20670,
+     20632,
+     20666,
+     20668,
+     20672,
+     20675,
+     20673,
+     20676
+    ]
+   }
+  },
+  "Villa of Deception": {
+   "Villa of Deception": {
+    "ids": [
+     21318,
+     21319,
+     21316,
+     21317,
+     20846
+    ],
+    "stats": {
+     "21318": {
+      "dmgRate": 0.1
+     },
+     "21319": {
+      "dmgRate": 0.1
+     },
+     "21316": {
+      "dmgRate": 0.9
+     }
+    }
+   },
+   "Villa of Deception Advanced": {
+    "ids": [
+     21377,
+     21378,
+     21360,
+     21361,
+     20846,
+     21319
+    ],
+    "stats": {
+     "21377": {
+      "dmgRate": 0.01
+     },
+     "21378": {
+      "dmgRate": 0.01
+     },
+     "21319": {
+      "dmgRate": 0.01
+     },
+     "21360": {
+      "dmgRate": 0.9
+     }
+    }
+   }
+  },
+  "Glastheim Fall": {
+   "Glastheim Fall": {
+    "rest": true,
+    "also": [
+     20388
+    ]
+   },
+   "Glastheim Purification": {
+    "ids": [
+     20392,
+     20388,
+     20390,
+     20394,
+     20386
+    ]
+   },
+   "Glastheim Purification Hard": {
+    "ids": [
+     20392,
+     20389,
+     20391,
+     20394,
+     20387
+    ]
+   }
+  },
+  "Bagot Laboratory": {
+   "Bagot Laboratory": {
+    "ids": [
+     21532
+    ]
+   },
+   "Simulation Battle": {
+    "ids": [
+     21533
+    ]
+   }
+  },
+  "Immortal": {
+   "Immortal": {
+    "rest": true,
+    "stats": {
+     "21981": {
+      "def": 527,
+      "mdef": 286,
+      "res": 250,
+      "mres": 250
+     }
+    }
+   },
+   "Immortal (Hard)": {
+    "rest": true,
+    "stats": {
+     "21981": {
+      "def": 700,
+      "mdef": 400,
+      "res": 400,
+      "mres": 400
+     }
+    }
+   }
+  },
+  "Old Glast Heim (Challenge Mode)": {
+   "Old Glast Heim (Challenge Mode)": {
+    "rest": true,
+    "levels": {
+     "20572": [
+      {
+       "label": "ระดับ 1",
+       "stats": {
+        "hp": 600000000
+       }
+      },
+      {
+       "label": "ระดับ 2",
+       "stats": {
+        "hp": 750000000
+       }
+      },
+      {
+       "label": "ระดับ 3",
+       "stats": {
+        "hp": 900000000
+       }
+      },
+      {
+       "label": "ระดับ 4",
+       "stats": {
+        "hp": 1050000000
+       }
+      },
+      {
+       "label": "ระดับ 5",
+       "stats": {
+        "hp": 1200000000
+       }
+      },
+      {
+       "label": "ระดับ 6",
+       "stats": {
+        "hp": 1350000000
+       }
+      },
+      {
+       "label": "ระดับ 7",
+       "stats": {
+        "hp": 1500000000
+       }
+      },
+      {
+       "label": "ระดับ 8",
+       "stats": {
+        "hp": 1650000000
+       }
+      },
+      {
+       "label": "ระดับ 9",
+       "stats": {
+        "hp": 1800000000
+       }
+      },
+      {
+       "label": "ระดับ 10",
+       "stats": {
+        "hp": 2000000000
+       }
+      }
+     ],
+     "20573": [
+      {
+       "label": "ระดับ 1",
+       "stats": {
+        "hp": 600000000
+       }
+      },
+      {
+       "label": "ระดับ 2",
+       "stats": {
+        "hp": 750000000
+       }
+      },
+      {
+       "label": "ระดับ 3",
+       "stats": {
+        "hp": 900000000
+       }
+      },
+      {
+       "label": "ระดับ 4",
+       "stats": {
+        "hp": 1050000000
+       }
+      },
+      {
+       "label": "ระดับ 5",
+       "stats": {
+        "hp": 1200000000
+       }
+      },
+      {
+       "label": "ระดับ 6",
+       "stats": {
+        "hp": 1350000000
+       }
+      },
+      {
+       "label": "ระดับ 7",
+       "stats": {
+        "hp": 1500000000
+       }
+      },
+      {
+       "label": "ระดับ 8",
+       "stats": {
+        "hp": 1650000000
+       }
+      },
+      {
+       "label": "ระดับ 9",
+       "stats": {
+        "hp": 1800000000
+       }
+      },
+      {
+       "label": "ระดับ 10",
+       "stats": {
+        "hp": 2000000000
+       }
+      }
+     ]
+    }
+   }
+  },
+  "Airship Destruction": {
+   "Airship Destruction (Economy)": {
+    "rest": true,
+    "also": [
+     20633,
+     20639,
+     20641,
+     20631,
+     20342
+    ],
+    "stats": {
+     "20633": {
+      "hp": 2500000,
+      "dmgRate": 0.9
+     },
+     "20639": {
+      "hp": 2500000,
+      "dmgRate": 0.9
+     },
+     "20641": {
+      "hp": 2500000,
+      "dmgRate": 0.9
+     },
+     "20631": {
+      "hp": 2500000,
+      "dmgRate": 0.9
+     },
+     "20342": {
+      "hp": 2500000,
+      "dmgRate": 0.1
+     },
+     "21531": {
+      "res": 0,
+      "mres": 0,
+      "dmgRate": 0.9
+     }
+    }
+   },
+   "Airship Destruction (Business)": {
+    "rest": true,
+    "also": [
+     20633,
+     20639,
+     20641,
+     20631,
+     20342
+    ],
+    "stats": {
+     "20633": {
+      "hp": 4000000,
+      "dmgRate": 0.9
+     },
+     "20639": {
+      "hp": 4000000,
+      "dmgRate": 0.9
+     },
+     "20641": {
+      "hp": 4000000,
+      "dmgRate": 0.9
+     },
+     "20631": {
+      "hp": 4000000,
+      "dmgRate": 0.9
+     },
+     "20342": {
+      "hp": 4000000,
+      "dmgRate": 0.1
+     },
+     "21531": {
+      "res": 100,
+      "mres": 100,
+      "dmgRate": 0.5
+     }
+    }
+   },
+   "Airship Destruction (First Class)": {
+    "rest": true,
+    "also": [
+     20633,
+     20639,
+     20641,
+     20631,
+     20342
+    ],
+    "stats": {
+     "20633": {
+      "hp": 5000000,
+      "dmgRate": 0.9
+     },
+     "20639": {
+      "hp": 5000000,
+      "dmgRate": 0.9
+     },
+     "20641": {
+      "hp": 5000000,
+      "dmgRate": 0.9
+     },
+     "20631": {
+      "hp": 5000000,
+      "dmgRate": 0.9
+     },
+     "20342": {
+      "hp": 5000000,
+      "dmgRate": 0.1
+     },
+     "21531": {
+      "res": 200,
+      "mres": 200,
+      "dmgRate": 0.2
+     }
+    }
+   }
+  },
+  "Constellation Tower": {
+   "Constellation Tower": {
+    "rest": true,
+    "levels": {
+     "20994": [
+      {
+       "label": "ชั้น 50 · ระดับ 1 (Easy)",
+       "pct": {
+        "hp": 15,
+        "res": 50,
+        "mres": 50
+       },
+       "stats": {
+        "dmgRate": 0.15
+       }
+      },
+      {
+       "label": "ชั้น 50 · ระดับ 2 (Normal)",
+       "pct": {
+        "hp": 30,
+        "res": 100,
+        "mres": 100
+       },
+       "stats": {
+        "dmgRate": 0.15
+       }
+      },
+      {
+       "label": "ชั้น 50 · ระดับ 3 (Hard)",
+       "pct": {
+        "hp": 45,
+        "res": 150,
+        "mres": 150
+       },
+       "stats": {
+        "dmgRate": 0.15
+       }
+      },
+      {
+       "label": "ชั้น 50 · ระดับ 4",
+       "pct": {
+        "hp": 60,
+        "res": 200,
+        "mres": 200
+       },
+       "stats": {
+        "dmgRate": 0.15
+       }
+      },
+      {
+       "label": "ชั้น 50 · ระดับ 5 (Insane)",
+       "pct": {
+        "hp": 75,
+        "res": 250,
+        "mres": 250
+       },
+       "stats": {
+        "dmgRate": 0.15
+       }
+      },
+      {
+       "label": "ชั้น 75 · ระดับ 1 (Easy)",
+       "pct": {
+        "hp": 15,
+        "res": 50,
+        "mres": 50
+       },
+       "stats": {
+        "dmgRate": 0.03
+       }
+      },
+      {
+       "label": "ชั้น 75 · ระดับ 2 (Normal)",
+       "pct": {
+        "hp": 30,
+        "res": 100,
+        "mres": 100
+       },
+       "stats": {
+        "dmgRate": 0.03
+       }
+      },
+      {
+       "label": "ชั้น 75 · ระดับ 3 (Hard)",
+       "pct": {
+        "hp": 45,
+        "res": 150,
+        "mres": 150
+       },
+       "stats": {
+        "dmgRate": 0.03
+       }
+      },
+      {
+       "label": "ชั้น 75 · ระดับ 4",
+       "pct": {
+        "hp": 60,
+        "res": 200,
+        "mres": 200
+       },
+       "stats": {
+        "dmgRate": 0.03
+       }
+      },
+      {
+       "label": "ชั้น 75 · ระดับ 5 (Insane)",
+       "pct": {
+        "hp": 75,
+        "res": 250,
+        "mres": 250
+       },
+       "stats": {
+        "dmgRate": 0.03
+       }
+      }
+     ]
+    },
+    "levelSpec": [
+     {
+      "ids": [
+       20998,
+       20999,
+       21000,
+       21001,
+       21002,
+       21003,
+       21004,
+       21005,
+       21006,
+       21007,
+       21008,
+       21009,
+       21010,
+       21011,
+       21012,
+       21013,
+       21014,
+       21015,
+       21016,
+       21017,
+       21018,
+       21019,
+       21020,
+       21021,
+       21022,
+       21023,
+       21024,
+       21025,
+       21026,
+       21027,
+       21028,
+       21029,
+       21030,
+       21031,
+       21032,
+       21033,
+       21034,
+       21035,
+       21036,
+       21037,
+       21038,
+       21039,
+       21040,
+       21041,
+       21042,
+       21043,
+       21044,
+       21045,
+       21046,
+       21047
+      ],
+      "range": [
+       1,
+       99
+      ],
+      "label": "ชั้น {L}",
+      "hp": [
+       5000,
+       10
+      ],
+      "add": {
+       "def": [
+        100,
+        15
+       ],
+       "mdef": [
+        100,
+        15
+       ]
+      },
+      "dmgTakenStep": 10,
+      "_doc": "better_Monster() in npc/instances/ConstellationTower/instance_re.txt: HP = server HP 5000 x (10 + floor), DEF/MDEF + 100 + 15 x floor, takes 100 - (floor / 10) x 10 % damage. Floor bosses (MVP) are not scaled (muhro wiki: not affected by the floor modifier): Divine Pride values."
+     }
+    ]
+   }
+  }
+ },
+ "server_keep_hp": {
+  "_doc": "monsters whose HP the server scripts multiply per floor (Constellation Tower better_Monster / Con_mvp_Monster): build_mob_db_import.py leaves their HP as the server has it",
+  "ids": [
+   20998,
+   20999,
+   21000,
+   21001,
+   21002,
+   21003,
+   21004,
+   21005,
+   21006,
+   21007,
+   21008,
+   21009,
+   21010,
+   21011,
+   21012,
+   21013,
+   21014,
+   21015,
+   21016,
+   21017,
+   21018,
+   21019,
+   21020,
+   21021,
+   21022,
+   21023,
+   21024,
+   21025,
+   21026,
+   21027,
+   21028,
+   21029,
+   21030,
+   21031,
+   21032,
+   21033,
+   21034,
+   21035,
+   21036,
+   21037,
+   21038,
+   21039,
+   21040,
+   21041,
+   21042,
+   21043,
+   21044,
+   21045,
+   21046,
+   21047,
+   21325,
+   21326,
+   21327,
+   21328,
+   21329,
+   21330,
+   21331,
+   21332,
+   21333,
+   21334,
+   21335,
+   21336,
+   21337,
+   21338,
+   21339,
+   21340,
+   21341,
+   21342,
+   21343,
+   21344,
+   21345,
+   21346,
+   21347,
+   21348,
+   21349,
+   21350,
+   21351,
+   21352,
+   21353,
+   21354,
+   21355,
+   21356,
+   21357,
+   21358,
+   21359
+  ]
+ }
+}

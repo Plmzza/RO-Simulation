@@ -6,7 +6,7 @@ import os, re
 
 FIX_NAMES = {'Villaof Deception': 'Villa of Deception', 'Last room': 'Last Room', 'Werner Laboratory central room#1': 'Werner Laboratory Central Room',
              'Nydhoggs Nest': "Nidhoggur's Nest", 'Orcs Memory': "Orc's Memory", 'Ritual Of Blessing': 'Ritual of Blessing', 'Room Of Consciousness': 'Room of Consciousness'}
-CALL = re.compile(r'\b(?:area)?monster\s*\(?\s*(.*?);', re.S)
+CALL = re.compile(r'\b(area)?monster\s*(\(?)\s*(.*?);', re.S)
 STR = re.compile(r'"(?:[^"\\]|\\.)*"')
 
 
@@ -53,7 +53,7 @@ def md_spawns(root, files, mobs):
         found = []
         for m in re.finditer(rf'(?:setarray\s+{v}(?:\[\d+\])?\s*,|set\s+{v}(?:\[\d+\])?\s*,|{v}(?:\[\d+\])?\s*=(?!=))([^;]*);', text):
             for t in split_args(m.group(1)):
-                found += [x for x in ids_of(t, '') if x] if (t.isdigit() or t.startswith('"')) else []
+                found += [x for x in ids_of(t, '') if x] if (t.isdigit() or t.startswith('"') or '?' in t) else []   # number, aegis name or a ternary of them
         return found
     map_md = {}                 # instance map -> instance name (db/re + db/import instance_db.yml), for files with several instances
     for y in ('db/re/instance_db.yml', 'db/import/instance_db.yml'):
@@ -78,8 +78,11 @@ def md_spawns(root, files, mobs):
         multi = len(set(re.findall(r'\.@md_name\$\s*=\s*"([^"]+)"', text))) > 1     # several instances in one file: split them by map
         cnt = out.setdefault(name, {})
         for m in CALL.finditer(text):
-            a = split_args(m.group(1))
-            si = next((i for i, x in enumerate(a) if STR.fullmatch(x)), None)    # the monster's display name
+            body = m.group(3).strip()
+            if m.group(2) and body.endswith(')'):          # function form: .@gid = monster(...)
+                body = body[:-1]
+            a = split_args(body)
+            si = 5 if m.group(1) else 3                     # name argument: monster map,x,y,name,id,n / areamonster map,x1,y1,x2,y2,name,id,n
             if si is None or si + 1 >= len(a):
                 continue
             n = int(a[si + 2]) if si + 2 < len(a) and a[si + 2].isdigit() else 1

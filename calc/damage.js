@@ -450,7 +450,7 @@ export function calculateDamage(db, build, opt) {
       cardfix = trunc(cardfix * (100 + bonusOf(T, 'bAddSize', sizeKey, 'Size_All')) / 100);
       for (const g of mob.raceGroups || []) if (T['bAddRace2:RC2_' + g]) cardfix = trunc(cardfix * (100 + T['bAddRace2:RC2_' + g]) / 100);
       cardfix = trunc(cardfix * (100 + bonusOf(T, 'bAddClass', classKey, 'Class_All')) / 100);
-      if (T['bAddDamageClass:' + opt.mobId]) cardfix = trunc(cardfix * (100 + T['bAddDamageClass:' + opt.mobId]) / 100);   // this monster (add_dmg)
+      if (T['bAddDamageClass:' + (mobBase.base || opt.mobId)]) cardfix = trunc(cardfix * (100 + T['bAddDamageClass:' + (mobBase.base || opt.mobId)]) / 100);   // this monster (add_dmg)
     }
     const atkRate = eq.status.atkRate || 0;
     // battle_calc_attack_masteries (renewal): skill masteries + status changes counted as mastery
@@ -699,7 +699,7 @@ export function calculateDamage(db, build, opt) {
     const tsc = mob.debuffActive || {};
     const debuffFix = (tsc.SC_MAGIC_POISON ? 50 : 0) + ({ Fire: tsc.SC_CLIMAX_BLOOM ? 100 : 0, Earth: tsc.SC_CLIMAX_EARTH ? 100 : 0,
       Water: tsc.SC_MISTYFROST ? 15 : 0, Poison: tsc.SC_CLOUD_POISON ? 5 * (tsc.SC_CLOUD_POISON.val1 || 0) : 0 }[element] || 0);
-    const mrace2 = (mob.raceGroups || []).reduce((acc, g) => acc + (T['bMagicAddRace2:RC2_' + g] || 0), 0) + (T['bAddMagicDamageClass:' + opt.mobId] || 0);
+    const mrace2 = (mob.raceGroups || []).reduce((acc, g) => acc + (T['bMagicAddRace2:RC2_' + g] || 0), 0) + (T['bAddMagicDamageClass:' + (mobBase.base || opt.mobId)] || 0);
     const applyRe = (d, fix) => d - trunc(d * (100 - Math.max(0, 100 + fix)) / 100);
     const one = (m) => {
       let d = m;
@@ -939,7 +939,7 @@ export function calculateDefense(db, build, opt) {
   return { mob: mobBase, mobStatus: mob, hitRate, perfectDodge: pd, flee, land: Math.round(land * 10000) / 100,
     dodge: Math.round((1 - land) * 10000) / 100, min, max, avg, isLong, attackDelay: delay,
     dpsTaken: avg * land * 1000 / delay, hitsToDie, blocks, reflect, mobSkill: mobSkillInfo,
-    mobSkills: (db.mobskills?.[opt.mobId] || []).filter((m) => m.attack), secondsToDie: land > 0 ? Math.round(hitsToDie / land * delay) / 1000 : null,
+    mobSkills: (db.mobskills?.[mobBase.base || opt.mobId] || []).filter((m) => m.attack), secondsToDie: land > 0 ? Math.round(hitsToDie / land * delay) / 1000 : null,
     steps };
 }
 

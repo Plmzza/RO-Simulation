@@ -48,6 +48,36 @@ from md_spawns import md_spawns
 mobdb = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'mobs.json'), encoding='utf-8'))
 md = md_spawns(root, list(dict.fromkeys(files)), mobdb)
 zcfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'zones.json'), encoding='utf-8'))
+# modes of one memorial dungeon (tools/md_modes.json): split its monsters; a mode that changes a monster's values
+# gets its own monster entry (id 90000000 + id * 10 + mode number) listed in out['variants']
+variants = {}
+mcfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'md_modes.json'), encoding='utf-8'))['modes']
+for mdname, modes in mcfg.items():
+    if mdname not in md:
+        print('!! md_modes: no memorial dungeon', mdname)
+        continue
+    cnt = md.pop(mdname)
+    claimed = {str(i) for m in modes.values() for i in m.get('ids', [])}
+    for k, (mode, m) in enumerate(modes.items()):
+        ids = [str(i) for i in m.get('ids', [])] + [str(i) for i in m.get('also', [])]
+        if m.get('rest'):
+            ids += [i for i in cnt if i not in claimed]
+        out_cnt = {}
+        for i in dict.fromkeys(ids):
+            if i not in mobdb:
+                print('!! md_modes: unknown monster', i, 'in', mode)
+                continue
+            sid = i
+            spec = next((x for x in m.get('levelSpec', []) if int(i) in x['ids']), None)
+            if str(i) in (m.get('stats') or {}) or str(i) in (m.get('levels') or {}) or spec:
+                sid = str(90000000 + int(i) * 10 + k)
+                variants[sid] = {'base': int(i), 'mode': mode, 'stats': (m.get('stats') or {}).get(str(i), {})}
+                if str(i) in (m.get('levels') or {}):
+                    variants[sid]['levels'] = m['levels'][str(i)]
+                if spec:
+                    variants[sid]['levelSpec'] = {k: x for k, x in spec.items() if k not in ('ids', '_doc')}
+            out_cnt[sid] = cnt.get(i, 1)
+        md[mode] = out_cnt
 normal = set(mobs)                               # monsters with a field / dungeon spawn line
 for name, cnt in md.items():                     # memorial dungeons: one pseudo map per instance
     if name in zcfg.get('md_drop', []):
@@ -68,6 +98,6 @@ zones = {}
 for mp in area_n:
     z = [None, mp[3:], 'memorial'] if mp.startswith('md:') else next((z for z in zr if mp.startswith(z[0])), None)
     zones[mp] = [z[1], z[2]] if z else [maps[mp].replace('_', ' ').title(), 'other']
-out = {'zones': zones, 'mobs': {k: sorted(v.items(), key=lambda x: -x[1]) for k, v in mobs.items()}, 'maps': maps}
+out = {'zones': zones, 'mobs': {k: sorted(v.items(), key=lambda x: -x[1]) for k, v in mobs.items()}, 'maps': maps, 'variants': variants}
 json.dump(out, open(out_p, 'w', encoding='utf-8'), separators=(',', ':'))
 print('files', len(files), '| monsters that spawn', len(mobs), '| maps', len(maps))

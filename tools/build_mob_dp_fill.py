@@ -57,10 +57,20 @@ def stub(s, d):
 
 
 fill, pick, diff, why = {}, [], [], {'no spawn': 0, 'other map': 0, '1 damage': 0, 'no Divine Pride data': 0}
-cands = sorted({int(i) for i in spawn['mobs']})
+VAR = spawn.get('variants') or {}             # memorial dungeon mode entries (build_mob_spawns.py): checked through their base monster
+own = {}                                      # monster -> its own spawn maps / its mode entries
+for k, lst in spawn['mobs'].items():
+    base = VAR[k]['base'] if k in VAR else int(k)
+    o = own.setdefault(base, {'maps': [], 'vars': [], 'self': False})
+    o['maps'] += [mp for mp, _ in lst]
+    if k in VAR:
+        o['vars'].append(int(k))
+    else:
+        o['self'] = True
+cands = sorted(own)
 for mid in cands:
     s = mobs.get(str(mid)) or {'name': NAMES.get(mid, str(mid)), 'hp': 0, 'lv': 0, **{k: 0 for k in STATS}}   # not in the server mob_db
-    maps = [mp for mp, _ in spawn['mobs'].get(str(mid), [])]
+    maps = own[mid]['maps']
     if not maps:
         why['no spawn'] += 1; continue
     if not any(spawn['zones'][mp][1] in ('field', 'dungeon', 'memorial') for mp in maps):
@@ -74,7 +84,8 @@ for mid in cands:
     if (s.get('dp') and not s.get('server')) or stub(s, d):        # stub (or filled whole on an earlier run)
         name = NAMES.get(mid) or s['name']
         fill[str(mid)] = {
-            'name': name, 'aegis': s.get('aegis') or d['sprite'], **{k: d[k] for k in ('lv', 'hp', 'atk', 'atk2', 'matk', 'matk2', 'def', 'mdef', 'res', 'mres', *STATS, 'size', 'race', 'ele', 'eleLv', 'range', 'adelay')},
+            'name': name, 'aegis': s.get('aegis') or d['sprite'], 'atk': min(65535, (d['atk'] + d['atk2']) // 2), 'atk2': min(65535, (d['matk'] + d['matk2']) // 2),   # renewal mob_db: Attack = ATK, Attack2 = MATK (middle of Divine Pride's ranges)
+            **{k: d[k] for k in ('lv', 'hp', 'def', 'mdef', 'res', 'mres', *STATS, 'size', 'race', 'ele', 'eleLv', 'range', 'adelay')},
             'class': 'Boss' if d['type'] in ('MVP', 'Boss') else 'Normal', 'mvp': d['type'] == 'MVP', 'raceGroups': s.get('raceGroups') or [],
             'amotion': 0, 'ignore': sorted(ign), **({'dmgRate': d['dmgRate']} if 'dmgRate' in d else {}), 'full': True,
         }
@@ -85,7 +96,7 @@ for mid in cands:
             diff.append([mid, s['name'], k, srv[k], d[k]])
         if ch:
             fill[str(mid)] = ch
-    pick.append(mid)
+    pick += ([mid] if own[mid]['self'] else []) + own[mid]['vars']
 json.dump(fill, open(os.path.join(here, 'mob_dp_fill.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump(pick, open(os.path.join(data, 'mobpick.json'), 'w', encoding='utf-8'), separators=(',', ':'))
 if len(sys.argv) > 1:
