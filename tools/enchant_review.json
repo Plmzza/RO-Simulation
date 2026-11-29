@@ -1,0 +1,1077 @@
+{
+ "note": "from enchant-slot-review.csv reviewed by the user; replaces the systems named in drop. slot keys = card index (game slot 4 = 3). limits = max count per item",
+ "src": "enchant-slot-review.csv (ผู้ใช้ตรวจแล้ว)",
+ "drop": [
+  "Academy (Almond)",
+  "Eden weapons (Thorn)"
+ ],
+ "entries": [
+  {
+   "name": "Bio4 (Sorcerer)",
+   "drop": [
+    "Bio4 (Sorcerer)"
+   ],
+   "targets": [
+    1290,
+    1291,
+    1392,
+    1393,
+    1435,
+    1490,
+    1584,
+    1659,
+    13069,
+    13070,
+    16017,
+    18109,
+    18110,
+    18111,
+    2160,
+    2161,
+    2162,
+    2582,
+    2892,
+    15044,
+    18570
+   ],
+   "slots": {
+    "3": [
+     "AGI+1",
+     "AGI+2",
+     "AGI+3",
+     "STR+1",
+     "STR+2",
+     "STR+3",
+     "VIT+1",
+     "VIT+2",
+     "VIT+3",
+     "INT+1",
+     "INT+2",
+     "INT+3",
+     "DEX+1",
+     "DEX+2",
+     "DEX+3",
+     "LUK+1",
+     "LUK+2",
+     "LUK+3",
+     "Fighting Spirit 1Lv",
+     "Fighting Spirit 2Lv",
+     "Fighting Spirit 3Lv",
+     "Sharp 1Lv",
+     "Sharp 2Lv",
+     "Sharp 3Lv",
+     "Expert Archer 1Lv",
+     "Expert Archer 2Lv",
+     "Expert Archer 3Lv",
+     "Spell 1Lv",
+     "Spell 2Lv",
+     "Spell 3Lv",
+     "ASPD+1",
+     "DEF+3",
+     "DEF+6",
+     "DEF+9",
+     "DEF+12",
+     "MDEF+2",
+     "MDEF+4",
+     "MDEF+6",
+     "MDEF+8",
+     "MDEF+10",
+     "HP+100",
+     "HP+200",
+     "HP+300",
+     "SP+50",
+     "FLEE+1",
+     "FLEE+3",
+     "FLEE+6"
+    ],
+    "2": [
+     "AGI+1",
+     "AGI+2",
+     "AGI+3",
+     "STR+1",
+     "STR+2",
+     "STR+3",
+     "VIT+1",
+     "VIT+2",
+     "VIT+3",
+     "INT+1",
+     "INT+2",
+     "INT+3",
+     "DEX+1",
+     "DEX+2",
+     "DEX+3",
+     "LUK+1",
+     "LUK+2",
+     "LUK+3",
+     "Fighting Spirit 1Lv",
+     "Fighting Spirit 2Lv",
+     "Fighting Spirit 3Lv",
+     "Sharp 1Lv",
+     "Sharp 2Lv",
+     "Sharp 3Lv",
+     "Expert Archer 1Lv",
+     "Expert Archer 2Lv",
+     "Expert Archer 3Lv",
+     "Spell 1Lv",
+     "Spell 2Lv",
+     "Spell 3Lv",
+     "ASPD+1",
+     "DEF+3",
+     "DEF+6",
+     "DEF+9",
+     "DEF+12",
+     "MDEF+2",
+     "MDEF+4",
+     "MDEF+6",
+     "MDEF+8",
+     "MDEF+10",
+     "HP+100",
+     "HP+200",
+     "HP+300",
+     "SP+50",
+     "FLEE+1",
+     "FLEE+3",
+     "FLEE+6"
+    ]
+   }
+  },
+  {
+   "name": "Dewata (Gatti)",
+   "drop": [
+    "Dewata (Gatti)"
+   ],
+   "targets": [
+    13067
+   ],
+   "slots": {
+    "3": [
+     "AGI+1",
+     "AGI+2",
+     "AGI+3",
+     "AGI+4",
+     "AGI+5",
+     "DEF+3",
+     "DEF+6",
+     "DEF+9",
+     "DEF+12",
+     "DEX+1",
+     "DEX+2",
+     "DEX+3",
+     "DEX+4",
+     "DEX+5",
+     "INT+1",
+     "INT+2",
+     "INT+3",
+     "INT+4",
+     "INT+5",
+     "LUK+1",
+     "LUK+2",
+     "LUK+3",
+     "LUK+4",
+     "LUK+5",
+     "MATK+2%",
+     "MATK+3%",
+     "HP+100",
+     "HP+200",
+     "HP+300",
+     "HP+400",
+     "HP+500",
+     "SP+50",
+     "SP+100",
+     "SP+150",
+     "MDEF+2",
+     "MDEF+4",
+     "MDEF+6",
+     "MDEF+8",
+     "MDEF+10",
+     "STR+1",
+     "STR+2",
+     "STR+3",
+     "STR+4",
+     "STR+5",
+     "VIT+1",
+     "VIT+2",
+     "VIT+3",
+     "VIT+4",
+     "VIT+5",
+     "CRI+5",
+     "CRI+7",
+     "ATK+2%",
+     "ATK+3%",
+     "FLEE+6",
+     "FLEE+12"
+    ],
+    "2": [
+     "AGI+1",
+     "AGI+2",
+     "AGI+3",
+     "AGI+4",
+     "AGI+5",
+     "DEF+3",
+     "DEF+6",
+     "DEF+9",
+     "DEF+12",
+     "DEX+1",
+     "DEX+2",
+     "DEX+3",
+     "DEX+4",
+     "DEX+5",
+     "INT+1",
+     "INT+2",
+     "INT+3",
+     "INT+4",
+     "INT+5",
+     "LUK+1",
+     "LUK+2",
+     "LUK+3",
+     "LUK+4",
+     "LUK+5",
+     "MATK+2%",
+     "MATK+3%",
+     "HP+100",
+     "HP+200",
+     "HP+300",
+     "HP+400",
+     "HP+500",
+     "SP+50",
+     "SP+100",
+     "SP+150",
+     "MDEF+2",
+     "MDEF+4",
+     "MDEF+6",
+     "MDEF+8",
+     "MDEF+10",
+     "STR+1",
+     "STR+2",
+     "STR+3",
+     "STR+4",
+     "STR+5",
+     "VIT+1",
+     "VIT+2",
+     "VIT+3",
+     "VIT+4",
+     "VIT+5",
+     "CRI+5",
+     "CRI+7",
+     "ATK+2%",
+     "ATK+3%",
+     "FLEE+6",
+     "FLEE+12"
+    ]
+   }
+  },
+  {
+   "name": "El Dicastes",
+   "drop": [
+    "El Dicastes"
+   ],
+   "targets": [
+    2463,
+    2564,
+    2843,
+    2844
+   ],
+   "slots": {
+    "3": [
+     "ATK+2%",
+     "ATK+3%",
+     "MATK+1%",
+     "MATK+2%",
+     "CRI+5",
+     "CRI+7",
+     "FLEE+6",
+     "FLEE+12",
+     "AGI+1",
+     "AGI+2",
+     "DEX+1",
+     "DEX+2",
+     "INT+1",
+     "INT+2"
+    ],
+    "2": [
+     "ATK+2%",
+     "ATK+3%",
+     "MATK+1%",
+     "MATK+2%",
+     "CRI+5",
+     "CRI+7",
+     "FLEE+6",
+     "FLEE+12",
+     "AGI+1",
+     "AGI+2",
+     "DEX+1",
+     "DEX+2",
+     "INT+1",
+     "INT+2"
+    ],
+    "1": [
+     "ATK+2%",
+     "ATK+3%",
+     "MATK+1%",
+     "MATK+2%",
+     "CRI+5",
+     "CRI+7",
+     "FLEE+6",
+     "FLEE+12",
+     "AGI+1",
+     "AGI+2",
+     "DEX+1",
+     "DEX+2",
+     "INT+1",
+     "INT+2"
+    ],
+    "0": [
+     "ATK+2%",
+     "ATK+3%",
+     "MATK+1%",
+     "MATK+2%",
+     "CRI+5",
+     "CRI+7",
+     "FLEE+6",
+     "FLEE+12",
+     "AGI+1",
+     "AGI+2",
+     "DEX+1",
+     "DEX+2",
+     "INT+1",
+     "INT+2"
+    ]
+   }
+  },
+  {
+   "name": "Ep16.1 (Dylan)",
+   "drop": [
+    "Ep16.1 (Dylan)"
+   ],
+   "targets": [
+    15146,
+    15147
+   ],
+   "slots": {
+    "3": [
+     "Rune of Strength Lv 1",
+     "Rune of Strength Lv 2",
+     "Rune of Strength Lv 3",
+     "Rune of Agility Lv 1",
+     "Rune of Agility Lv 2",
+     "Rune of Agility Lv 3",
+     "Rune of Vitality Lv 1",
+     "Rune of Vitality Lv 2",
+     "Rune of Vitality Lv 3",
+     "Rune of Intelligence Lv 1",
+     "Rune of Intelligence Lv 2",
+     "Rune of Intelligence Lv 3",
+     "Rune of Dexterity Lv 1",
+     "Rune of Dexterity Lv 2",
+     "Rune of Dexterity Lv 3",
+     "Rune of Luck Lv 1",
+     "Rune of Luck Lv 2",
+     "Rune of Luck Lv 3"
+    ],
+    "2": [
+     "Rune of Strength Lv 1",
+     "Rune of Strength Lv 2",
+     "Rune of Strength Lv 3",
+     "Rune of Agility Lv 1",
+     "Rune of Agility Lv 2",
+     "Rune of Agility Lv 3",
+     "Rune of Vitality Lv 1",
+     "Rune of Vitality Lv 2",
+     "Rune of Vitality Lv 3",
+     "Rune of Intelligence Lv 1",
+     "Rune of Intelligence Lv 2",
+     "Rune of Intelligence Lv 3",
+     "Rune of Dexterity Lv 1",
+     "Rune of Dexterity Lv 2",
+     "Rune of Dexterity Lv 3",
+     "Rune of Luck Lv 1",
+     "Rune of Luck Lv 2",
+     "Rune of Luck Lv 3"
+    ]
+   }
+  },
+  {
+   "name": "Ep16.1 (Dylan)",
+   "key": "b",
+   "targets": [
+    28356
+   ],
+   "slots": {
+    "3": [
+     "STR+1",
+     "STR+2",
+     "AGI+1",
+     "AGI+2",
+     "VIT+1",
+     "VIT+2",
+     "INT+1",
+     "INT+2",
+     "DEX+1",
+     "DEX+2",
+     "LUK+1",
+     "LUK+2"
+    ],
+    "2": [
+     "STR+1",
+     "STR+2",
+     "AGI+1",
+     "AGI+2",
+     "VIT+1",
+     "VIT+2",
+     "INT+1",
+     "INT+2",
+     "DEX+1",
+     "DEX+2",
+     "LUK+1",
+     "LUK+2"
+    ]
+   }
+  },
+  {
+   "name": "Ep16.2 (Hogar)",
+   "drop": [
+    "Ep16.2 (Hogar)"
+   ],
+   "targets": [
+    15163,
+    15164
+   ],
+   "slots": {
+    "3": [
+     "Rune of Strength Lv 1",
+     "Rune of Strength Lv 2",
+     "Rune of Strength Lv 3",
+     "Rune of Agility Lv 1",
+     "Rune of Agility Lv 2",
+     "Rune of Agility Lv 3",
+     "Rune of Vitality Lv 1",
+     "Rune of Vitality Lv 2",
+     "Rune of Vitality Lv 3",
+     "Rune of Intelligence Lv 1",
+     "Rune of Intelligence Lv 2",
+     "Rune of Intelligence Lv 3",
+     "Rune of Dexterity Lv 1",
+     "Rune of Dexterity Lv 2",
+     "Rune of Dexterity Lv 3",
+     "Rune of Luck Lv 1",
+     "Rune of Luck Lv 2",
+     "Rune of Luck Lv 3"
+    ],
+    "2": [
+     "Rune of Strength Lv 1",
+     "Rune of Strength Lv 2",
+     "Rune of Strength Lv 3",
+     "Rune of Agility Lv 1",
+     "Rune of Agility Lv 2",
+     "Rune of Agility Lv 3",
+     "Rune of Vitality Lv 1",
+     "Rune of Vitality Lv 2",
+     "Rune of Vitality Lv 3",
+     "Rune of Intelligence Lv 1",
+     "Rune of Intelligence Lv 2",
+     "Rune of Intelligence Lv 3",
+     "Rune of Dexterity Lv 1",
+     "Rune of Dexterity Lv 2",
+     "Rune of Dexterity Lv 3",
+     "Rune of Luck Lv 1",
+     "Rune of Luck Lv 2",
+     "Rune of Luck Lv 3"
+    ]
+   }
+  },
+  {
+   "name": "Ep16.2 (Hogar)",
+   "key": "b",
+   "targets": [
+    28426
+   ],
+   "slots": {
+    "3": [
+     "STR+1",
+     "STR+2",
+     "AGI+1",
+     "AGI+2",
+     "VIT+1",
+     "VIT+2",
+     "INT+1",
+     "INT+2",
+     "DEX+1",
+     "DEX+2",
+     "LUK+1",
+     "LUK+2"
+    ],
+    "2": [
+     "STR+1",
+     "STR+2",
+     "AGI+1",
+     "AGI+2",
+     "VIT+1",
+     "VIT+2",
+     "INT+1",
+     "INT+2",
+     "DEX+1",
+     "DEX+2",
+     "LUK+1",
+     "LUK+2"
+    ]
+   }
+  },
+  {
+   "name": "Horror Toy Factory",
+   "drop": [
+    "Horror Toy Factory"
+   ],
+   "targets": [
+    2486,
+    18849,
+    18848
+   ],
+   "slots": {
+    "3": [
+     "Fighting Spirit 2Lv",
+     "Fighting Spirit 3Lv",
+     "Fighting Spirit 4Lv",
+     "Fighting Spirit 5Lv",
+     "Sharp 1Lv",
+     "Sharp 2Lv",
+     "Sharp 3Lv",
+     "MATK+1%",
+     "MATK+2%",
+     "Spell 3Lv",
+     "Spell 4Lv",
+     "Spell 5Lv",
+     "Spell 6Lv",
+     "Attack Delay 2",
+     "Attack Delay 3",
+     "Attack Delay 4"
+    ],
+    "2": [
+     "STR+1",
+     "STR+2",
+     "STR+3",
+     "INT+1",
+     "INT+2",
+     "INT+3",
+     "DEX+1",
+     "DEX+2",
+     "DEX+3",
+     "AGI+1",
+     "AGI+2",
+     "AGI+3",
+     "VIT+1",
+     "VIT+2",
+     "VIT+3",
+     "LUK+1",
+     "LUK+2",
+     "LUK+3"
+    ]
+   }
+  },
+  {
+   "name": "Horror Toy Factory",
+   "key": "b",
+   "targets": [
+    13442
+   ],
+   "slots": {
+    "3": [
+     "Fighting Spirit 5Lv",
+     "Fighting Spirit 6Lv",
+     "Fighting Spirit 7Lv",
+     "Fighting Spirit 8Lv",
+     "Fighting Spirit 9Lv",
+     "Fighting Spirit Lv10",
+     "Sharp 3Lv",
+     "Sharp 4Lv",
+     "Sharp 5Lv",
+     "MATK+1%",
+     "MATK+2%",
+     "MATK+3%",
+     "Spell 6Lv",
+     "Spell Lv7",
+     "Spell Lv8",
+     "Spell Lv9",
+     "Attack Delay 2",
+     "Attack Delay 3",
+     "Attack Delay 4",
+     "ASPD+1"
+    ]
+   }
+  },
+  {
+   "name": "Horror Toy Factory",
+   "key": "c",
+   "targets": [
+    2976,
+    2977,
+    2978,
+    2980
+   ],
+   "slots": {
+    "3": [
+     "STR+1",
+     "STR+2",
+     "AGI+1",
+     "AGI+2",
+     "VIT+1",
+     "VIT+2",
+     "INT+1",
+     "INT+2",
+     "DEX+1",
+     "DEX+2",
+     "LUK+1",
+     "LUK+2"
+    ],
+    "2": [
+     "STR+1",
+     "STR+2",
+     "STR+3",
+     "AGI+1",
+     "AGI+2",
+     "AGI+3",
+     "VIT+1",
+     "VIT+2",
+     "VIT+3",
+     "INT+1",
+     "INT+2",
+     "INT+3",
+     "DEX+1",
+     "DEX+2",
+     "DEX+3",
+     "LUK+1",
+     "LUK+2",
+     "LUK+3"
+    ],
+    "1": [
+     "STR+1",
+     "STR+2",
+     "STR+3",
+     "STR+4",
+     "AGI+1",
+     "AGI+2",
+     "AGI+3",
+     "AGI+4",
+     "VIT+1",
+     "VIT+2",
+     "VIT+3",
+     "VIT+4",
+     "INT+1",
+     "INT+2",
+     "INT+3",
+     "INT+4",
+     "DEX+1",
+     "DEX+2",
+     "DEX+3",
+     "DEX+4",
+     "LUK+1",
+     "LUK+2",
+     "LUK+3",
+     "LUK+4"
+    ]
+   }
+  },
+  {
+   "name": "Illusion (17.1)",
+   "key": "a",
+   "drop": [
+    "Illusion (17.1)"
+   ],
+   "targets": [
+    15376,
+    15377
+   ],
+   "slots": {
+    "3": [
+     "Modification Orb (ATK)",
+     "Modification Orb (Magic Power)",
+     "Modification Orb (Sharpshooter)",
+     "Modification Orb (Global Delay)",
+     "Modification Orb (DEF)",
+     "Modification Orb (Magic Defense)"
+    ],
+    "2": [
+     "Modification Orb (ATK)",
+     "Modification Orb (Magic Power)",
+     "Modification Orb (Sharpshooter)",
+     "Modification Orb (Global Delay)",
+     "Modification Orb (DEF)",
+     "Modification Orb (Magic Defense)"
+    ],
+    "1": [
+     "Modification Orb (ATK)",
+     "Modification Orb (Magic Power)",
+     "Modification Orb (Sharpshooter)",
+     "Modification Orb (Global Delay)",
+     "Modification Orb (DEF)",
+     "Modification Orb (Magic Defense)"
+    ]
+   },
+   "limits": [
+    {
+     "max": 3,
+     "names": [
+      "Modification Orb (DEF)",
+      "Modification Orb (Magic Defense)"
+     ]
+    },
+    {
+     "max": 2,
+     "names": [
+      "Modification Orb (ATK)",
+      "Modification Orb (Magic Power)",
+      "Modification Orb (Sharpshooter)"
+     ]
+    },
+    {
+     "max": 1,
+     "names": [
+      "Modification Orb (Global Delay)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Illusion (17.1)",
+   "key": "b",
+   "drop": [],
+   "targets": [
+    20933,
+    20934
+   ],
+   "slots": {
+    "3": [
+     "Modification Orb (Speed)",
+     "Modification Orb (Caster)",
+     "Modification Orb (Critical)",
+     "Modification Orb (Above All)",
+     "Modification Orb (DEF)",
+     "Modification Orb (Magic Defense)"
+    ],
+    "2": [
+     "Modification Orb (Speed)",
+     "Modification Orb (Caster)",
+     "Modification Orb (Critical)",
+     "Modification Orb (Above All)",
+     "Modification Orb (DEF)",
+     "Modification Orb (Magic Defense)"
+    ],
+    "1": [
+     "Modification Orb (Speed)",
+     "Modification Orb (Caster)",
+     "Modification Orb (Critical)",
+     "Modification Orb (Above All)",
+     "Modification Orb (DEF)",
+     "Modification Orb (Magic Defense)"
+    ]
+   },
+   "limits": [
+    {
+     "max": 3,
+     "names": [
+      "Modification Orb (DEF)",
+      "Modification Orb (Magic Defense)"
+     ]
+    },
+    {
+     "max": 2,
+     "names": [
+      "Modification Orb (Speed)",
+      "Modification Orb (Caster)",
+      "Modification Orb (Critical)"
+     ]
+    },
+    {
+     "max": 1,
+     "names": [
+      "Modification Orb (Above All)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Illusion (17.1)",
+   "key": "c",
+   "drop": [],
+   "targets": [
+    22196,
+    22197
+   ],
+   "slots": {
+    "3": [
+     "Modification Orb (Fixed Cast)",
+     "Modification Orb (Heal)",
+     "Modification Orb (Unlimited Vitality)",
+     "Modification Orb (Spell Buster)",
+     "Modification Orb (Fierce Shooter)",
+     "Modification Orb (Overpower)",
+     "Modification Module (Fatal Flash)",
+     "Modification Orb (Lucky Strike)",
+     "Modification Orb (Health)",
+     "Modification Orb (Spirit)",
+     "Modification Orb (DEF)",
+     "Modification Orb (Magic Defense)"
+    ],
+    "2": [
+     "Modification Orb (Fixed Cast)",
+     "Modification Orb (Heal)",
+     "Modification Orb (Unlimited Vitality)",
+     "Modification Orb (Spell Buster)",
+     "Modification Orb (Fierce Shooter)",
+     "Modification Orb (Overpower)",
+     "Modification Module (Fatal Flash)",
+     "Modification Orb (Lucky Strike)",
+     "Modification Orb (Health)",
+     "Modification Orb (Spirit)",
+     "Modification Orb (DEF)",
+     "Modification Orb (Magic Defense)"
+    ],
+    "1": [
+     "Modification Orb (Fixed Cast)",
+     "Modification Orb (Heal)",
+     "Modification Orb (Unlimited Vitality)",
+     "Modification Orb (Spell Buster)",
+     "Modification Orb (Fierce Shooter)",
+     "Modification Orb (Overpower)",
+     "Modification Module (Fatal Flash)",
+     "Modification Orb (Lucky Strike)",
+     "Modification Orb (Health)",
+     "Modification Orb (Spirit)",
+     "Modification Orb (DEF)",
+     "Modification Orb (Magic Defense)"
+    ]
+   },
+   "limits": [
+    {
+     "max": 3,
+     "names": [
+      "Modification Orb (DEF)",
+      "Modification Orb (Magic Defense)"
+     ]
+    },
+    {
+     "max": 2,
+     "names": [
+      "Modification Orb (Health)",
+      "Modification Orb (Spirit)",
+      "Modification Orb (Heal)"
+     ]
+    },
+    {
+     "max": 1,
+     "names": [
+      "Modification Orb (Fixed Cast)"
+     ]
+    },
+    {
+     "max": 1,
+     "names": [
+      "Modification Orb (Unlimited Vitality)",
+      "Modification Orb (Spell Buster)",
+      "Modification Orb (Fierce Shooter)",
+      "Modification Orb (Overpower)",
+      "Modification Module (Fatal Flash)",
+      "Modification Orb (Lucky Strike)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Illusion (17.1)",
+   "key": "r",
+   "targets": [
+    32207,
+    32209
+   ],
+   "slots": {
+    "3": [
+     "Spell 5Lv",
+     "Attack Delay 4",
+     "Critical Lv.4",
+     "Expert Archer 5Lv",
+     "STR+3",
+     "AGI+3",
+     "VIT+3",
+     "LUK+3",
+     "Modification Orb (HP Recovery)",
+     "Modification Module (Drain Life)",
+     "Modification Orb (Magic Healing)"
+    ],
+    "2": [
+     "Spell 5Lv",
+     "Attack Delay 4",
+     "Critical Lv.4",
+     "Expert Archer 5Lv",
+     "STR+3",
+     "AGI+3",
+     "VIT+3",
+     "LUK+3",
+     "Modification Orb (HP Recovery)",
+     "Modification Module (Drain Life)",
+     "Modification Orb (Magic Healing)"
+    ],
+    "1": [
+     "Spell 5Lv",
+     "Attack Delay 4",
+     "Critical Lv.4",
+     "Expert Archer 5Lv",
+     "STR+3",
+     "AGI+3",
+     "VIT+3",
+     "LUK+3",
+     "Modification Orb (HP Recovery)",
+     "Modification Module (Drain Life)",
+     "Modification Orb (Magic Healing)"
+    ]
+   },
+   "limits": [
+    {
+     "max": 3,
+     "names": [
+      "STR+3",
+      "AGI+3",
+      "VIT+3",
+      "LUK+3"
+     ]
+    },
+    {
+     "max": 2,
+     "names": [
+      "Modification Orb (HP Recovery)"
+     ]
+    },
+    {
+     "max": 1,
+     "names": [
+      "Spell 5Lv",
+      "Attack Delay 4",
+      "Critical Lv.4",
+      "Expert Archer 5Lv"
+     ]
+    },
+    {
+     "max": 1,
+     "names": [
+      "Modification Module (Drain Life)",
+      "Modification Orb (Magic Healing)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Illusion (17.1)",
+   "key": "l",
+   "targets": [
+    32208,
+    32210
+   ],
+   "slots": {
+    "3": [
+     "Spell 5Lv",
+     "Attack Delay 4",
+     "Critical Lv.4",
+     "Expert Archer 5Lv",
+     "INT+3",
+     "DEX+3",
+     "VIT+3",
+     "LUK+3",
+     "Modification Orb (SP Recovery)",
+     "Modification Orb (Drain Soul)",
+     "Modification Orb (Magic Soul)"
+    ],
+    "2": [
+     "Spell 5Lv",
+     "Attack Delay 4",
+     "Critical Lv.4",
+     "Expert Archer 5Lv",
+     "INT+3",
+     "DEX+3",
+     "VIT+3",
+     "LUK+3",
+     "Modification Orb (SP Recovery)",
+     "Modification Orb (Drain Soul)",
+     "Modification Orb (Magic Soul)"
+    ],
+    "1": [
+     "Spell 5Lv",
+     "Attack Delay 4",
+     "Critical Lv.4",
+     "Expert Archer 5Lv",
+     "INT+3",
+     "DEX+3",
+     "VIT+3",
+     "LUK+3",
+     "Modification Orb (SP Recovery)",
+     "Modification Orb (Drain Soul)",
+     "Modification Orb (Magic Soul)"
+    ]
+   },
+   "limits": [
+    {
+     "max": 3,
+     "names": [
+      "INT+3",
+      "DEX+3",
+      "VIT+3",
+      "LUK+3"
+     ]
+    },
+    {
+     "max": 2,
+     "names": [
+      "Modification Orb (SP Recovery)"
+     ]
+    },
+    {
+     "max": 1,
+     "names": [
+      "Spell 5Lv",
+      "Attack Delay 4",
+      "Critical Lv.4",
+      "Expert Archer 5Lv"
+     ]
+    },
+    {
+     "max": 1,
+     "names": [
+      "Modification Orb (Drain Soul)",
+      "Modification Orb (Magic Soul)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Eclage (Hiel)",
+   "drop": [
+    "Eclage (Hiel)"
+   ],
+   "targets": [
+    2915
+   ],
+   "slots": {
+    "3": [
+     "ATK+2%",
+     "MATK+1%",
+     "Expert Archer 1Lv",
+     "Archbishop1Lv"
+    ],
+    "2": [
+     "Sharp 1Lv",
+     "Spell 3Lv",
+     "Archbishop1Lv"
+    ]
+   }
+  },
+  {
+   "name": "Secret Illusion Ring",
+   "targets": [
+    490310,
+    490311
+   ],
+   "slots": {
+    "3": [
+     "Modification Module(Vestige of Varmundt)"
+    ]
+   }
+  }
+ ]
+}

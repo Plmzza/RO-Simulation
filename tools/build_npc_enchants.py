@@ -483,6 +483,33 @@ try:
 except Exception as ex:      # hints are optional
     print('!! hints skipped', ex)
 
+# ---------------------------------------------------------------- user's review (tools/enchant_review.json, from enchant-slot-review.csv)
+# drop: systems the user doesn't want.  entries: replace a system's items / per-slot lists; limits = max picks per item.
+_rv = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'enchant_review.json'), encoding='utf-8'))
+
+
+def _drop(name):
+    gone = {k for k, d in defs.items() if d.get('name') == name}
+    for k in gone:
+        del defs[k]
+    for t in [t for t, v in items.items() if v in gone]:
+        del items[t]
+
+
+for n in _rv['drop']:
+    _drop(n)
+for e in _rv['entries']:
+    for n in e.get('drop', []):
+        _drop(n)
+    sl = {int(k): [i for n in v for i in resolve_ench(n)[:1]] for k, v in e['slots'].items()}
+    key = 'ggt:rv:' + re.sub(r'[^a-z0-9]+', '_', e['name'].lower()).strip('_') + (':' + e['key'] if e.get('key') else '')
+    add(key, e['name'], _rv['src'], e['targets'], sl, override=True)
+    if e.get('limits') and 'npc:' + key in defs:
+        defs['npc:' + key]['limits'] = [{'max': l['max'], 'ids': [i for n in l['names'] for i in resolve_ench(n)[:1]]} for l in e['limits']]
+        defs['npc:' + key]['note'] = 'จำกัดจำนวนต่อชิ้น: ' + ', '.join(
+            '/'.join(items_json[str(i)]['name'].replace('Modification Orb ', '') for i in l['ids']) + f' สูงสุด {l["max"]}'
+            for l in defs['npc:' + key]['limits'])
+
 # enchants that sit next to another one (tools/enchant_alongside.json)
 _al = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'enchant_alongside.json'), encoding='utf-8'))['rules']
 for d in defs.values():

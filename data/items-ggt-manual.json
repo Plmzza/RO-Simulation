@@ -134,5 +134,10 @@
   "sub": "Enchant",
   "loc": [],
   "script": "if (isequipped(650028)) {\n bonus bCritAtkRate,30;\n bonus2 bSkillAtk,\"SS_KAGEGISSEN\",5*(getequiprefinerycnt(EQI_HAND_R)/2);\n if (getenchantgrade(EQI_HAND_R) >= 2) {\n  bonus2 bSkillCooldown,\"SS_KAGEGISSEN\",-350;\n  if (getequiprefinerycnt(EQI_HAND_R) >= 12) { bonus2 bSkillAtk,\"SS_KAGEGISSEN\",20; }\n }\n}"
+ },
+ "25927": {
+  "force": true,
+  "sub": "Enchant",
+  "script": "if (isequipped(29547)) { bonus bVariableCastrate,-20; }\nif (isequipped(29548)) { bonus2 bIgnoreMdefRaceRate,RC_All,50; }\nif (isequipped(29549)) { bonus bPerfectHitAddRate,20; }\nif (isequipped(29550)) { bonus bMaxHPrate,15; }\nif (isequipped(29551)) { bonus bLongAtkRate,8; }\nif (isequipped(29552)) { bonus bFlee,40; }"
  }
 }

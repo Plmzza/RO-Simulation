@@ -1066,7 +1066,8 @@ function renderCraft() {
       if (ed.name) h += `<div class="row"><span>Enchant</span><span class="muted">${esc(ed.name)} (NPC)${ed.note ? ' — ' + esc(ed.note) : ''}</span></div>`;
       if (lowRef || lowGrade) h += `<div class="row"><span>Enchant</span><span class="bad">ต้อง${lowRef ? `ตีบวก +${ed.minRefine}` : ''}${lowRef && lowGrade ? ' และ' : ''}${lowGrade ? `มีเกรด ${GRADES[ed.minGrade]}` : ''} ขึ้นไป</span></div>`;
       ed.order.filter((k) => k >= (it.slots || 0)).forEach((k, i) => {       // card slots stay cards
-        const list = (ed.slots[k] || []).filter((x) => db.equip.items[x]);    // only enchants the GGT client has
+        const list = (ed.slots[k] || []).filter((x) => db.equip.items[x] && (editing.enchants[i] === x ||     // only enchants the GGT client has
+          !(ed.limits || []).some((l) => l.ids.includes(x) && editing.enchants.filter((y, j) => j !== i && l.ids.includes(y)).length >= l.max)));   // max picks per item (Illusion orbs)
         if (!list.length) return;
         h += `<div class="row"><span>Enchant ${i + 1}</span><select class="wide" data-ench="${i}" ${lowRef || lowGrade || (i > 0 && !ed.free && !editing.enchants[i - 1]) ? 'disabled' : ''}><option value="">— ไม่มี —</option>
           ${list.map((x) => `<option value="${x}" ${editing.enchants[i] === x ? 'selected' : ''}>${esc(db.equip.items[x].name)}</option>`).join('')}</select>
