@@ -814,6 +814,99 @@
   "dmgRate": 0.01,
   "full": true
  },
+ "22313": {
+  "srcServer": true
+ },
+ "22314": {
+  "srcServer": true
+ },
+ "22315": {
+  "srcServer": true
+ },
+ "22316": {
+  "srcServer": true
+ },
+ "22317": {
+  "srcServer": true
+ },
+ "22318": {
+  "srcServer": true
+ },
+ "22319": {
+  "srcServer": true
+ },
+ "22320": {
+  "srcServer": true
+ },
+ "22321": {
+  "srcServer": true
+ },
+ "22322": {
+  "srcServer": true
+ },
+ "22323": {
+  "srcServer": true
+ },
+ "22324": {
+  "srcServer": true
+ },
+ "22325": {
+  "srcServer": true
+ },
+ "22326": {
+  "srcServer": true
+ },
+ "22327": {
+  "srcServer": true
+ },
+ "22353": {
+  "srcServer": true
+ },
+ "22354": {
+  "srcServer": true
+ },
+ "22355": {
+  "srcServer": true
+ },
+ "22356": {
+  "srcServer": true
+ },
+ "22357": {
+  "srcServer": true
+ },
+ "22358": {
+  "srcServer": true
+ },
+ "22359": {
+  "srcServer": true
+ },
+ "22360": {
+  "srcServer": true
+ },
+ "22361": {
+  "srcServer": true
+ },
+ "22362": {
+  "srcServer": true
+ },
+ "22363": {
+  "srcServer": true
+ },
+ "22364": {
+  "srcServer": true
+ },
+ "22369": {
+  "srcServer": true
+ },
+ "22371": {
+  "srcServer": true
+ },
+ "22372": {
+  "srcServer": true
+ },
+ "22373": {
+  "srcServer": true
+ },
  "22383": {
   "res": 0,
   "mres": 0
@@ -899,6 +992,72 @@
  "22404": {
   "res": 0,
   "mres": 0
+ },
+ "22412": {
+  "srcServer": true
+ },
+ "22413": {
+  "srcServer": true
+ },
+ "22414": {
+  "srcServer": true
+ },
+ "22415": {
+  "srcServer": true
+ },
+ "22416": {
+  "srcServer": true
+ },
+ "22417": {
+  "srcServer": true
+ },
+ "22418": {
+  "srcServer": true
+ },
+ "22419": {
+  "srcServer": true
+ },
+ "22420": {
+  "srcServer": true
+ },
+ "22421": {
+  "srcServer": true
+ },
+ "22422": {
+  "srcServer": true
+ },
+ "22431": {
+  "srcServer": true
+ },
+ "22433": {
+  "srcServer": true
+ },
+ "22434": {
+  "srcServer": true
+ },
+ "22435": {
+  "srcServer": true
+ },
+ "22436": {
+  "srcServer": true
+ },
+ "22437": {
+  "srcServer": true
+ },
+ "22438": {
+  "srcServer": true
+ },
+ "22439": {
+  "srcServer": true
+ },
+ "22440": {
+  "srcServer": true
+ },
+ "22441": {
+  "srcServer": true
+ },
+ "22442": {
+  "srcServer": true
  },
  "22443": {
   "res": 0,
@@ -1023,6 +1182,18 @@
   "int": 107,
   "dex": 104,
   "luk": 96
+ },
+ "22456": {
+  "srcServer": true
+ },
+ "22457": {
+  "srcServer": true
+ },
+ "22458": {
+  "srcServer": true
+ },
+ "22459": {
+  "srcServer": true
  },
  "22460": {
   "str": 104,
@@ -1283,6 +1454,9 @@
   "dex": 702,
   "luk": 708
  },
+ "22486": {
+  "srcServer": true
+ },
  "22487": {
   "hp": 1036645128,
   "def": 1076,
@@ -1344,5 +1518,110 @@
   "race": "Brute",
   "eleLv": 2,
   "size": "Medium"
+ },
+ "22507": {
+  "srcServer": true
+ },
+ "22508": {
+  "srcServer": true
+ },
+ "22509": {
+  "srcServer": true
+ },
+ "22510": {
+  "srcServer": true
+ },
+ "22511": {
+  "srcServer": true
+ },
+ "22512": {
+  "srcServer": true
+ },
+ "22513": {
+  "srcServer": true
+ },
+ "22514": {
+  "srcServer": true
+ },
+ "22516": {
+  "srcServer": true
+ },
+ "22517": {
+  "srcServer": true
+ },
+ "22518": {
+  "srcServer": true
+ },
+ "22519": {
+  "srcServer": true
+ },
+ "22520": {
+  "srcServer": true
+ },
+ "22521": {
+  "srcServer": true
+ },
+ "22522": {
+  "srcServer": true
+ },
+ "22523": {
+  "srcServer": true
+ },
+ "22525": {
+  "srcServer": true
+ },
+ "22526": {
+  "srcServer": true
+ },
+ "22527": {
+  "srcServer": true
+ },
+ "22528": {
+  "srcServer": true
+ },
+ "22529": {
+  "srcServer": true
+ },
+ "22530": {
+  "srcServer": true
+ },
+ "22531": {
+  "srcServer": true
+ },
+ "22532": {
+  "srcServer": true
+ },
+ "22542": {
+  "srcServer": true
+ },
+ "22543": {
+  "srcServer": true
+ },
+ "22544": {
+  "srcServer": true
+ },
+ "22545": {
+  "srcServer": true
+ },
+ "22546": {
+  "srcServer": true
+ },
+ "22547": {
+  "srcServer": true
+ },
+ "22548": {
+  "srcServer": true
+ },
+ "22549": {
+  "srcServer": true
+ },
+ "22669": {
+  "srcServer": true
+ },
+ "22670": {
+  "srcServer": true
+ },
+ "22671": {
+  "srcServer": true
  }
 }

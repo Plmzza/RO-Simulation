@@ -1,5 +1,5 @@
 {
- "_doc": "Memorial dungeons whose modes share one instance map. Read by build_mob_spawns.py after md_spawns.py. For each MD (name as the script spawns it) list its modes: ids = the monsters of that mode only (added even if the script reader missed them); rest = the monsters no other mode claims; also = shared monsters added to this mode; stats = values the script sets in this mode (monster id -> fields), shown as a separate monster entry. Taken by hand from the server's npc/instances scripts. dmgRate = share of damage taken from NPC_RELIEVE_ON cast by the script (level n: takes 100 - min(10n, 99) %). levels = choices the player makes inside the MD (monster id -> list of {label, stats, pct}); pct = % added to the monster's own value, as the script does.",
+ "_doc": "Memorial dungeons whose modes share one instance map. Read by build_mob_spawns.py after md_spawns.py. For each MD (name as the script spawns it) list its modes: ids = the monsters of that mode only (added even if the script reader missed them); rest = the monsters no other mode claims; also = shared monsters added to this mode; stats = values the script sets in this mode (monster id -> fields), shown as a separate monster entry. Taken by hand from the server's npc/instances scripts. dmgRate = share of damage taken from NPC_RELIEVE_ON cast by the script (level n: takes 100 - min(10n, 99) %). levels = choices the player makes inside the MD (monster id -> list of {label, stats, pct}); pct = % added to the monster's own value, as the script does. mech = what happens during the fight, picked with radio buttons (monster id -> list of {label, stats}).",
  "modes": {
   "Old Glast Heim": {
    "Old Glast Heim": {
@@ -91,6 +91,70 @@
      "21316": {
       "dmgRate": 0.9
      }
+    },
+    "mech": {
+     "21317": [
+      {
+       "label": "ห่างจากกลางห้อง 0–1 ช่อง (Relieve Lv1, รับ 90%)",
+       "stats": {
+        "dmgRate": 0.9
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 2–3 ช่อง (Relieve Lv2, รับ 80%)",
+       "stats": {
+        "dmgRate": 0.8
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 4–5 ช่อง (Relieve Lv3, รับ 70%)",
+       "stats": {
+        "dmgRate": 0.7
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 6–7 ช่อง (Relieve Lv4, รับ 60%)",
+       "stats": {
+        "dmgRate": 0.6
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 8–9 ช่อง (Relieve Lv5, รับ 50%)",
+       "stats": {
+        "dmgRate": 0.5
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 10–11 ช่อง (Relieve Lv6, รับ 40%)",
+       "stats": {
+        "dmgRate": 0.4
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 12–13 ช่อง (Relieve Lv7, รับ 30%)",
+       "stats": {
+        "dmgRate": 0.3
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 14–15 ช่อง (Relieve Lv8, รับ 20%)",
+       "stats": {
+        "dmgRate": 0.2
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 16–17 ช่อง (Relieve Lv9, รับ 10%)",
+       "stats": {
+        "dmgRate": 0.1
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 18 ช่องขึ้นไป (Relieve Lv10, รับ 1%)",
+       "stats": {
+        "dmgRate": 0.01
+       }
+      }
+     ]
     }
    },
    "Villa of Deception Advanced": {
@@ -115,6 +179,70 @@
      "21360": {
       "dmgRate": 0.9
      }
+    },
+    "mech": {
+     "21361": [
+      {
+       "label": "ห่างจากกลางห้อง 0–1 ช่อง (Relieve Lv1, รับ 90%)",
+       "stats": {
+        "dmgRate": 0.9
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 2–3 ช่อง (Relieve Lv2, รับ 80%)",
+       "stats": {
+        "dmgRate": 0.8
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 4–5 ช่อง (Relieve Lv3, รับ 70%)",
+       "stats": {
+        "dmgRate": 0.7
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 6–7 ช่อง (Relieve Lv4, รับ 60%)",
+       "stats": {
+        "dmgRate": 0.6
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 8–9 ช่อง (Relieve Lv5, รับ 50%)",
+       "stats": {
+        "dmgRate": 0.5
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 10–11 ช่อง (Relieve Lv6, รับ 40%)",
+       "stats": {
+        "dmgRate": 0.4
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 12–13 ช่อง (Relieve Lv7, รับ 30%)",
+       "stats": {
+        "dmgRate": 0.3
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 14–15 ช่อง (Relieve Lv8, รับ 20%)",
+       "stats": {
+        "dmgRate": 0.2
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 16–17 ช่อง (Relieve Lv9, รับ 10%)",
+       "stats": {
+        "dmgRate": 0.1
+       }
+      },
+      {
+       "label": "ห่างจากกลางห้อง 18 ช่องขึ้นไป (Relieve Lv10, รับ 1%)",
+       "stats": {
+        "dmgRate": 0.01
+       }
+      }
+     ]
     }
    }
   },
@@ -347,6 +475,88 @@
       "mres": 0,
       "dmgRate": 0.9
      }
+    },
+    "mech": {
+     "20633": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ],
+     "20639": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ],
+     "20641": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ],
+     "20631": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ],
+     "20342": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ]
     }
    },
    "Airship Destruction (Business)": {
@@ -384,6 +594,88 @@
       "mres": 100,
       "dmgRate": 0.5
      }
+    },
+    "mech": {
+     "20633": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ],
+     "20639": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ],
+     "20641": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ],
+     "20631": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ],
+     "20342": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ]
     }
    },
    "Airship Destruction (First Class)": {
@@ -421,6 +713,88 @@
       "mres": 200,
       "dmgRate": 0.2
      }
+    },
+    "mech": {
+     "20633": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ],
+     "20639": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ],
+     "20641": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ],
+     "20631": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ],
+     "20342": [
+      {
+       "label": "ธาตุ Holy 1 (NPC_CHANGEHOLY)",
+       "stats": {
+        "ele": "Holy",
+        "eleLv": 1
+       }
+      },
+      {
+       "label": "ธาตุ Dark 1 (NPC_CHANGEDARKNESS)",
+       "stats": {
+        "ele": "Dark",
+        "eleLv": 1
+       }
+      }
+     ]
     }
    }
   },
@@ -619,10 +993,76 @@
      }
     ]
    }
+  },
+  "Confused Snake's Nest": {
+   "Confused Snake's Nest": {
+    "rest": true,
+    "mech": {
+     "21590": [
+      {
+       "label": "Rgan ทั่วไป (รับ 100%)",
+       "stats": {}
+      },
+      {
+       "label": "Frenzy Rgan ตัวที่ 5 (Relieve Lv9, รับ 10%)",
+       "stats": {
+        "dmgRate": 0.1
+       }
+      }
+     ]
+    }
+   }
+  },
+  "Final Battle": {
+   "Final Battle": {
+    "rest": true,
+    "mech": {
+     "22371": [
+      {
+       "label": "ช่วงปกติ (รับ 1% × Relieve Lv1)",
+       "stats": {
+        "dmgRate": 0.009
+       }
+      },
+      {
+       "label": "หลังกำจัดลูกน้อง (รับ 90% × Relieve Lv1)",
+       "stats": {
+        "dmgRate": 0.81
+       }
+      },
+      {
+       "label": "ช่วงต่อมา (รับ 10% × Relieve Lv1)",
+       "stats": {
+        "dmgRate": 0.09
+       }
+      }
+     ],
+     "22373": [
+      {
+       "label": "ช่วงปกติ (รับ 1% × Relieve Lv5)",
+       "stats": {
+        "dmgRate": 0.005
+       }
+      },
+      {
+       "label": "หลังกำจัดลูกน้อง (รับ 90% × Relieve Lv5)",
+       "stats": {
+        "dmgRate": 0.45
+       }
+      },
+      {
+       "label": "ช่วงต่อมา (รับ 10% × Relieve Lv5)",
+       "stats": {
+        "dmgRate": 0.05
+       }
+      }
+     ]
+    }
+   }
   }
  },
  "server_keep_hp": {
-  "_doc": "monsters whose HP the server scripts multiply per floor (Constellation Tower better_Monster / Con_mvp_Monster): build_mob_db_import.py leaves their HP as the server has it",
+  "_doc": "Constellation Tower normal monsters: the instance script multiplies their server HP per floor (better_Monster), so build_mob_db_import.py leaves their HP as the server has it. Floor bosses are not scaled (muhro) and take Divine Pride HP.",
   "ids": [
    20998,
    20999,
@@ -673,42 +1113,7 @@
    21044,
    21045,
    21046,
-   21047,
-   21325,
-   21326,
-   21327,
-   21328,
-   21329,
-   21330,
-   21331,
-   21332,
-   21333,
-   21334,
-   21335,
-   21336,
-   21337,
-   21338,
-   21339,
-   21340,
-   21341,
-   21342,
-   21343,
-   21344,
-   21345,
-   21346,
-   21347,
-   21348,
-   21349,
-   21350,
-   21351,
-   21352,
-   21353,
-   21354,
-   21355,
-   21356,
-   21357,
-   21358,
-   21359
+   21047
   ]
  }
 }

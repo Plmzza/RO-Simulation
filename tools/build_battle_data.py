@@ -56,6 +56,10 @@ for e in load('db/re/size_fix.yml') + load('db/import/size_fix.yml'):
 
 fill = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mob_dp_fill.json'), encoding='utf-8'))
 for k, v in fill.items():          # stub or missing in the server mob_db: Divine Pride stats (chosen by tools/build_mob_dp_fill.py)
+    if v == {'srcServer': True}:   # no Divine Pride data: the server's values are used (shown on the card)
+        if int(k) in out_mobs:
+            out_mobs[int(k)]['srcServer'] = True
+        continue
     old = out_mobs.get(int(k))
     srv = {kk: old[kk] for kk in v if old and kk in old and kk != 'full'}
     out_mobs[int(k)] = {**(old or {}), **v, 'dp': True, **({'server': srv} if srv and not v.get('full') else {})}

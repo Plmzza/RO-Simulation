@@ -69,11 +69,13 @@ for mdname, modes in mcfg.items():
                 continue
             sid = i
             spec = next((x for x in m.get('levelSpec', []) if int(i) in x['ids']), None)
-            if str(i) in (m.get('stats') or {}) or str(i) in (m.get('levels') or {}) or spec:
+            if str(i) in (m.get('stats') or {}) or str(i) in (m.get('levels') or {}) or str(i) in (m.get('mech') or {}) or spec:
                 sid = str(90000000 + int(i) * 10 + k)
                 variants[sid] = {'base': int(i), 'mode': mode, 'stats': (m.get('stats') or {}).get(str(i), {})}
                 if str(i) in (m.get('levels') or {}):
                     variants[sid]['levels'] = m['levels'][str(i)]
+                if str(i) in (m.get('mech') or {}):
+                    variants[sid]['mech'] = m['mech'][str(i)]
                 if spec:
                     variants[sid]['levelSpec'] = {k: x for k, x in spec.items() if k not in ('ids', '_doc')}
             out_cnt[sid] = cnt.get(i, 1)

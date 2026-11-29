@@ -1271,7 +1271,7 @@ function renderDamage() {
     const ms = mobStatus(m, null, db);
     $('dmgOut').innerHTML = `<div class="dmgcard"><img class="mobimg" src="${MOB_IMG(S.mobId)}" alt="" onerror="this.style.display='none'">
         <div><b>${esc(m.name)}</b> <span class="muted">#${m.base || S.mobId} · Lv ${m.lv} · ${esc(m.race)} · ${esc(m.ele)} ${m.eleLv} · ${SIZE_TH[m.size] || m.size}${m.mvp ? ' · MVP' : m.class === 'Boss' ? ' · บอส' : ''}</span><br>
-        ${m.levels ? `${mobLevelSel(S.mobId)} ` : ''}${m.dmgRate && m.dmgRate < 1 ? `<span class="muted">รับดาเมจ ${+(m.dmgRate * 100).toFixed(2)}% · </span>` : ''}<span class="muted">HP ${m.hp.toLocaleString()} · DEF ${m.def}+${ms.def2} · MDEF ${m.mdef}+${ms.mdef2}${m.res || m.mres ? ` · RES ${m.res} · MRES ${m.mres}` : ''} · HIT ที่ต้องมี ${ms.flee + 100} · FLEE ที่ต้องมี ${ms.hit - 5}</span></div></div>
+        ${m.levels ? `${mobLevelSel(S.mobId)} ` : ''}${m.mech ? mobMechRadios(S.mobId, 'dmg') : ''}${m.dmgRate && m.dmgRate < 1 ? `<span class="muted">รับดาเมจ ${+(m.dmgRate * 100).toFixed(2)}% · </span>` : ''}<span class="muted">HP ${m.hp.toLocaleString()} · DEF ${m.def}+${ms.def2} · MDEF ${m.mdef}+${ms.mdef2}${m.res || m.mres ? ` · RES ${m.res} · MRES ${m.mres}` : ''} · HIT ที่ต้องมี ${ms.flee + 100} · FLEE ที่ต้องมี ${ms.hit - 5}</span></div></div>
       <div><h4>เราตี ${esc(m.name)}${S.atkSkill ? ` ด้วย ${esc(skName(S.atkSkill))} Lv ${S.atkLv}` : ' (ตีปกติ)'}</h4><table>${a}</table></div>
       <div><h4>${esc(m.name)} ตีเรา</h4><table>${b}</table></div>
       <div class="dmgall"><h4>ดาเมจทุกสกิลโจมตี <span class="muted">(เรียงตาม DPS · คลิกเพื่อเลือก)</span></h4>
@@ -1322,7 +1322,7 @@ function expandLevelSpec(sp) {      // per-floor formula (tools/md_modes.json le
 function applyMobLevel(sid) {
   const v = MOBVAR[sid], b = db.mobs[v.base];
   if (v.levelSpec && !v.levels) v.levels = expandLevelSpec(v.levelSpec);
-  const m = { ...b, ...v.stats, name: `${b.name} (${v.mode})`, base: v.base, levels: v.levels };
+  const m = { ...b, ...v.stats, name: `${b.name} (${v.mode})`, base: v.base, levels: v.levels, mech: v.mech };
   const L = v.levels?.[S.mobLv?.[sid] || 0];
   if (L) {
     for (const [k, p] of Object.entries(L.pct || {})) m[k] = Math.floor(m[k] * (100 + p) / 100);   // the script adds p % of the monster's value
@@ -1330,6 +1330,8 @@ function applyMobLevel(sid) {
     Object.assign(m, L.stats || {});
     m.levelLabel = L.label;
   }
+  const X = v.mech?.[S.mobMech?.[sid] || 0];      // fight mechanic picked with the radio buttons
+  if (X) Object.assign(m, X.stats || {});
   db.mobs[sid] = m;
 }
 function mobLevelSel(id) {
@@ -1337,10 +1339,16 @@ function mobLevelSel(id) {
   if (!m?.levels) return '';
   return `<select class="mlv" data-mlv="${id}">${m.levels.map((l, i) => `<option value="${i}" ${i === (S.mobLv?.[id] || 0) ? 'selected' : ''}>${esc(l.label)}</option>`).join('')}</select>`;
 }
+function mobMechRadios(id, where) {
+  const m = db.mobs[id];
+  if (!m?.mech) return '';
+  return `<div class="mmech">${m.mech.map((x, i) => `<label><input type="radio" name="mmech-${where}-${id}" data-mmech="${id}" value="${i}" ${i === (S.mobMech?.[id] || 0) ? 'checked' : ''}>${esc(x.label)}</label>`).join('')}</div>`;
+}
 document.addEventListener('change', (e) => {
-  const id = e.target.dataset?.mlv;
+  const id = e.target.dataset?.mlv || e.target.dataset?.mmech;
   if (!id) return;
-  S.mobLv = { ...(S.mobLv || {}), [id]: Number(e.target.value) };
+  if (e.target.dataset.mmech) S.mobMech = { ...(S.mobMech || {}), [id]: Number(e.target.value) };
+  else S.mobLv = { ...(S.mobLv || {}), [id]: Number(e.target.value) };
   applyMobLevel(id); save();
   if (!$('mobModal').hidden && mobSel === Number(id)) $('mfCard').innerHTML = mobCard(mobSel);
   if (S.mobId === Number(id)) renderDamage();
@@ -1411,10 +1419,10 @@ function mobCard(id, small) {
   return `<div class="mchead"><img class="mobbig" src="${MOB_IMG(id)}" alt="" onerror="this.style.visibility='hidden'">
       <div><b>${esc(m.name)}</b> <span class="muted">#${m.base || id} · ${esc(m.aegis)}</span> ${kind !== 'normal' ? `<span class="mtag ${kind}">${KIND_TH[kind]}</span>` : ''}<br>
       <span class="muted">Lv ${m.lv} · ${esc(m.race)} · ${esc(m.ele)} ${m.eleLv} · ${SIZE_TH[m.size] || m.size}</span></div></div>
-    <table class="mtab">${m.levels ? r('ระดับ', mobLevelSel(id)) : ''}${r('HP', m.hp.toLocaleString())}${r('ATK / MATK', `${m.atk.toLocaleString()} / ${m.atk2.toLocaleString()}`)}
+    ${m.mech ? `<div class="mmechbox"><b>กลไกระหว่างสู้</b>${mobMechRadios(id, 'card')}</div>` : ''}<table class="mtab">${m.levels ? r('ระดับ', mobLevelSel(id)) : ''}${r('HP', m.hp.toLocaleString())}${r('ATK / MATK', `${m.atk.toLocaleString()} / ${m.atk2.toLocaleString()}`)}
       ${r('DEF / MDEF', `${m.def} + ${ms.def2} / ${m.mdef} + ${ms.mdef2}`)}${m.res || m.mres ? r('RES / MRES', `${m.res} / ${m.mres}`) : ''}
       ${r('HIT / FLEE', `${ms.hit} / ${ms.flee}`)}${r('STR AGI VIT', `${m.str} / ${m.agi} / ${m.vit}`)}${r('INT DEX LUK', `${m.int} / ${m.dex} / ${m.luk}`)}
-      ${m.dmgRate && m.dmgRate < 1 ? r('รับดาเมจ', `<b>${+(m.dmgRate * 100).toFixed(2)}%</b> ของดาเมจที่ทำได้`) : ''}${m.dp ? r('ที่มาค่าสเตตัส', m.server ? `Divine Pride (เซิร์ฟเวอร์เดิม: ${Object.entries(m.server).map(([k, v]) => `${k.toUpperCase()} ${typeof v === 'number' ? v.toLocaleString() : v}`).join(', ')})` : 'Divine Pride (เซิร์ฟเวอร์ยังไม่มีข้อมูล)') : ''}
+      ${m.dmgRate && m.dmgRate < 1 ? r('รับดาเมจ', `<b>${+(m.dmgRate * 100).toFixed(2)}%</b> ของดาเมจที่ทำได้`) : ''}${m.srcServer ? r('ที่มาค่าสเตตัส', 'เซิร์ฟเวอร์ (Divine Pride ไม่มีข้อมูล)') : ''}${m.dp ? r('ที่มาค่าสเตตัส', m.server ? `Divine Pride (เซิร์ฟเวอร์เดิม: ${Object.entries(m.server).map(([k, v]) => `${k.toUpperCase()} ${typeof v === 'number' ? v.toLocaleString() : v}`).join(', ')})` : 'Divine Pride (เซิร์ฟเวอร์ยังไม่มีข้อมูล)') : ''}
       ${r('ระยะโจมตี', `${m.range} ช่อง · ASPD ${m.adelay} ms`)}
       ${r('HIT ที่ต้องมี (โดน 100%)', `<b>${flee100}</b>`)}${r('FLEE ที่ต้องมี (หลบ 95%)', `<b>${dodge95}</b>`)}</table>
     ${small ? '' : `<div class="mmaps"><b>เกิดที่</b>${Object.keys(byZone).length ? Object.entries(byZone).map(([z, l]) => `<div class="mzone"><b>${esc(z)}</b> <small class="muted">${ZTYPE_TH[zoneOf(l[0][0])[1]]}</small> ${l.map(([mp, n]) => `<span class="mmap">${mp.startsWith('md:') ? '' : esc(mp) + ' '}×${n}</span>`).join(' ')}</div>`).join('') : '<span class="muted">ไม่เกิดบนแผนที่ (ซัมมอน / อินสแตนซ์ / อีเวนต์)</span>'}</div>`}`;

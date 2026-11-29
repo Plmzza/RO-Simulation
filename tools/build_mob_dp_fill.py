@@ -8,7 +8,7 @@ fetch_mob_dp.py with the ids in .cache/mob-candidates.txt). Writes
                           build_mob_db_import.py (db/import/mob_db_dp.yml)
   data/mobpick.json       ids the monster picker lists. Rules (user, 2026-11-28):
                           1. spawns somewhere  2. not a 1-damage monster  3. on a field, dungeon or memorial dungeon map
-                          4. complete data from Divine Pride
+                          4. complete data from Divine Pride (else the server's values when complete: priority 2)
   <out csv>               server vs Divine Pride differences, for review
 Usage: python build_mob_dp_fill.py [<out csv>]"""
 import csv, json, os, re, sys
@@ -79,7 +79,12 @@ for mid in cands:
     ign = set(s.get('ignore') or []) | set((d or {}).get('ignoreDP') or [])
     if {'Melee', 'Ranged', 'Magic'} <= ign:
         why['1 damage'] += 1; continue
-    if not d:
+    if not d:                                     # priority 2 (user, 2026-11-29): the server's own values when they are complete
+        if s.get('hp', 0) > 1 and s.get('lv', 0) > 1 and not all(s.get(k, 0) <= 1 for k in STATS):
+            fill[str(mid)] = {'srcServer': True}
+            why['server values (no Divine Pride data)'] = why.get('server values (no Divine Pride data)', 0) + 1
+            pick += ([mid] if own[mid]['self'] else []) + own[mid]['vars']
+            continue
         why['no Divine Pride data'] += 1; continue
     if (s.get('dp') and not s.get('server')) or stub(s, d):        # stub (or filled whole on an earlier run)
         name = NAMES.get(mid) or s['name']

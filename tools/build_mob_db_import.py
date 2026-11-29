@@ -24,6 +24,8 @@ out = ['# Monster values from Divine Pride (https://www.divine-pride.net), chose
        '', 'Header:', '  Type: MOB_DB', '  Version: 5', '', 'Body:']
 for k in sorted(fill, key=int):
     v = fill[k]
+    if v.get('srcServer'):
+        continue
     out.append(f'  - Id: {k}')
     if int(k) not in known:                       # new monster: the fields rAthena needs
         out += [f"    AegisName: {v['aegis']}", f"    Name: {v['name']}"]
