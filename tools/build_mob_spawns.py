@@ -43,6 +43,16 @@ for f in dict.fromkeys(files):
         area_n.setdefault(mp, {})[area] = area_n.setdefault(mp, {}).get(area, 0) + n
         lst = mobs.setdefault(mid, {})
         lst[mp] = lst.get(mp, 0) + n
+# spawn maps from the monster list the user sent (tools/ext_monsters.json) that the server scripts lack
+_ext = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ext_monsters.json'), encoding='utf-8'))['mobs']
+_skip = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'zones.json'), encoding='utf-8')).get('ext_spawn_skip', []))
+for mid, x in _ext.items():
+    for mp in x.get('spawn', []):
+        if mp in _skip or mp in mobs.get(mid, {}):
+            continue
+        mobs.setdefault(mid, {})[mp] = 1                 # amount not in the list
+        area_n.setdefault(mp, {}).setdefault('ext', 0)
+        area_n[mp]['ext'] += 1
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from md_spawns import md_spawns
 mobdb = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'mobs.json'), encoding='utf-8'))

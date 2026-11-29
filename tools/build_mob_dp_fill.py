@@ -23,6 +23,7 @@ NAMES = {   # English names for stubs whose server name is the aegis name (from 
     22174: 'Dimensional Criminal Rigel',
 }
 STATS = ('str', 'agi', 'vit', 'int', 'dex', 'luk')
+EXT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ext_monsters.json'), encoding='utf-8'))['mobs']
 RACE = {r.lower(): r for r in ('Formless', 'Undead', 'Brute', 'Plant', 'Insect', 'Fish', 'Demon', 'Demihuman', 'Angel', 'Dragon')}
 CHECK = ('lv', 'hp', 'def', 'mdef', 'res', 'mres', *STATS, 'race', 'ele', 'eleLv', 'size')
 num = lambda s: int(str(s).replace('.', '').replace(',', '')) if s not in (None, '') else 0
@@ -79,15 +80,23 @@ for mid in cands:
     ign = set(s.get('ignore') or []) | set((d or {}).get('ignoreDP') or [])
     if {'Melee', 'Ranged', 'Magic'} <= ign:
         why['1 damage'] += 1; continue
-    if not d:                                     # priority 2 (user, 2026-11-29): the server's own values when they are complete
+    if not d and str(mid) in EXT:                 # priority 2: the monster list the user sent (tools/ext_monsters.json)
+        x = EXT[str(mid)]
+        ign = set(s.get('ignore') or [])
+        fill[str(mid)] = {**{k: v for k, v in x.items() if k != 'spawn'}, 'raceGroups': s.get('raceGroups') or [], 'amotion': 0,
+                          'ignore': sorted(ign), 'full': True, 'srcExt': True}
+        why['list values (no Divine Pride data)'] = why.get('list values (no Divine Pride data)', 0) + 1
+        pick += ([mid] if own[mid]['self'] else []) + own[mid]['vars']
+        continue
+    if not d:                                     # priority 3 (user, 2026-11-29): the server's own values when they are complete
         if s.get('hp', 0) > 1 and s.get('lv', 0) > 1 and not all(s.get(k, 0) <= 1 for k in STATS):
             fill[str(mid)] = {'srcServer': True}
             why['server values (no Divine Pride data)'] = why.get('server values (no Divine Pride data)', 0) + 1
             pick += ([mid] if own[mid]['self'] else []) + own[mid]['vars']
             continue
         why['no Divine Pride data'] += 1; continue
-    if (s.get('dp') and not s.get('server')) or stub(s, d):        # stub (or filled whole on an earlier run)
-        name = NAMES.get(mid) or s['name']
+    if (s.get('dp') and not s.get('server') and not s.get('srcExt')) or stub(s, d):        # stub (or filled whole on an earlier run)
+        name = NAMES.get(mid) or (s['name'] if s['name'] != str(mid) else None) or EXT.get(str(mid), {}).get('name') or s['name']
         fill[str(mid)] = {
             'name': name, 'aegis': s.get('aegis') or d['sprite'], 'atk': min(65535, (d['atk'] + d['atk2']) // 2), 'atk2': min(65535, (d['matk'] + d['matk2']) // 2),   # renewal mob_db: Attack = ATK, Attack2 = MATK (middle of Divine Pride's ranges)
             **{k: d[k] for k in ('lv', 'hp', 'def', 'mdef', 'res', 'mres', *STATS, 'size', 'race', 'ele', 'eleLv', 'range', 'adelay')},

@@ -1,0 +1,233 @@
+{
+ "_doc": "Buffs / forms / passives of the kRO skills the server lacks, as item-bonus scripts ({lv} = buff level). Numbers from the Divine Pride kRO descriptions. Form passives (Beasty Nose, Sharp Eyes, Wolf / Raptorial Instinct) are part of their form's script. 'sc' names are used by the skill-ratio code (SC.getSCE).",
+ "buffs": {
+  "DR_WEREWOLF": {
+   "sc": "SC_WEREWOLF",
+   "name": "Shape Shift: Werewolf",
+   "maxLv": 1,
+   "kind": "self",
+   "script": "bonus bMaxHPrate,10; bonus bAspdRate,getskilllv(\"DR_BEASTY_NOSE\");",
+   "sizeTable": {
+    "skill": "KR_WOLF_INSTINCT",
+    "small": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "medium": [
+     1,
+     1,
+     3,
+     3,
+     5,
+     5,
+     7,
+     7,
+     8,
+     8
+    ],
+    "large": [
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5
+    ]
+   }
+  },
+  "DR_WERERAPTOR": {
+   "sc": "SC_WERERAPTOR",
+   "name": "Shape Shift: Wereraptor",
+   "maxLv": 1,
+   "kind": "self",
+   "script": "bonus bHit,5*getskilllv(\"DR_SHARPE_EYES\");",
+   "sizeTable": {
+    "skill": "KR_RAPTORIAL_INSTINCT",
+    "small": [
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5
+    ],
+    "medium": [
+     1,
+     1,
+     3,
+     3,
+     5,
+     5,
+     7,
+     7,
+     8,
+     8
+    ],
+    "large": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "DR_BLOOD_HOWLING": {
+   "sc": "SC_BLOOD_HOWLING",
+   "name": "Blood Howling",
+   "maxLv": 5,
+   "kind": "self",
+   "form": "SC_WEREWOLF",
+   "script": "bonus bStr,2*{lv}; bonus bLuk,2*{lv}; bonus bHit,10*{lv};"
+  },
+  "DR_ENRAGE_WOLF": {
+   "sc": "SC_ENRAGE_WOLF",
+   "name": "Enrage Wolf",
+   "maxLv": 5,
+   "kind": "self",
+   "form": "SC_WEREWOLF",
+   "script": "bonus bShortAtkRate,2*{lv};"
+  },
+  "DR_PREENING": {
+   "sc": "SC_PREENING",
+   "name": "Preening",
+   "maxLv": 5,
+   "kind": "self",
+   "form": "SC_WERERAPTOR",
+   "script": "bonus bAgi,2*{lv}; bonus bDex,2*{lv}; bonus bFlee,10*{lv};"
+  },
+  "DR_ENRAGE_RAPTOR": {
+   "sc": "SC_ENRAGE_RAPTOR",
+   "name": "Enrage Raptor",
+   "maxLv": 5,
+   "kind": "self",
+   "form": "SC_WERERAPTOR",
+   "script": "bonus bLongAtkRate,2*{lv};"
+  },
+  "DR_NATURE_SHIELD": {
+   "sc": "SC_NATURE_SHIELD",
+   "name": "Nature Shield",
+   "maxLv": 10,
+   "kind": "self",
+   "script": "bonus bDef,10*{lv}; bonus bInt,{lv}; bonus bVit,{lv}; bonus bMdef,{lv};"
+  },
+  "DR_TRUTH_OF_ICE": {
+   "sc": "SC_TRUTH_OF_ICE",
+   "name": "Truth of Ice",
+   "maxLv": 1,
+   "kind": "self",
+   "script": "bonus2 bMagicAtkEle,Ele_Water,10;"
+  },
+  "DR_TRUTH_OF_WIND": {
+   "sc": "SC_TRUTH_OF_WIND",
+   "name": "Truth of Wind",
+   "maxLv": 1,
+   "kind": "self",
+   "script": "bonus2 bMagicAtkEle,Ele_Wind,10;"
+  },
+  "DR_TRUTH_OF_EARTH": {
+   "sc": "SC_TRUTH_OF_EARTH",
+   "name": "Truth of Earth",
+   "maxLv": 1,
+   "kind": "self",
+   "script": "bonus2 bMagicAtkEle,Ele_Earth,10;"
+  },
+  "KR_IRON_HOWLING": {
+   "sc": "SC_IRON_HOWLING",
+   "name": "Iron Howling",
+   "maxLv": 5,
+   "kind": "self",
+   "form": "SC_WEREWOLF",
+   "script": "bonus2 bSubEle,Ele_All,20+5*{lv};"
+  },
+  "KR_WIND_VEIL": {
+   "sc": "SC_WIND_VEIL",
+   "name": "Wind Veil",
+   "maxLv": 5,
+   "kind": "self",
+   "form": "SC_WERERAPTOR",
+   "script": "if ({lv}==1) bonus2 bSubEle,Ele_All,10; if ({lv}==2) bonus2 bSubEle,Ele_All,14; if ({lv}==3) bonus2 bSubEle,Ele_All,18; if ({lv}==4) bonus2 bSubEle,Ele_All,24; if ({lv}==5) bonus2 bSubEle,Ele_All,30;"
+  },
+  "AT_PULSE_OF_MADNESS": {
+   "sc": "SC_PULSE_OF_MADNESS",
+   "name": "Pulse of Madness",
+   "maxLv": 5,
+   "kind": "self",
+   "form": "SC_WEREWOLF",
+   "script": ""
+  },
+  "AT_ALPHA_PHASE": {
+   "sc": "SC_ALPHA_PHASE",
+   "name": "Alpha Phase",
+   "maxLv": 5,
+   "kind": "self",
+   "form": "SC_WEREWOLF",
+   "script": ""
+  },
+  "AT_FLIP_FLAP": {
+   "sc": "SC_FLIP_FLAP",
+   "name": "Flip Flap",
+   "maxLv": 5,
+   "kind": "party",
+   "form": "SC_WERERAPTOR",
+   "script": "bonus bLongAtkRate,6*{lv}; bonus bCritical,3*{lv};"
+  },
+  "AT_APEX_PHASE": {
+   "sc": "SC_APEX_PHASE",
+   "name": "Apex Phase",
+   "maxLv": 5,
+   "kind": "self",
+   "form": "SC_WERERAPTOR",
+   "script": ""
+  },
+  "AT_ZEPHYR_LINK": {
+   "sc": "SC_ZEPHYR_LINK",
+   "name": "Zephyr Link (Pinion Shot ครบ 6 ครั้ง)",
+   "maxLv": 1,
+   "kind": "party",
+   "script": "bonus bShortAtkRate,15; bonus bLongAtkRate,15; bonus2 bMagicAtkEle,Ele_All,15;"
+  },
+  "AT_NATURE_HARMONY": {
+   "sc": "SC_NATURE_HARMONY",
+   "name": "Nature Harmony",
+   "maxLv": 5,
+   "kind": "self",
+   "script": "bonus2 bMagicAtkEle,Ele_Water,30*{lv}; bonus2 bMagicAtkEle,Ele_Wind,30*{lv}; bonus2 bMagicAtkEle,Ele_Earth,30*{lv}; bonus2 bSubEle,Ele_Water,-30; bonus2 bSubEle,Ele_Wind,-30; bonus2 bSubEle,Ele_Earth,-30;"
+  },
+  "AT_MADNESS_STAGE": {
+   "sc": "SC_MADNESS",
+   "name": "Madness: ขั้นที่ติดอยู่ (1-3) – Alitea / Werewolf",
+   "maxLv": 3,
+   "kind": "item",
+   "form": "SC_WEREWOLF",
+   "script": ""
+  }
+ },
+ "passives": {
+  "DR_NATURE_LOGIC": "bonus bMatk,20+5*{lv};",
+  "KR_NATURE_VIGOUR": "bonus bMaxSPrate,2*{lv}; bonus bSPrecovRate,10*{lv};",
+  "AT_SIXTH_SENSE": "bonus bPAtk,2*{lv}; bonus bCritical,2*{lv};",
+  "AT_NATURE_AID": "bonus bSMatk,4*{lv};"
+ }
+}

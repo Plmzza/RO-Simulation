@@ -1,0 +1,8 @@
+{
+ "AT_GLACIER_NOVA": "Glacial Nova", "AT_GLACIER_SHARD": "Glacial Shard", "AT_GLACIER_MONOLITH": "Glacial Monolith",
+ "AT_GLACIER_STOMP": "Glacial Stomp", "AT_NATURE_RAGE": "Nature Fury", "AT_SAVAGE_LUNGE": "Savage Lunge",
+ "AT_TEMPEST_FLAP": "Tempest Flap", "DK_SERVANT_W_CLEAVE": "Servant Weapon - Cleave", "MT_OVERDRIVE_PROTOCAL": "Overdrive Protocol",
+ "WH_SOLIDTRAP_ATK": "Primed Solid Trap", "WH_DEEPBLINDTRAP_ATK": "Primed Deep Blind Trap", "WH_FLAMETRAP_ATK": "Primed Flame Trap",
+ "WH_SWIFTTRAP_ATK": "Primed Swift Trap", "WH_PRIMED_TRAP": "Primed Trap", "TR_FUGUE_DES_FLECHES": "Fuga de Fleche",
+ "SS_KAGEGEKIRYU": "Shadow Torrent", "SHC_VENOMIGNITION": "Venom Ignition"
+}

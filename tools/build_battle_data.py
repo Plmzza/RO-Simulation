@@ -62,7 +62,7 @@ for k, v in fill.items():          # stub or missing in the server mob_db: Divin
         continue
     old = out_mobs.get(int(k))
     srv = {kk: old[kk] for kk in v if old and kk in old and kk != 'full'}
-    out_mobs[int(k)] = {**(old or {}), **v, 'dp': True, **({'server': srv} if srv and not v.get('full') else {})}
+    out_mobs[int(k)] = {**(old or {}), **v, **({} if v.get('srcExt') else {'dp': True}), **({'server': srv} if srv and not v.get('full') else {})}
 json.dump({str(k): v for k, v in out_mobs.items()}, open(f'{out}/mobs.json', 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 json.dump({'attr': attr, 'size': size}, open(f'{out}/battle.json', 'w', encoding='utf-8'), separators=(',', ':'))

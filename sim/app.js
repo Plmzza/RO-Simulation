@@ -60,7 +60,7 @@ function equipmentInput() {
   return out;
 }
 const baseInput = () => ({ jobId: S.jobId, trans: S.trans, baseLv: S.baseLv, jobLv: S.jobLv, base: S.base, traitBase: S.trait,
-  skills: { ...S.skills, ...linkSkills() }, equipment: equipmentInput() });
+  skills: { ...S.skills, ...linkSkills() }, equipment: equipmentInput(), pet: S.pet || null });
 let build, avail;
 function compute() {
   const input = baseInput();
@@ -177,7 +177,9 @@ function linkSkills() {
   return out;
 }
 const NOIMG = `this.outerHTML='<span class=noimg></span>'`;
-const iconI = (id) => `<img src="icons/i/${id}.png" alt="" loading="lazy" onerror="${NOIMG}">`;
+// items with no client icon (server-only items, tools/extra_items.json): Divine Pride's icon, then the empty box
+const NOIMG_DP = (id) => `if(!this.dataset.dp){this.dataset.dp=1;this.src='https://static.divine-pride.net/images/items/item/${id}.png'}else{${NOIMG}}`;
+const iconI = (id) => `<img src="icons/i/${id}.png" alt="" loading="lazy" onerror="${NOIMG_DP(id)}">`;
 const iconS = (n) => `<img class="ic" src="icons/s/${n}.png" alt="" loading="lazy" onerror="${NOIMG}">`;
 function setSkill(name, lv) {
   const d = skillDef(name);
@@ -729,6 +731,16 @@ function renderInv() {
     const h = list.map((c) => `<div class="ii${on.has(c.id) ? ' on' : ''}${c.usable ? '' : ' off'}${replaced.has(c.id) ? ' weak' : ''}" data-cons="${c.id}">${iconI(c.id)}</div>`).join('');
     $('invList').innerHTML = fill(h, list.length);
     $('invFoot').innerHTML = `<span>ใช้อยู่ ${S.consumables.length}</span><span class="grow"></span><button id="consClear">เลิกใช้ทั้งหมด</button>`;
+  } else if (S.ui.invTab === 'pet') {
+    // pets (data/pets.json): one pet at a time, its bonus by intimacy
+    $('invTools').innerHTML = `<input id="invQ" placeholder="ค้นหาสัตว์เลี้ยง…" value="${esc(invSearch)}">`;
+    const list = Object.entries(db.pets || {}).filter(([, p]) => !q || p.name.toLowerCase().includes(q) || (p.eggName || '').toLowerCase().includes(q));
+    const h = list.map(([k, p]) => `<div class="ii${S.pet?.id === k ? ' on' : ''}${p.script ? '' : ' off'}" data-pet="${esc(k)}" data-tip="${esc(p.name)}${p.note ? ' · ' + esc(p.note) : ''}">${iconI(p.egg)}</div>`).join('');
+    $('invList').innerHTML = fill(h, list.length);
+    const cur = S.pet && db.pets?.[S.pet.id];
+    const IN = [['loyal', 'Loyal'], ['cordial', 'Cordial'], ['neutral', 'Neutral'], ['shy', 'Shy'], ['awkward', 'Awkward']];
+    $('invFoot').innerHTML = cur ? `<span>${esc(cur.name)}</span><select id="petInt">${IN.map(([v, t]) => `<option value="${v}" ${(S.pet.intimacy || 'loyal') === v ? 'selected' : ''}>${t}</option>`).join('')}</select><span class="grow"></span><button id="petOff">ไม่ใช้</button>`
+      : '<span class="muted">ดับเบิลคลิกไข่เพื่อพาสัตว์เลี้ยงไปด้วย</span>';
   } else {
     $('invTools').innerHTML = `<input id="invQ" placeholder="ค้นหา…" value="${esc(invSearch)}">`;
     const worn = new Set(Object.values(S.equipped));
@@ -743,17 +755,23 @@ function renderInv() {
 }
 $('invTabs').onclick = (e) => { const t = e.target.dataset.t; if (t) { S.ui.invTab = t; invSearch = ''; renderInv(); save(); } };
 $('wInv').addEventListener('input', (e) => { if (e.target.id === 'invQ') { invSearch = e.target.value; const p = e.target.selectionStart; renderInv(); $('invQ').focus(); $('invQ').setSelectionRange(p, p); } });
-$('wInv').addEventListener('change', (e) => { if (e.target.id === 'invAll') { S.ui.invAll = e.target.checked; renderInv(); save(); } });
+$('wInv').addEventListener('change', (e) => {
+  if (e.target.id === 'invAll') { S.ui.invAll = e.target.checked; renderInv(); save(); }
+  if (e.target.id === 'petInt' && S.pet) { S.pet = { ...S.pet, intimacy: e.target.value }; refresh(); }
+});
 $('wInv').addEventListener('click', (e) => {
   if (e.target.id === 'consClear') { S.consumables = []; refresh(); return; }
+  if (e.target.id === 'petOff') { S.pet = null; refresh(); return; }
   if (e.target.id === 'invNew') { openCraft(newDraft()); return; }
-  const el = e.target.closest('[data-cons],[data-inv]');
+  const el = e.target.closest('[data-cons],[data-inv],[data-pet]');
   if (el) { document.querySelectorAll('#invList .ii.sel').forEach((x) => x.classList.remove('sel')); el.classList.add('sel'); }
 });
 // double click: use a consumable (again = stop using) / wear or take off equipment, like the client
 $('wInv').addEventListener('dblclick', (e) => {
   const c = e.target.closest('[data-cons]');
   if (c) { toggleCons(Number(c.dataset.cons)); return; }
+  const pt = e.target.closest('[data-pet]');
+  if (pt) { const k = pt.dataset.pet; S.pet = S.pet?.id === k ? null : { id: k, intimacy: S.pet?.intimacy || 'loyal' }; refresh(); return; }
   const it = e.target.closest('[data-inv]');
   if (it) toggleWear(it.dataset.inv);
 });
@@ -1162,6 +1180,7 @@ const BUFF_LINES = [
   ['Ninja', 'Ninja Kagerou Oboro Shinkiro Shiranui'],
   ['Gunslinger', 'Gunslinger Rebellion Night_Watch'],
   ['Summoner', 'Summoner Spirit_Handler'],
+  ['Druid', 'Druid Karnos Alitea'],
   ['Super Novice', 'Novice Supernovice Super_Baby Super_Novice Hyper_Novice'],
 ];
 const LINE_OF = {};

@@ -27,6 +27,7 @@ const B = {
   bDef: ['combat', 30, 'DEF'], bDefRate: ['combat', 30.5, 'DEF', 1], bDef2: ['combat', 30.6, 'Soft DEF'], bMdef: ['combat', 31, 'MDEF'],
   bMdefRate: ['combat', 31.5, 'MDEF', 1], bMdef2: ['combat', 31.6, 'Soft MDEF'], bRes: ['combat', 32, 'RES'], bMres: ['combat', 33, 'MRES'],
   bHPlus: ['combat', 34, 'H.Plus'], bCRate: ['combat', 35, 'C.Rate'], bCritAtkRate: ['combat', 36, 'Damage คริติคอล', 1],
+  bHitDamageRate: ['combat', 36.2, 'HIT Damage ทางกายภาพ (ยังไม่รวมในการคำนวณ)', 1],
   bShortAtkRate: ['combat', 37, 'Damage ทางกายภาพระยะใกล้', 1], bLongAtkRate: ['combat', 38, 'Damage ทางกายภาพระยะไกล', 1],
   bPerfectHitRate: ['combat', 39, 'Perfect Hit', 1], bPerfectHitAddRate: ['combat', 39, 'Perfect Hit', 1],
   bAspd: ['ability', 40, 'ASPD'], bAspdRate: ['ability', 41, 'ASPD', 1], bDelayrate: ['ability', 42, 'Delay หลังใช้สกิล', 1],

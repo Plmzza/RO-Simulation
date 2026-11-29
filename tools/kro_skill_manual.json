@@ -1,0 +1,5 @@
+{
+ "_doc": "Skills Divine Pride has no description for (fills/overrides tools/kro_skill_data.json). Sources: JP player notes after the 2026-04 JP release (note.com): Glacier Nova 10800% water magic around an Ice Pillar, Ground Bloom 27000% earth magic 13x13 after 12 earth-magic counters. Values not verified per level.",
+ "AT_GLACIER_NOVA": {"kind": "Active", "type": "Magic", "ele": "Water", "hits": 1, "ratio": [10800, 10800, 10800, 10800, 10800, 10800, 10800, 10800, 10800, 10800], "baseLvScale": true, "stat": "spl", "coef": 35, "coefSrc": "est", "note": "auto-cast from an Ice Pillar when using Alitea water magic"},
+ "KR_GROUND_BLOOM": {"kind": "Active", "type": "Magic", "ele": "Earth", "hits": 1, "maxLv": 1, "ratio": [27000], "baseLvScale": true, "note": "after 12 earth-magic counters (Karnos 1, Alitea 2 each); heals 15% HP"}
+}

@@ -1,0 +1,12 @@
+{
+ "_doc": "Druid line (kRO 2025 / JP 2026-04). No public HP/SP/ASPD/job-bonus tables and rAthena has no Druid yet: tables are copied from the nearest job by tier (user decision 2026-11-29: estimate from similar jobs, mark as estimated). Job ids 4352-4354 are placeholders. Equippable: Dagger, Axe, Mace (GungHo job guide).",
+ "jobs": [
+  {"id": 4352, "name": "Druid", "class": "Druid", "mapid": 11, "baseClass": 4352, "baseJob": 4352, "inherit": ["Novice"],
+   "tablesFrom": "Gunslinger", "aspdFrom": "Merchant", "maxStat": 99, "maxAspd": 190, "traits": false},
+  {"id": 4353, "name": "Karnos", "class": "Karnos", "mapid": 267, "baseClass": 4352, "baseJob": 4353, "inherit": ["Druid", "Novice"],
+   "tablesFrom": "Rebellion", "aspdFrom": "Mechanic", "maxStat": 130, "maxAspd": 193, "traits": false},
+  {"id": 4354, "name": "Alitea", "class": "Alitea", "mapid": 4363, "baseClass": 4352, "baseJob": 4353, "inherit": ["Druid", "Karnos", "Novice"],
+   "tablesFrom": "Night_Watch", "aspdFrom": "Meister", "maxStat": 130, "maxAspd": 193, "traits": true}
+ ],
+ "weapons": ["Fist", "Dagger", "1hAxe", "2hAxe", "Mace", "2hMace", "Shield"]
+}

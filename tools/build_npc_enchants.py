@@ -483,6 +483,13 @@ try:
 except Exception as ex:      # hints are optional
     print('!! hints skipped', ex)
 
+# enchants that sit next to another one (tools/enchant_alongside.json)
+_al = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'enchant_alongside.json'), encoding='utf-8'))['rules']
+for d in defs.values():
+    for k, lst in d['slots'].items():
+        for r in _al:
+            if r['with'] in lst:
+                lst += [x for x in r['add'] if x not in lst]
 json.dump(out, open(path, 'w', encoding='utf-8'), separators=(',', ':'))
 for s in stats:
     print(*s)

@@ -694,7 +694,7 @@ export function calculateDamage(db, build, opt) {
     if (ign) mdef = mdef - mdef * ign / 100;
     if (mdef < 0) mdef = 0;
     let mres = mob.mres;
-    mres = mres - Math.min(50, bonusOf(T, 'bIgnoreMresRaceRate', raceKey, 'RC_All') + (scActive.SC_A_VITA?.val2 || 0)) * mres / 100;
+    mres = mres - Math.min(50, (bonusOf(T, 'bIgnoreMResRaceRate', raceKey, 'RC_All') + bonusOf(T, 'bIgnoreMresRaceRate', raceKey, 'RC_All'))   /* rAthena spells it bIgnoreMResRaceRate */ + (scActive.SC_A_VITA?.val2 || 0)) * mres / 100;
     // battle_calc_cardfix_debuff: statuses on the target that raise magic damage of an element
     const tsc = mob.debuffActive || {};
     const debuffFix = (tsc.SC_MAGIC_POISON ? 50 : 0) + ({ Fire: tsc.SC_CLIMAX_BLOOM ? 100 : 0, Earth: tsc.SC_CLIMAX_EARTH ? 100 : 0,

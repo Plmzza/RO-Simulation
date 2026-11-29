@@ -1,0 +1,14 @@
+{
+ "_doc": "Pets the server pet_db has no bonus script for (GGT pets / Blue Unicorn). Bonuses from the item list the user sent (2026-11-29), given at Loyal intimacy. Key: mob id, or egg:<egg item id> when the server has no such monster. build_pets.py adds them.",
+ "pets": {
+  "3261": {"name": "Blue unicorn", "egg": 9068, "script": "if (getpetinfo(PETINFO_INTIMATE) >= PET_INTIMATE_LOYAL) { bonus bPAtk,5; bonus bSMatk,5; bonus2 bAddRace,RC_All,5; bonus2 bMagicAddRace,RC_All,5; }"},
+  "egg:9178": {"name": "Dancing Marionette", "egg": 9178, "script": "if (getpetinfo(PETINFO_INTIMATE) >= PET_INTIMATE_LOYAL) { bonus bVariableCastrate,-3; }"},
+  "egg:9179": {"name": "Hylozoist", "egg": 9179, "script": "if (getpetinfo(PETINFO_INTIMATE) >= PET_INTIMATE_LOYAL) { bonus bLuk,2; bonus bCritical,3; }"},
+  "egg:9180": {"name": "Malicious Ghost", "egg": 9180, "script": "if (getpetinfo(PETINFO_INTIMATE) >= PET_INTIMATE_LOYAL) { bonus bCritical,9; bonus bShortAtkRate,3; }"},
+  "egg:9181": {"name": "Disguise", "egg": 9181, "script": "if (getpetinfo(PETINFO_INTIMATE) >= PET_INTIMATE_LOYAL) { bonus bAgi,3; }"},
+  "egg:9195": {"name": "Celine Kimi", "egg": 9195, "script": "if (getpetinfo(PETINFO_INTIMATE) >= PET_INTIMATE_LOYAL) { bonus2 bAddEle,Ele_All,5; bonus2 bMagicAddEle,Ele_All,5; bonus bVariableCastrate,-3; bonus bDelayrate,-2; }"},
+  "egg:9038": {"name": "Winter Maiden", "egg": 9038, "script": "", "note": "Drop rate +4% (not a combat bonus)"},
+  "egg:9064": {"name": "Elephant", "egg": 9064, "script": "", "note": "Drop rate +4% (not a combat bonus)"},
+  "egg:9162": {"name": "Fumi Hausu", "egg": 9162, "script": "if (getpetinfo(PETINFO_INTIMATE) >= PET_INTIMATE_LOYAL) { bonus bFlee2,20; }", "note": "+ Drop rate 4%"}
+ }
+}

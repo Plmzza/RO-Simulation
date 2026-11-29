@@ -1,0 +1,786 @@
+{
+ "DR_WEREWOLF": {
+  "id": 6524,
+  "name": "Werewolf",
+  "ko": "변신 : 맹수",
+  "maxLv": 1,
+  "nameGuessed": true
+ },
+ "DR_ENRAGE_WOLF": {
+  "id": 6525,
+  "name": "Enrage Wolf",
+  "ko": "격앙 : 맹수",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "DR_NOMERCY_CLAW": {
+  "id": 6526,
+  "name": "Nomercy Claw",
+  "ko": "노머시 클로",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_CRUEL_BITE": {
+  "id": 6527,
+  "name": "Cruel Bite",
+  "ko": "크루얼 바이트",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_HUNGER": {
+  "id": 6528,
+  "name": "Hunger",
+  "ko": "굶주림",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_BLOOD_HOWLING": {
+  "id": 6529,
+  "name": "Blood Howling",
+  "ko": "피의 포효",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "DR_BEASTY_NOSE": {
+  "id": 6530,
+  "name": "Beasty Nose",
+  "ko": "맹수의 후각",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_WERERAPTOR": {
+  "id": 6531,
+  "name": "Wereraptor",
+  "ko": "변신 : 맹금",
+  "maxLv": 1,
+  "nameGuessed": true
+ },
+ "DR_ENRAGE_RAPTOR": {
+  "id": 6532,
+  "name": "Enrage Raptor",
+  "ko": "격앙 : 맹금",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "DR_SHOOTING_FEATHER": {
+  "id": 6533,
+  "name": "Shooting Feather",
+  "ko": "슈팅 페더",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_FLICKING_TONADO": {
+  "id": 6534,
+  "name": "Flicking Tonado",
+  "ko": "플릭킹 토네이도",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_LOW_FLIGHT": {
+  "id": 6535,
+  "name": "Low Flight",
+  "ko": "로우 플라이트",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_PREENING": {
+  "id": 6536,
+  "name": "Preening",
+  "ko": "깃털 고르기",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "DR_SHARPE_EYES": {
+  "id": 6537,
+  "name": "Sharpe Eyes",
+  "ko": "예리한 시각",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_TRUTH_OF_ICE": {
+  "id": 6538,
+  "name": "Truth Of Ice",
+  "ko": "얼음의 진리",
+  "maxLv": 1,
+  "nameGuessed": true
+ },
+ "DR_ICE_TOTEM": {
+  "id": 6539,
+  "name": "Ice Totem",
+  "ko": "아이스 토템",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_ICE_CLOUD": {
+  "id": 6540,
+  "name": "Ice Cloud",
+  "ko": "아이스 클라우드",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_TRUTH_OF_WIND": {
+  "id": 6541,
+  "name": "Truth Of Wind",
+  "ko": "바람의 진리",
+  "maxLv": 1,
+  "nameGuessed": true
+ },
+ "DR_CUTTING_WIND": {
+  "id": 6542,
+  "name": "Cutting Wind",
+  "ko": "커팅 윈드",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_WIND_BOMB": {
+  "id": 6543,
+  "name": "Wind Bomb",
+  "ko": "윈드 봄",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_TRUTH_OF_EARTH": {
+  "id": 6544,
+  "name": "Truth Of Earth",
+  "ko": "대지의 진리",
+  "maxLv": 1,
+  "nameGuessed": true
+ },
+ "DR_EARTH_FLOWER": {
+  "id": 6545,
+  "name": "Earth Flower",
+  "ko": "어스 플라워",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_AROUND_FLOWER": {
+  "id": 6546,
+  "name": "Around Flower",
+  "ko": "어라운드 플라워",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_NATURE_SHIELD": {
+  "id": 6547,
+  "name": "Nature Shield",
+  "ko": "자연의 방패",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "DR_NATURE_LOGIC": {
+  "id": 6548,
+  "name": "Nature Logic",
+  "ko": "자연의 이치",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "KR_NASTY_SLASH": {
+  "id": 6549,
+  "name": "Nasty Slash",
+  "ko": "네스티 슬래쉬",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "KR_DOUBLE_SLASH": {
+  "id": 6550,
+  "name": "Double Slash",
+  "ko": "더블 슬래쉬",
+  "maxLv": 10
+ },
+ "KR_CLAW_WAVE": {
+  "id": 6551,
+  "name": "Claw Wave",
+  "ko": "클로 웨이브",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "KR_CHOP_CHOP": {
+  "id": 6552,
+  "name": "Chop Chop",
+  "ko": "춉춉",
+  "maxLv": 10
+ },
+ "KR_IRON_HOWLING": {
+  "id": 6553,
+  "name": "Iron Howling",
+  "ko": "철의 포효",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "KR_WOLF_INSTINCT": {
+  "id": 6554,
+  "name": "Wolf Instinct",
+  "ko": "맹수의 본능",
+  "maxLv": 10
+ },
+ "KR_SHARPEN_GUST": {
+  "id": 6555,
+  "name": "Sharpen Gust",
+  "ko": "샤픈 거스트",
+  "maxLv": 10
+ },
+ "KR_SHARPEN_HAIL": {
+  "id": 6556,
+  "name": "Sharpen Hail",
+  "ko": "샤픈 헤일",
+  "maxLv": 10
+ },
+ "KR_TYPHOON_WING": {
+  "id": 6557,
+  "name": "Typhoon Wing",
+  "ko": "태풍 날개",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "KR_FEATHER_SPRINKLE": {
+  "id": 6558,
+  "name": "Feather Sprinkle",
+  "ko": "페더 스프링클",
+  "maxLv": 5
+ },
+ "KR_WIND_VEIL": {
+  "id": 6559,
+  "name": "Wind Veil",
+  "ko": "바람 장막",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "KR_RAPTORIAL_INSTINCT": {
+  "id": 6560,
+  "name": "Raptorial Instinct",
+  "ko": "맹금의 본능",
+  "maxLv": 10
+ },
+ "KR_ICE_PILLAR": {
+  "id": 6561,
+  "name": "Ice Pillar",
+  "ko": "아이스 필라",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "KR_ICE_SPLASH": {
+  "id": 6562,
+  "name": "Ice Splash",
+  "ko": "아이스 스플래시",
+  "maxLv": 10
+ },
+ "KR_THUNDERING_FOCUS": {
+  "id": 6563,
+  "name": "Thundering Focus",
+  "ko": "썬더링 포커스",
+  "maxLv": 10
+ },
+ "KR_THUNDERING_FOCUS_S": {
+  "id": 6564,
+  "name": "Thundering Focus S",
+  "ko": "강화 썬더링 포커스",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "KR_THUNDERING_ORB": {
+  "id": 6565,
+  "name": "Thundering Orb",
+  "ko": "썬더링 오브",
+  "maxLv": 10
+ },
+ "KR_THUNDERING_ORB_S": {
+  "id": 6566,
+  "name": "Thundering Orb S",
+  "ko": "강화 썬더링 오브",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "KR_THUNDERING_CALL": {
+  "id": 6567,
+  "name": "Thundering Call",
+  "ko": "썬더링 콜",
+  "maxLv": 10
+ },
+ "KR_THUNDERING_CALL_S": {
+  "id": 6568,
+  "name": "Thundering Call S",
+  "ko": "강화 썬더링 콜",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "KR_EARTH_DRILL": {
+  "id": 6569,
+  "name": "Earth Drill",
+  "ko": "어스 드릴",
+  "maxLv": 10
+ },
+ "KR_EARTH_STAMP": {
+  "id": 6570,
+  "name": "Earth Stamp",
+  "ko": "어스 스탬프",
+  "maxLv": 10
+ },
+ "KR_EARTH_BUD": {
+  "id": 6571,
+  "name": "Earth Bud",
+  "ko": "어스 버드",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "KR_NATURE_VIGOUR": {
+  "id": 6572,
+  "name": "Nature Vigour",
+  "ko": "자연의 활력",
+  "maxLv": 5
+ },
+ "KR_NATURE_PROTECTION": {
+  "id": 6573,
+  "name": "Nature Protection",
+  "ko": "자연의 보호",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "KR_GROUND_BLOOM": {
+  "id": 6574,
+  "name": "Ground Bloom",
+  "ko": "그라운드 블룸",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_SIXTH_SENSE": {
+  "id": 6575,
+  "name": "Sixth Sense",
+  "ko": "식스 센스",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_PULSE_OF_MADNESS": {
+  "id": 6576,
+  "name": "Pulse Of Madness",
+  "ko": "펄스 오브 매드니스",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_ALPHA_PHASE": {
+  "id": 6577,
+  "name": "Alpha Phase",
+  "ko": "알파 페이즈",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_PRIMAL_CLAW": {
+  "id": 6578,
+  "name": "Primal Claw",
+  "ko": "프라이멀 클로",
+  "maxLv": 5
+ },
+ "AT_FERAL_CLAW": {
+  "id": 6579,
+  "name": "Feral Claw",
+  "ko": "페럴 클로",
+  "maxLv": 5
+ },
+ "AT_ALPHA_CLAW": {
+  "id": 6580,
+  "name": "Alpha Claw",
+  "ko": "알파 클로",
+  "maxLv": 5
+ },
+ "AT_SAVAGE_LUNGE": {
+  "id": 6581,
+  "name": "Savage Lunge",
+  "ko": "세비지 런지",
+  "maxLv": 10
+ },
+ "AT_FRENZY_FANG": {
+  "id": 6582,
+  "name": "Frenzy Fang",
+  "ko": "프렌지 팽",
+  "maxLv": 5
+ },
+ "AT_FLIP_FLAP": {
+  "id": 6583,
+  "name": "Flip Flap",
+  "ko": "플립 플랩",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_FLIP_FLAP_TARGET": {
+  "id": 6584,
+  "name": "Flip Flap Target",
+  "ko": "Skill #6584",
+  "maxLv": 1,
+  "nameGuessed": true
+ },
+ "AT_APEX_PHASE": {
+  "id": 6585,
+  "name": "Apex Phase",
+  "ko": "에이펙스 페이즈",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_PINION_SHOT": {
+  "id": 6586,
+  "name": "Pinion Shot",
+  "ko": "피니언 샷",
+  "maxLv": 10
+ },
+ "AT_ZEPHYR_LINK": {
+  "id": 6587,
+  "name": "Zephyr Link",
+  "ko": "제피르 링크",
+  "maxLv": 1,
+  "nameGuessed": true
+ },
+ "AT_QUILL_SPEAR": {
+  "id": 6588,
+  "name": "Quill Spear",
+  "ko": "퀼 스피어",
+  "maxLv": 10
+ },
+ "AT_QUILL_SPEAR_S": {
+  "id": 6589,
+  "name": "Quill Spear S",
+  "ko": "퀼 스피어",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "AT_TEMPEST_FLAP": {
+  "id": 6590,
+  "name": "Tempest Flap",
+  "ko": "템페스트 플랩",
+  "maxLv": 10
+ },
+ "AT_AERO_SYNC": {
+  "id": 6591,
+  "name": "Aero Sync",
+  "ko": "에어로 싱크",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_GLACIER_MONOLITH": {
+  "id": 6592,
+  "name": "Glacial Monolith",
+  "ko": "글레이셜 모노리스",
+  "maxLv": 10
+ },
+ "AT_GLACIER_NOVA": {
+  "id": 6593,
+  "name": "Glacial Nova",
+  "ko": "글레이셜 노바",
+  "maxLv": 1
+ },
+ "AT_GLACIER_SHARD": {
+  "id": 6594,
+  "name": "Glacial Shard",
+  "ko": "글레이셜 샤드",
+  "maxLv": 10
+ },
+ "AT_GLACIER_STOMP": {
+  "id": 6595,
+  "name": "Glacial Stomp",
+  "ko": "글레이셜 스톰프",
+  "maxLv": 5
+ },
+ "AT_CHILLING_BLAST": {
+  "id": 6596,
+  "name": "Chilling Blast",
+  "ko": "칠링 블라스트",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_ROARING_PIERCER": {
+  "id": 6597,
+  "name": "Roaring Piercer",
+  "ko": "로어링 피어서",
+  "maxLv": 10
+ },
+ "AT_ROARING_PIERCER_S": {
+  "id": 6598,
+  "name": "Roaring Piercer S",
+  "ko": "강화 로어링 피어서",
+  "maxLv": 10,
+  "nameGuessed": true
+ },
+ "AT_ROARING_CHARGE": {
+  "id": 6599,
+  "name": "Roaring Charge",
+  "ko": "로어링 차지",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_ROARING_CHARGE_S": {
+  "id": 6600,
+  "name": "Roaring Charge S",
+  "ko": "강화 로어링 차지",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_FURIOS_STORM": {
+  "id": 6601,
+  "name": "Furios Storm",
+  "ko": "퓨리어스 스톰",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_TERRA_WAVE": {
+  "id": 6602,
+  "name": "Terra Wave",
+  "ko": "테라 웨이브",
+  "maxLv": 10
+ },
+ "AT_TERRA_HARVEST": {
+  "id": 6603,
+  "name": "Terra Harvest",
+  "ko": "테라 하베스트",
+  "maxLv": 10
+ },
+ "AT_SOLID_STOMP": {
+  "id": 6604,
+  "name": "Solid Stomp",
+  "ko": "솔리드 스톰프",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_GRAVITY_HOLE": {
+  "id": 6605,
+  "name": "Gravity Hole",
+  "ko": "그라비티 홀",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_NATURE_AID": {
+  "id": 6606,
+  "name": "Nature Aid",
+  "ko": "자연의 도움",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "AT_NATURE_HARMONY": {
+  "id": 6607,
+  "name": "Nature Harmony",
+  "ko": "자연의 조화",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "DK_SERVANT_W_CLEAVE": {
+  "id": 6608,
+  "name": "Servant Weapon - Cleave",
+  "ko": "서번트 웨폰 - 클리브",
+  "maxLv": 5
+ },
+ "IG_SHIELD_SLAM": {
+  "id": 6609,
+  "name": "Shield Slam",
+  "ko": "쉴드 슬램",
+  "maxLv": 5
+ },
+ "MT_OVERDRIVE_PROTOCAL": {
+  "id": 6610,
+  "name": "Overdrive Protocol",
+  "ko": "오버드라이브 프로토콜",
+  "maxLv": 4
+ },
+ "BO_RAMPANT_VINE": {
+  "id": 6611,
+  "name": "Rampant Vine",
+  "ko": "램펀트 바인",
+  "maxLv": 5
+ },
+ "SHC_VENOMIGNITION": {
+  "id": 6612,
+  "name": "Venom Ignition",
+  "ko": "베노미그니션",
+  "maxLv": 5
+ },
+ "ABC_PHANTOM_DAGGER": {
+  "id": 6613,
+  "name": "Phantom Dagger",
+  "ko": "팬텀 대거",
+  "maxLv": 5
+ },
+ "AG_WRAITH_DASH": {
+  "id": 6614,
+  "name": "Wraith Dash",
+  "ko": "레이쓰 대쉬",
+  "maxLv": 3
+ },
+ "EM_ELEMENTAL_INTEGRATION": {
+  "id": 6615,
+  "name": "Elemental Integration",
+  "ko": "엘레멘탈 인테그레이션",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "EM_BURNING_FLAME": {
+  "id": 6616,
+  "name": "Burning Flame",
+  "ko": "버닝 플레임",
+  "maxLv": 5
+ },
+ "EM_FROZEN_HAIL": {
+  "id": 6617,
+  "name": "Frozen Hail",
+  "ko": "프로즌 헤일",
+  "maxLv": 5
+ },
+ "EM_STORM_RISE": {
+  "id": 6618,
+  "name": "Storm Rise",
+  "ko": "스톰 라이즈",
+  "maxLv": 5
+ },
+ "EM_TERRA_BURST": {
+  "id": 6619,
+  "name": "Terra Burst",
+  "ko": "테라 버스트",
+  "maxLv": 5
+ },
+ "EM_VENOM_BOMBARD": {
+  "id": 6620,
+  "name": "Venom Bombard",
+  "ko": "베놈 봄바드",
+  "maxLv": 5
+ },
+ "CD_PUNITIO": {
+  "id": 6621,
+  "name": "Punitio",
+  "ko": "퍼니티오",
+  "maxLv": 5
+ },
+ "CD_LEX_EXPIATRIX": {
+  "id": 6622,
+  "name": "Lex Expiatrix",
+  "ko": "렉스 엑스피아트릭스",
+  "maxLv": 5
+ },
+ "IQ_BROKENHEAVEN": {
+  "id": 6623,
+  "name": "Broken Heaven",
+  "ko": "제0격 : 파천격",
+  "maxLv": 5
+ },
+ "WH_FRAGMENT_BOLT": {
+  "id": 6624,
+  "name": "Fragment Bolt",
+  "ko": "프래그먼트 볼트",
+  "maxLv": 5
+ },
+ "WH_PRIMED_TRAP": {
+  "id": 6625,
+  "name": "Primed Trap",
+  "ko": "프라임드 트랩",
+  "maxLv": 1
+ },
+ "WH_SOLIDTRAP_ATK": {
+  "id": 6626,
+  "name": "Primed Solid Trap",
+  "ko": "프라임드 솔리드 트랩",
+  "maxLv": 5
+ },
+ "WH_DEEPBLINDTRAP_ATK": {
+  "id": 6627,
+  "name": "Primed Deep Blind Trap",
+  "ko": "프라임드 딥 블라인드 트랩",
+  "maxLv": 5
+ },
+ "WH_SWIFTTRAP_ATK": {
+  "id": 6628,
+  "name": "Primed Swift Trap",
+  "ko": "프라임드 스위프트 트랩",
+  "maxLv": 5
+ },
+ "WH_FLAMETRAP_ATK": {
+  "id": 6629,
+  "name": "Primed Flame Trap",
+  "ko": "프라임드 플레임 트랩",
+  "maxLv": 5
+ },
+ "TR_FUGUE_DES_FLECHES": {
+  "id": 6630,
+  "name": "Fuga de Fleche",
+  "ko": "푸가 데 플레슈",
+  "maxLv": 5
+ },
+ "SS_SHINKIROU_GUNSHU": {
+  "id": 6631,
+  "name": "Shinkirou Gunshu",
+  "ko": "신기루 - 군집",
+  "maxLv": 1,
+  "nameGuessed": true
+ },
+ "SS_NOBORU": {
+  "id": 6632,
+  "name": "Noboru",
+  "ko": "차오르기",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "SS_KAGEGEKIRYU": {
+  "id": 6633,
+  "name": "Shadow Torrent",
+  "ko": "그림자 격류",
+  "maxLv": 10
+ },
+ "NW_TACTICAL_REPOSITIONING": {
+  "id": 6634,
+  "name": "Tactical Repositioning",
+  "ko": "택티컬 리포지셔닝",
+  "maxLv": 1,
+  "nameGuessed": true
+ },
+ "SKE_SEVENTH_KICK": {
+  "id": 6635,
+  "name": "Seventh Kick",
+  "ko": "칠성천각",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "SKE_SEVENTH_KICK_S": {
+  "id": 6636,
+  "name": "Seventh Kick S",
+  "ko": "칠성천각진",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "SOA_FIELD_OF_KIRIN": {
+  "id": 6637,
+  "name": "Field Of Kirin",
+  "ko": "황룡진",
+  "maxLv": 5,
+  "nameGuessed": true
+ },
+ "HN_WIND_CUTTER_TURBO": {
+  "id": 6638,
+  "name": "Wind Cutter Turbo",
+  "ko": "윈드 커터 터보",
+  "maxLv": 10
+ },
+ "HN_HIGH_MAGNUM_BREAK": {
+  "id": 6639,
+  "name": "High Magnum Break",
+  "ko": "하이 매그넘 브레이크",
+  "maxLv": 10
+ },
+ "SH_KI_SUL_AND_CHUL_HO": {
+  "id": 6640,
+  "name": "Ki Sul And Chul Ho",
+  "ko": "귀설 공명 - 철호",
+  "maxLv": 1,
+  "nameGuessed": true
+ },
+ "SH_KI_SUL_AND_HYUN_ROK": {
+  "id": 6641,
+  "name": "Ki Sul And Hyun Rok",
+  "ko": "귀설 공명 - 현록",
+  "maxLv": 1,
+  "nameGuessed": true
+ },
+ "AT_PLUME_PIERCER": {
+  "id": 6642,
+  "name": "Plume Piercer",
+  "ko": "플룸 피어서",
+  "maxLv": 5
+ },
+ "AT_NATURE_RAGE": {
+  "id": 6643,
+  "name": "Nature Fury",
+  "ko": "자연의 격노",
+  "maxLv": 5
+ }
+}

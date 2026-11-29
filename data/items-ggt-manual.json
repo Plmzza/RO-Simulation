@@ -1,0 +1,138 @@
+{
+ "300673": {
+  "loc": [
+   "Garment"
+  ],
+  "type": "Card",
+  "script": "bonus2 bAddSize,Size_All,4*(getequiprefinerycnt(EQI_GARMENT)/3);\nbonus2 bMagicAddSize,Size_All,4*(getequiprefinerycnt(EQI_GARMENT)/3);\nif (BaseLevel >= 175) { bonus bAllStats,15; }\nif (getequiprefinerycnt(EQI_GARMENT) >= 10) { bonus bAllStats,15; }\nif (Class == Job_Super_Novice_E || Class == Job_Hyper_Novice) { bonus2 bAddRace,RC_All,15; bonus2 bMagicAddRace,RC_All,15; bonus bMaxHPrate,15; }"
+ },
+ "300674": {
+  "loc": [
+   "Garment"
+  ],
+  "type": "Card",
+  "script": "bonus2 bAddSize,Size_All,4*(getequiprefinerycnt(EQI_GARMENT)/3);\nbonus2 bMagicAddSize,Size_All,4*(getequiprefinerycnt(EQI_GARMENT)/3);\nif (BaseLevel >= 175) { bonus bAllStats,15; }\nif (getequiprefinerycnt(EQI_GARMENT) >= 10) { bonus bAllStats,15; }\nif (Class == Job_Summoner || Class == Job_Spirit_Handler) { bonus2 bAddRace,RC_All,15; bonus2 bMagicAddRace,RC_All,15; bonus bMaxHPrate,15; }"
+ },
+ "300675": {
+  "loc": [
+   "Garment"
+  ],
+  "type": "Card",
+  "script": "bonus2 bAddSize,Size_All,4*(getequiprefinerycnt(EQI_GARMENT)/3);\nif (BaseLevel >= 175) { bonus bAllStats,15; }\nif (getequiprefinerycnt(EQI_GARMENT) >= 10) { bonus bAllStats,15; }\nif (Class == Job_Rebellion || Class == Job_Night_Watch) { bonus2 bAddRace,RC_All,15; bonus bCritical,20; bonus bLongAtkRate,15; }"
+ },
+ "300676": {
+  "loc": [
+   "Garment"
+  ],
+  "type": "Card",
+  "script": "bonus2 bAddSize,Size_All,4*(getequiprefinerycnt(EQI_GARMENT)/3);\nif (BaseLevel >= 175) { bonus bAllStats,15; }\nif (getequiprefinerycnt(EQI_GARMENT) >= 10) { bonus bAllStats,15; }\nif (Class == Job_Kagerou || Class == Job_Oboro || Class == Job_Shinkiro || Class == Job_Shiranui) { bonus2 bAddRace,RC_All,15; bonus bMaxHPrate,15; bonus bLongAtkRate,15; }"
+ },
+ "300677": {
+  "loc": [
+   "Garment"
+  ],
+  "type": "Card",
+  "script": "bonus2 bMagicAddSize,Size_All,4*(getequiprefinerycnt(EQI_GARMENT)/3);\nif (BaseLevel >= 175) { bonus bAllStats,15; }\nif (getequiprefinerycnt(EQI_GARMENT) >= 10) { bonus bAllStats,15; }\nif (Class == Job_Kagerou || Class == Job_Oboro || Class == Job_Shinkiro || Class == Job_Shiranui) { bonus2 bMagicAddRace,RC_All,15; bonus bMaxHPrate,15; bonus bMatkRate,15; }"
+ },
+ "300678": {
+  "loc": [
+   "Garment"
+  ],
+  "type": "Card",
+  "script": "bonus2 bAddSize,Size_All,4*(getequiprefinerycnt(EQI_GARMENT)/3);\nif (BaseLevel >= 175) { bonus bAllStats,15; }\nif (getequiprefinerycnt(EQI_GARMENT) >= 10) { bonus bAllStats,15; }\nif (Class == Job_Star_Emperor || Class == Job_Sky_Emperor || Class == Job_Star_Emperor2 || Class == Job_Sky_Emperor2) { bonus2 bAddRace,RC_All,15; bonus bCritical,20; bonus bShortAtkRate,15; }"
+ },
+ "300679": {
+  "loc": [
+   "Garment"
+  ],
+  "type": "Card",
+  "script": "bonus2 bMagicAddSize,Size_All,4*(getequiprefinerycnt(EQI_GARMENT)/3);\nif (BaseLevel >= 175) { bonus bAllStats,15; }\nif (getequiprefinerycnt(EQI_GARMENT) >= 10) { bonus bAllStats,15; }\nif (Class == Job_Soul_Reaper || Class == Job_Soul_Ascetic) { bonus2 bMagicAddRace,RC_All,15; bonus bMaxHPrate,15; bonus bMatkRate,15; }"
+ },
+ "300680": {
+  "loc": [
+   "Head_Low",
+   "Head_Mid",
+   "Head_Top"
+  ],
+  "type": "Card",
+  "script": "bonus bPAtk,2*(getrefine()/3);\nbonus bSMatk,2*(getrefine()/3);\nbonus2 bAddClass,Class_All,2*(getrefine()/3);\nbonus2 bMagicAddClass,Class_All,2*(getrefine()/3);\nif (getrefine() >= 13) { bonus2 bAddEle,Ele_All,10; bonus2 bMagicAddEle,Ele_All,10; }"
+ },
+ "_doc": "Hand-written scripts for GGT-only items (build_ggt_items.py applies them over the translated ones; force = add even when the description does not look like equipment). From the GGT client descriptions, 2026-11-29: upgrade cards 300673-300680, Loft Stones 27427-27433 (garment stones), Modification Orb (Vestige of Varmundt), Shadow Cross / Shinkiro & Shiranui Dim Crystal (autospell lines not simulated).",
+ "27427": {
+  "force": true,
+  "type": "Card",
+  "loc": [
+   "Garment"
+  ],
+  "script": "bonus bDelayrate,-5;\nbonus2 bAddClass,Class_All,5;\nbonus2 bMagicAddClass,Class_All,5;\nbonus bBaseAtk,50;"
+ },
+ "27428": {
+  "force": true,
+  "type": "Card",
+  "loc": [
+   "Garment"
+  ],
+  "script": "bonus bDelayrate,-5;\nbonus2 bAddClass,Class_All,5;\nbonus2 bMagicAddClass,Class_All,5;\nbonus bCritAtkRate,10;"
+ },
+ "27429": {
+  "force": true,
+  "type": "Card",
+  "loc": [
+   "Garment"
+  ],
+  "script": "bonus bDelayrate,-5;\nbonus2 bAddClass,Class_All,5;\nbonus2 bMagicAddClass,Class_All,5;\nbonus bLongAtkRate,5;"
+ },
+ "27430": {
+  "force": true,
+  "type": "Card",
+  "loc": [
+   "Garment"
+  ],
+  "script": "bonus bDelayrate,-5;\nbonus2 bAddClass,Class_All,5;\nbonus2 bMagicAddClass,Class_All,5;\nbonus bMatk,50;"
+ },
+ "27431": {
+  "force": true,
+  "type": "Card",
+  "loc": [
+   "Garment"
+  ],
+  "script": "bonus bDelayrate,-5;\nbonus2 bAddClass,Class_All,5;\nbonus2 bMagicAddClass,Class_All,5;\nbonus bMaxHPrate,10;"
+ },
+ "27432": {
+  "force": true,
+  "type": "Card",
+  "loc": [
+   "Garment"
+  ],
+  "script": "bonus bDelayrate,-5;\nbonus2 bAddClass,Class_All,5;\nbonus2 bMagicAddClass,Class_All,5;\nbonus bHit,30;"
+ },
+ "27433": {
+  "force": true,
+  "type": "Card",
+  "loc": [
+   "Garment"
+  ],
+  "script": "bonus bDelayrate,-10;\nbonus2 bAddClass,Class_All,10;\nbonus2 bMagicAddClass,Class_All,10;\nbonus bBaseAtk,50;\nbonus bMatk,50;\nbonus bHit,30;\nbonus bLongAtkRate,5;\nbonus bMaxHPrate,10;\nbonus bCritAtkRate,10;"
+ },
+ "29726": {
+  "force": true,
+  "type": "Card",
+  "sub": "Enchant",
+  "loc": [],
+  "script": "if (isequipped(29547)) { bonus bVariableCastrate,-20; }\nif (isequipped(29548)) { bonus2 bIgnoreMdefRaceRate,RC_All,50; }\nif (isequipped(29549)) { bonus bPerfectHitAddRate,20; }\nif (isequipped(29550)) { bonus bMaxHPrate,15; }\nif (isequipped(29551)) { bonus bLongAtkRate,8; }\nif (isequipped(29552)) { bonus bFlee,40; }"
+ },
+ "300784": {
+  "force": true,
+  "type": "Card",
+  "sub": "Enchant",
+  "loc": [],
+  "script": "if (isequipped(610041)) {\n bonus bCritAtkRate,30;\n bonus2 bSkillAtk,\"SHC_ETERNAL_SLASH\",5*(getequiprefinerycnt(EQI_HAND_R)/2);\n bonus2 bSkillAtk,\"SHC_SAVAGE_IMPACT\",5*(getequiprefinerycnt(EQI_HAND_R)/2);\n if (getenchantgrade(EQI_HAND_R) >= 2) {\n  bonus2 bSkillCooldown,\"SHC_SAVAGE_IMPACT\",-600;\n  if (getequiprefinerycnt(EQI_HAND_R) >= 12) { bonus2 bSkillAtk,\"SHC_ETERNAL_SLASH\",20; bonus2 bSkillAtk,\"SHC_SAVAGE_IMPACT\",20; }\n }\n}"
+ },
+ "300785": {
+  "force": true,
+  "type": "Card",
+  "sub": "Enchant",
+  "loc": [],
+  "script": "if (isequipped(650028)) {\n bonus bCritAtkRate,30;\n bonus2 bSkillAtk,\"SS_KAGEGISSEN\",5*(getequiprefinerycnt(EQI_HAND_R)/2);\n if (getenchantgrade(EQI_HAND_R) >= 2) {\n  bonus2 bSkillCooldown,\"SS_KAGEGISSEN\",-350;\n  if (getequiprefinerycnt(EQI_HAND_R) >= 12) { bonus2 bSkillAtk,\"SS_KAGEGISSEN\",20; }\n }\n}"
+ }
+}

@@ -1,5 +1,5 @@
 {
- "_doc": "Effects for chosen consumables whose status is handled in server code (no script in status.yml); written from the GGT item descriptions. HP/SP Increase Potion: status.cpp (MaxHP +1000*size-500+BaseLv*10/3, MaxSP +BaseLv/10+5*size-10 %).",
+ "_doc": "Effects for chosen consumables whose status is handled in server code (no script in status.yml); written from the GGT item descriptions. HP/SP Increase Potion: status.cpp (MaxHP +1000*size-500+BaseLv*10/3, MaxSP +BaseLv/10+5*size-10 %). 2026-11-29: GGT event foods / boosters from the client descriptions (Depth Booster share one group; Deep event items share one group; Lucky Buff values from the item list the user sent).",
  "100232": [
   {
    "group": "SC_ADD_ATK_DAMAGE",
@@ -68,6 +68,140 @@
    "group": "SC_ENERGY_DRINK_RESERCH",
    "value": 3,
    "script": "bonus bMaxSPrate,BaseLevel/10+5;"
+  }
+ ],
+ "103694": [
+  {
+   "group": "razer_coffee",
+   "value": 1,
+   "script": "bonus bAtkRate,15; bonus bMatkRate,15; bonus bVariableCastrate,-10;"
+  }
+ ],
+ "105522": [
+  {
+   "group": "oneone_chicken",
+   "value": 1,
+   "script": "bonus2 bAddDamageClass,20994,20; bonus2 bAddMagicDamageClass,20994,20; bonus2 bAddDefMonster,20994,20; bonus2 bAddMDefMonster,20994,20;"
+  }
+ ],
+ "107502": [
+  {
+   "group": "lucky_buff_1",
+   "value": 1,
+   "script": "bonus bBaseAtk,60; bonus bMatk,60;"
+  }
+ ],
+ "107503": [],
+ "107504": [
+  {
+   "group": "lucky_buff_3",
+   "value": 1,
+   "script": "bonus bAllTraitStats,15;"
+  }
+ ],
+ "107505": [
+  {
+   "group": "lucky_buff_4",
+   "value": 1,
+   "script": "bonus bMaxHPrate,20;"
+  }
+ ],
+ "108453": [
+  {
+   "group": "festa_potion",
+   "value": 1,
+   "script": "bonus bVariableCastrate,-100; bonus2 bAddSize,Size_All,20; bonus2 bMagicAddSize,Size_All,20;"
+  }
+ ],
+ "108589": [
+  {
+   "group": "depth_specimen_swift",
+   "value": 1,
+   "script": "bonus bAspd,3; bonus bPerfectHitAddRate,10; bonus bCritical,10;"
+  }
+ ],
+ "108590": [
+  {
+   "group": "depth_specimen_essence",
+   "value": 1,
+   "script": "bonus bAllStats,5; bonus bAtkRate,2; bonus bMatkRate,2;"
+  }
+ ],
+ "108591": [
+  {
+   "group": "depth_specimen_element",
+   "value": 1,
+   "script": "bonus2 bMagicAtkEle,Ele_Dark,10; bonus2 bMagicAtkEle,Ele_Holy,10; bonus2 bMagicAtkEle,Ele_Water,10; bonus2 bMagicAtkEle,Ele_Earth,10; bonus2 bMagicAtkEle,Ele_Fire,10;"
+  }
+ ],
+ "108593": [
+  {
+   "group": "depth_booster",
+   "value": 1,
+   "script": "bonus bBaseAtk,25; bonus bMaxHPrate,10; bonus bMaxSPrate,10; bonus bCrt,10; bonus bPow,10; bonus bShortAtkRate,10;"
+  }
+ ],
+ "108594": [
+  {
+   "group": "depth_booster",
+   "value": 1,
+   "script": "bonus bBaseAtk,25; bonus bFlee,20; bonus bVit,20; bonus bCrt,15; bonus bCon,10; bonus bLongAtkRate,10;"
+  }
+ ],
+ "108595": [
+  {
+   "group": "depth_booster",
+   "value": 1,
+   "script": "bonus bMatk,25; bonus bSpl,10; bonus bCon,10; bonus2 bMagicAtkEle,Ele_All,10;"
+  }
+ ],
+ "108684": [
+  {
+   "group": "deep_event",
+   "value": 1,
+   "script": "bonus bAllTraitStats,4; bonus bCritical,40; bonus bCritAtkRate,20; bonus2 bAddRace,RC_All,10; bonus2 bMagicAddRace,RC_All,10;"
+  }
+ ],
+ "108685": [
+  {
+   "group": "deep_event",
+   "value": 1,
+   "script": "bonus bAllTraitStats,4; bonus bPerfectHitAddRate,20; bonus bShortAtkRate,10; bonus bLongAtkRate,10; bonus2 bAddRace,RC_All,10; bonus2 bMagicAddRace,RC_All,10;"
+  }
+ ],
+ "108686": [
+  {
+   "group": "deep_event",
+   "value": 1,
+   "script": "bonus bAllTraitStats,4; bonus bVariableCastrate,-20; bonus bMatkRate,10; bonus2 bAddRace,RC_All,10; bonus2 bMagicAddRace,RC_All,10;"
+  }
+ ],
+ "102911": [
+  {
+   "group": "event_cake_size",
+   "value": 1,
+   "script": "bonus2 bAddSize,Size_All,10; bonus2 bMagicAddSize,Size_All,10;"
+  }
+ ],
+ "102912": [
+  {
+   "group": "event_cake_ele",
+   "value": 1,
+   "script": "bonus2 bAddEle,Ele_All,10; bonus2 bMagicAddEle,Ele_All,10;"
+  }
+ ],
+ "102913": [
+  {
+   "group": "event_spray",
+   "value": 1,
+   "script": "bonus bShortAtkRate,10; bonus bLongAtkRate,10; bonus2 bMagicAtkEle,Ele_All,10;"
+  }
+ ],
+ "102924": [
+  {
+   "group": "event_crepe",
+   "value": 1,
+   "script": "bonus bMaxHPrate,10; bonus bMaxSPrate,10;"
   }
  ]
 }

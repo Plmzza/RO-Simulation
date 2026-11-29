@@ -37,7 +37,8 @@ export async function loadAll(base = '../data/') {
     get('sc.json'),
   ]);
   const mobskills = await get('mobskills.json').catch(() => ({}));   // optional: monster skills (build_mob_skills.py)
-  return { status, equip, skills, mobs, battle, consumables, sc, mobskills };
+  const pets = await get('pets.json').catch(() => ({}));             // optional: pet bonuses (build_pets.py)
+  return { status, equip, skills, mobs, battle, consumables, sc, mobskills, pets };
 }
 
 /** rAthena class id for the selected job (uses the transcendent class when ticked). */
@@ -57,10 +58,26 @@ export function classIdOf(db, input) {
  * Buffs: input.buffs = { SKILL: lv } (buffList(db) / buffAvailability()) plus EXTRA_BUFFS (FOOD_STR: 10, ASPD_POTION: 3),
  * input.consumables = [item ids] (data/consumables.json). Their status changes are run by calc/sc.js.
  */
+// pet intimacy (src/map/pet.hpp PET_INTIMATE_*)
+export const PET_INTIMACY = { awkward: 1, shy: 100, neutral: 250, cordial: 750, loyal: 910 };
+const PET_CONST = { PET_INTIMATE_NONE: 0, PET_INTIMATE_AWKWARD: 1, PET_INTIMATE_SHY: 100, PET_INTIMATE_NEUTRAL: 250, PET_INTIMATE_CORDIAL: 750,
+  PET_INTIMATE_LOYAL: 910, PET_INTIMATE_MAX: 1000 };
+/** The bonus script of the pet in input.pet = { id, intimacy } with its intimacy put in (data/pets.json). */
+export function petScript(db, pet) {
+  const p = pet && db.pets?.[pet.id];
+  if (!p?.script) return null;
+  const v = PET_INTIMACY[pet.intimacy] ?? PET_INTIMACY.loyal;
+  const script = p.script.replace(/getpetinfo\(\s*PETINFO_INTIMATE\s*\)/g, String(v)).replace(/\bPET_INTIMATE_[A-Z]+\b/g, (k) => String(PET_CONST[k] ?? 0));
+  return { key: `pet:${pet.id}:${v}`, script, source: 'Pet: ' + p.name };
+}
+
+/* input.pet = { id: pet key in data/pets.json, intimacy: 'loyal' | 'cordial' | ... } adds the pet's bonus. */
 export function calculateBuild(db, input) {
   const build = input.equipment || {};
   const classId = classIdOf(db, input);
   const cons = consumableEffects(db.consumables, input.consumables || [], { db, classId, baseLv: input.baseLv });
+  const petS = petScript(db, input.pet);
+  if (petS) cons.scripts = [...cons.scripts, petS];
   const sel = { ...(input.buffs || {}) };
   for (const [k, lv] of Object.entries(cons.buffs)) sel[k] = Math.max(sel[k] || 0, lv);
   const skillSel = {}, direct = { ...cons.sc }, foodStats = {};
@@ -72,6 +89,19 @@ export function calculateBuild(db, input) {
     else if (extra?.sc) {
       for (const [sc, v] of Object.entries(extra.sc(Math.min(lv, extra.maxLv)))) if (!(direct[sc]?.val1 >= v.val1)) direct[sc] = v;
     } else skillSel[id] = lv;
+  }
+  // kRO skills the server does not have yet (tools/add_kro_jobs.py): forms, buffs and passives as item-bonus scripts
+  const scB = db.sc?.buffs || {};
+  const formOn = (f) => Object.keys(skillSel).some((k) => scB[k]?.sc === f);
+  for (const [id, lv] of Object.entries(skillSel)) {
+    const b = scB[id];
+    if (b?.effect !== 'kro' || !b.script || (b.form && !formOn(b.form))) continue;
+    const l = Math.min(lv, b.maxLv);
+    cons.scripts = [...cons.scripts, { key: `kro:${id}:${l}`, script: b.script.replace(/\{lv\}/g, l), source: b.name }];
+  }
+  for (const [sk, scr] of Object.entries(db.sc?.kroPassives || {})) {
+    const l = (input.skills || {})[sk];
+    if (l > 0) cons.scripts = [...cons.scripts, { key: `krop:${sk}:${l}`, script: scr.replace(/\{lv\}/g, l), source: db.skills?.names?.[sk]?.[0] || sk }];
   }
   const extraSc = { stats: foodStats };
   const mapid = db.equip.jobs?.[classId]?.mapid ?? 0;

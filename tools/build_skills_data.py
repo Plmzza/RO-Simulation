@@ -1,3 +1,4 @@
+import os
 """Build data/skills.json: skill info from skill_db/skill_tree and the renewal skill-ratio code of every skill.
 
 The skill ratio code is taken from the server source (src/map/skills/**/*.cpp, calculateSkillRatio) and
@@ -164,6 +165,10 @@ regen = {n: per_level(by_name[n]['Duration2'], 'Time') for n in ('DK_SERVANTWEAP
          if n in by_name and by_name[n].get('Duration2')}
 # display names and kinds of every skill (skill simulator): Passive / Self / Support / Attack / Ground
 names = {e['Name']: [e.get('Description', e['Name']), e.get('TargetType', 'Passive')] for e in skills.values()}
+_new = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kro_new_skills.json')   # kRO skills the server lacks (item bonuses name them)
+if os.path.exists(_new):
+    for _a, _v in json.load(open(_new, encoding='utf-8')).items():
+        names.setdefault(_a, [_v['name'], 'kRO'])
 json.dump({'skills': out_skills, 'tree': tree, 'regen': regen, 'names': names}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(f"attack skills {len(out_skills)}, with ratio code {sum(1 for s in out_skills.values() if 'ratio' in s)}, "
       f"jobs in tree {len(tree)}")

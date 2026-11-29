@@ -56,7 +56,8 @@ export function prepareEquipData(items, combos, refine, consts) {
 const ITEM_JOB = { Novice: 0, Swordman: 1, Mage: 2, Archer: 3, Acolyte: 4, Merchant: 5, Thief: 6, Taekwon: 7, Gunslinger: 8, Ninja: 9,
   Summoner: 10, SuperNovice: 256, Knight: 257, Wizard: 258, Hunter: 259, Priest: 260, Blacksmith: 261, Assassin: 262,
   StarGladiator: 263, Rebellion: 264, KagerouOboro: 265, Spirit_Handler: 266, Crusader: 513, Sage: 514, BardDancer: 515,
-  Monk: 516, Alchemist: 517, Rogue: 518, SoulLinker: 519 };
+  Monk: 516, Alchemist: 517, Rogue: 518, SoulLinker: 519,
+  Druid: 11, Karnos: 267, Alitea: 267 };   // Druid line: kRO, not in the server yet (tools/kro_new_jobs.json)
 
 /** Item class group of a job (item_db "Classes"): Normal, Upper, Baby, Third, Third_Upper, Third_Baby, Fourth */
 function itemClassOf(mapid) {

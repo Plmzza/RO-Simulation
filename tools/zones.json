@@ -1,6 +1,31 @@
 {
-"_doc": "Map id -> zone shown in the monster picker (tools/build_mob_spawns.py). First matching prefix wins (longest first). type: field / dungeon / other. Draft by Claude, to be checked by the user. md_drop: memorial dungeons left out (Endless Tower became Constellation Tower). md_unique_only: memorial dungeons that list only monsters with no field / dungeon spawn.",
+"_doc": "Map id -> zone shown in the monster picker (tools/build_mob_spawns.py). First matching prefix wins (longest first). type: field / dungeon / other. Draft by Claude, to be checked by the user. md_drop: memorial dungeons left out (Endless Tower became Constellation Tower). md_unique_only: memorial dungeons that list only monsters with no field / dungeon spawn. ext_spawn_skip: spawn maps of tools/ext_monsters.json not added (training dummies, towns, places the memorial dungeon entries already cover).",
 "zones": [
+[
+"prt_mz03_i",
+"Illusion of Labyrinth",
+"dungeon"
+],
+[
+"com_d02_i",
+"Illusion of Luanda",
+"dungeon"
+],
+[
+"odin_past",
+"Odin Temple (Past)",
+"dungeon"
+],
+[
+"corridor_",
+"Phantom Corridor",
+"dungeon"
+],
+[
+"lumina",
+"Lumina (Thanatos)",
+"dungeon"
+],
 [
 "ant_d02_i",
 "Illusion of Underground (Anthell)",
@@ -738,5 +763,14 @@
 "md_unique_only": [
 "Central Laboratory",
 "Poring Village"
+],
+"ext_spawn_skip": [
+"hero_tra",
+"prontera",
+"1@f_lake",
+"ep20",
+"MD_BETELGEUSE",
+"1@gl_he",
+"jor_tail2"
 ]
 }

@@ -193,6 +193,23 @@ for iid, e in sorted(items.items()):
         rec['inGame'] = iid in WL
         out[str(iid)] = rec
 
+# chosen consumables the server item_db does not have (GGT event items): client name / icon / description + manual effects
+EXTRA_INFO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'consumables_extra_info.json'), encoding='utf-8'))['items']
+for sid, eff in MANUAL.items():
+    if not isinstance(eff, list) or sid in out or int(sid) not in WL:
+        continue
+    c = client.get(sid)
+    if c:
+        desc = [re.sub(r'\^[0-9a-fA-F]{6}', '', x).strip() for x in (c.get('identifiedDescriptionName') or {}).values()]
+        rec = {'name': c.get('identifiedDisplayName') or sid, 'res': c.get('identifiedResourceName'), 'desc': [x for x in desc if x and x != '_']}
+    elif sid in EXTRA_INFO:
+        rec = dict(EXTRA_INFO[sid])
+    else:
+        continue
+    if c and sid in EXTRA_INFO:
+        rec.update(EXTRA_INFO[sid])
+    rec.update({'effects': eff, 'inGame': True})
+    out[sid] = rec
 os.makedirs(out_dir, exist_ok=True)
 with open(os.path.join(out_dir, 'consumables.json'), 'w', encoding='utf-8') as f:
     json.dump(out, f, ensure_ascii=False, separators=(',', ':'))

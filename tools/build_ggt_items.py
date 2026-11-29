@@ -58,7 +58,8 @@ WEAPON = {'dagger': 'Dagger', 'knife': 'Dagger', 'sword': '1hSword', 'one-handed
           'two-handed mace': '2hMace', 'staff': 'Staff', 'rod': 'Staff', 'one-handed staff': 'Staff', 'one-handed rod': 'Staff',
           'two-handed staff': '2hStaff', 'bow': 'Bow', 'knuckle': 'Knuckle', 'instrument': 'Musical', 'whip': 'Whip',
           'book': 'Book', 'katar': 'Katar', 'revolver': 'Revolver', 'rifle': 'Rifle', 'gatling gun': 'Gatling', 'shotgun': 'Shotgun',
-          'grenade launcher': 'Grenade', 'huuma shuriken': 'Huuma'}
+          'grenade launcher': 'Grenade', 'huuma shuriken': 'Huuma', 'one-handed spear': '1hSpear', 'one-handed axe': '1hAxe',
+          'one-handed mace': 'Mace', 'two-handed rod': '2hStaff'}
 TWO_HAND = {'2hSword', '2hSpear', '2hAxe', '2hMace', '2hStaff', 'Bow', 'Katar', 'Huuma', 'Rifle', 'Gatling', 'Shotgun', 'Grenade'}
 NUM = r'(\d+(?:\.\d+)?)'
 
@@ -389,7 +390,7 @@ def translate(iid, info, new_items):
     # --- base info ---------------------------------------------------------------
     kind = loc_label = None
     for l in lines:
-        m = re.match(r'ประเภท\s*:\s*(.+?)\s*(?:พลัง(?:ป้องกัน|โจมตี)\s*:\s*(\d+))?\s*$', l)
+        m = re.match(r'ประเภท\s*(?::\s*|\s(?=Card$))(.+?)\s*(?:พลัง(?:ป้องกัน|โจมตี)\s*:\s*(\d+))?\s*$', l)   # 'ประเภท Card' (no colon) on some upgrade cards
         if m:
             kind = m.group(1).strip().lower()
             val = int(m.group(2)) if m.group(2) else 0
@@ -617,6 +618,16 @@ for pass_no in (1, 2):
         new_combos += cmb
         for t in todo:
             report.append(f'{sid}\t{info["name"]}\t{t}')
+# GGT items that are not equipment by their description (stones, orbs, crystals) but go into equipment:
+# items-ggt-manual.json entries with "force": true are added with the client name / icon and the manual fields
+for sid, mrec in manual.items():
+    if not isinstance(mrec, dict) or not mrec.get('force') or sid in new_items or sid not in ggt:
+        continue
+    g = ggt[sid]
+    rec = {'name': g.get('identifiedDisplayName') or sid, 'res': g.get('identifiedResourceName') or '', 'type': 'Card', 'loc': [],
+           'slots': 0, 'src': 'ggt'}
+    rec.update({k: v for k, v in mrec.items() if k != 'force'})
+    new_items[sid] = rec
 report.sort(key=lambda x: x.split('\t')[2].startswith('skip '))
 
 items.update(new_items)

@@ -45,21 +45,7 @@ def jobs(e):
         return {'all': True, 'except': excl} if excl else None
     return sorted(k for k, v in j.items() if v)
 
-items, missing = {}, {}
-for sid, it in ggt.items():
-    iid = int(sid)
-    name, res, slots, desc = ggt_info(it)
-    e = ra.get(iid)
-    if e is None:
-        looks_equip = slots > 0 or any(re.search(r'ตำแหน่ง\s*:|พลังโจมตี\s*:|พลังป้องกัน\s*:|ประเภท\s*:\s*(?:\^\w{6})?Card', d) for d in desc)
-        enchant = 310000 <= iid < 320000          # rAthena keeps enchants (Card / Enchant) in this id range
-        if looks_equip or enchant:
-            missing[iid] = {'name': name, 'res': res, 'slots': slots, 'desc': [d for d in desc if d.strip()]}
-            if enchant and not looks_equip:
-                missing[iid]['enchant'] = True
-        continue
-    if e.get('Type') not in KEEP_TYPES:
-        continue
+def make_rec(e, name, res):
     rec = {
         'name': name or e.get('Name'), 'res': res, 'type': 'ShadowGear' if e['Type'].lower() == 'shadowgear' else e['Type'],
         'loc': sorted(k for k, v in (e.get('Locations') or {}).items() if v),
@@ -80,7 +66,36 @@ for sid, it in ggt.items():
         rec['classes'] = cls
     if e.get('Script'):
         rec['script'] = e['Script'].strip()
-    items[iid] = rec
+    return rec
+
+
+items, missing = {}, {}
+for sid, it in ggt.items():
+    iid = int(sid)
+    name, res, slots, desc = ggt_info(it)
+    e = ra.get(iid)
+    if e is None:
+        looks_equip = slots > 0 or any(re.search(r'ตำแหน่ง\s*:|พลังโจมตี\s*:|พลังป้องกัน\s*:|ประเภท\s*:?\s*(?:\^\w{6})?Card', d) for d in desc)
+        enchant = 310000 <= iid < 320000          # rAthena keeps enchants (Card / Enchant) in this id range
+        if looks_equip or enchant:
+            missing[iid] = {'name': name, 'res': res, 'slots': slots, 'desc': [d for d in desc if d.strip()]}
+            if enchant and not looks_equip:
+                missing[iid]['enchant'] = True
+        continue
+    if e.get('Type') not in KEEP_TYPES:
+        continue
+    items[iid] = make_rec(e, name, res)
+
+# Items the server has but the GGT client list does not (tools/extra_items.json, user 2026-11-29)
+extra = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra_items.json'), encoding='utf-8'))['items']
+n_extra = 0
+for sid, x in extra.items():
+    iid = int(sid)
+    e = ra.get(iid)
+    if iid in items or e is None or e.get('Type') not in KEEP_TYPES:
+        continue
+    items[iid] = {**make_rec(e, x.get('name') or e.get('Name'), x.get('res') or ''), 'src': 'extra'}
+    n_extra += 1
 
 # Refine bonus tables: group -> level -> [bonus at +1..+20] (already divided by 100 where rAthena does)
 refine = {}
@@ -120,4 +135,4 @@ json.dump({str(k): v for k, v in sorted(missing.items())}, open(f'{out}/ggt-only
 by_type = {}
 for v in items.values():
     by_type[v['type']] = by_type.get(v['type'], 0) + 1
-print('items', len(items), by_type, '| combos', len(combos), '| GGT-only equipment', len(missing))
+print('items', len(items), by_type, '| combos', len(combos), '| GGT-only equipment', len(missing), '| extra (server only)', n_extra)

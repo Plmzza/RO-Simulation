@@ -1,0 +1,6 @@
+{
+ "_doc": "Enchants that go into the same slots as another enchant (build_npc_enchants.py, last step): every slot list holding `with` also gets `add`. Modification Orb (Vestige of Varmundt) goes with the other Modification Orbs (2026-11-29).",
+ "rules": [
+  {"with": 29547, "add": [29726]}
+ ]
+}
