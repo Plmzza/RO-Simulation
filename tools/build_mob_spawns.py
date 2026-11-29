@@ -47,11 +47,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from md_spawns import md_spawns
 mobdb = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'mobs.json'), encoding='utf-8'))
 md = md_spawns(root, list(dict.fromkeys(files)), mobdb)
+zcfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'zones.json'), encoding='utf-8'))
+normal = set(mobs)                               # monsters with a field / dungeon spawn line
 for name, cnt in md.items():                     # memorial dungeons: one pseudo map per instance
+    if name in zcfg.get('md_drop', []):
+        continue
     mp = 'md:' + name
-    area_n[mp] = {'memorial': 1}
+    added = 0
     for mid, n in cnt.items():
+        if name in zcfg.get('md_unique_only', []) and mid in normal:
+            continue
         mobs.setdefault(mid, {})[mp] = n
+        added += 1
+    if added:
+        area_n[mp] = {'memorial': 1}
 maps = {mp: max(c, key=c.get) for mp, c in area_n.items()}         # area = the file with most of the map's spawns
 zr = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'zones.json'), encoding='utf-8'))['zones']
 zr = sorted(zr, key=lambda z: -len(z[0]))

@@ -1314,7 +1314,11 @@ const ZONES = {};                      // zone name -> { type, maps }
 for (const mp of new Set(MOBS.flatMap((x) => x.maps))) { const [z, t] = zoneOf(mp); (ZONES[z] ||= { type: t, maps: [] }).maps.push(mp); }   // only maps with a listed monster
 Object.values(ZONES).forEach((z) => z.maps.sort());
 let mobQ = '', mobSel = null;
-const mfState = () => (S.ui.mobF = { ztype: '', zone: '', map: '', race: '', ele: '', size: '', kind: '', lvMin: '', lvMax: '', sort: 'lv', ...(S.ui.mobF || {}) });
+function mfState() {
+  const f = (S.ui.mobF = { ztype: 'field', zone: '', map: '', race: '', ele: '', size: '', kind: '', lvMin: '', lvMax: '', sort: 'lv', ...(S.ui.mobF || {}) });
+  if (!ZTYPE_TH[f.ztype]) { f.ztype = 'field'; f.zone = ''; f.map = ''; }   // no 'all types': default Field
+  return f;
+}
 function mobFilter() {
   const f = mfState(), q = mobQ.trim().toLowerCase();
   return MOBS.filter((x) => (!q || x.lc.includes(q) || String(x.id) === q)
@@ -1328,7 +1332,7 @@ function renderMobFilters() {
   const zones = Object.keys(ZONES).filter((z) => !f.ztype || ZONES[z].type === f.ztype).sort();
   const maps = ZONES[f.zone]?.maps.length > 1 ? ZONES[f.zone].maps : [];
   $('mfFilters').innerHTML = `<div class="cfrow"><input id="mQ" placeholder="ค้นหาชื่อหรือ ID…" value="${esc(mobQ)}"></div>
-    <div class="cfrow"><span>พื้นที่</span>${sel('mfZType', f.ztype, [['', 'ทุกประเภท'], ...Object.entries(ZTYPE_TH)])}
+    <div class="cfrow"><span>พื้นที่</span>${sel('mfZType', f.ztype, Object.entries(ZTYPE_TH))}
       ${sel('mfZone', f.zone, [['', 'ทุกโซน'], ...zones.map((z) => [z, z])])}
       ${maps.length ? sel('mfMap', f.map, [['', 'ทุกแผนที่'], ...maps.map((m) => [m, m])]) : ''}</div>
     <div class="cfrow"><span>เผ่า</span>${sel('mfRace', f.race, [['', 'ทุกเผ่า'], ...RACE_LIST.map((r) => [r, r])])}
@@ -1343,11 +1347,11 @@ function renderMobList() {
   const f = mfState(), list = mobFilter();
   const by = { lv: (a, b) => a.m.lv - b.m.lv || a.id - b.id, name: (a, b) => a.m.name.localeCompare(b.m.name), hp: (a, b) => b.m.hp - a.m.hp, id: (a, b) => a.id - b.id };
   list.sort(by[f.sort] || by.lv);
-  $('mfList').innerHTML = list.slice(0, 300).map((x) => `<div data-mob="${x.id}" class="${x.id === mobSel ? 'sel' : ''}"><img class="mobimg" src="${MOB_IMG(x.id)}" loading="lazy" alt="" onerror="this.style.visibility='hidden'">
+  $('mfList').innerHTML = list.map((x) => `<div data-mob="${x.id}" class="${x.id === mobSel ? 'sel' : ''}"><img class="mobimg" src="${MOB_IMG(x.id)}" loading="lazy" alt="" onerror="this.style.visibility='hidden'">
     <span class="nm">${esc(x.m.name)} <small class="muted">#${x.id}</small> ${x.kind !== 'normal' ? `<span class="mtag ${x.kind}">${KIND_TH[x.kind]}</span>` : ''}<br>
     <small class="muted">Lv ${x.m.lv} · HP ${x.m.hp.toLocaleString()} · ${esc(x.race)} · ${esc(x.m.ele)} ${x.m.eleLv} · ${SIZE_TH[x.m.size] || x.m.size}</small></span></div>`).join('')
     || '<div class="muted">ไม่พบมอนสเตอร์ตามตัวกรอง</div>';
-  $('mfCount').textContent = `พบ ${list.length} ตัว${list.length > 300 ? ' (แสดง 300 แรก)' : ''}`;
+  $('mfCount').textContent = `พบ ${list.length} ตัว`;
 }
 /** monster stat card (picker and damage window) */
 function mobCard(id, small) {

@@ -1,5 +1,5 @@
 {
-"_doc": "Map id -> zone shown in the monster picker (tools/build_mob_spawns.py). First matching prefix wins (longest first). type: field / dungeon / other. Draft by Claude, to be checked by the user.",
+"_doc": "Map id -> zone shown in the monster picker (tools/build_mob_spawns.py). First matching prefix wins (longest first). type: field / dungeon / other. Draft by Claude, to be checked by the user. md_drop: memorial dungeons left out (Endless Tower became Constellation Tower). md_unique_only: memorial dungeons that list only monsters with no field / dungeon spawn.",
 "zones": [
 [
 "ant_d02_i",
@@ -731,5 +731,12 @@
 "Sunken Ship (Nightmare)",
 "dungeon"
 ]
+],
+"md_drop": [
+"Endless Tower"
+],
+"md_unique_only": [
+"Central Laboratory",
+"Poring Village"
 ]
 }
