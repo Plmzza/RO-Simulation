@@ -37,6 +37,7 @@ for mid, e in sorted(mobs.items()):
         'size': e.get('Size', 'Small'), 'race': e.get('Race', 'Formless'), 'ele': e.get('Element', 'Neutral'),
         'eleLv': e.get('ElementLevel', 1), 'class': cls, 'mvp': bool(modes.get('Mvp')),
         'raceGroups': sorted(k for k, v in (e.get('RaceGroups') or {}).items() if v),
+        'ignore': sorted(k[6:] for k, v in modes.items() if k.startswith('Ignore') and v),   # IgnoreMelee/Ranged/Magic/Misc: every hit of that kind does 1
         'range': e.get('AttackRange', 0), 'adelay': e.get('AttackDelay', 0), 'amotion': e.get('AttackMotion', 0),
     }
 
@@ -54,9 +55,10 @@ for e in load('db/re/size_fix.yml') + load('db/import/size_fix.yml'):
     size[e['Weapon']] = {'Small': e.get('Small', 100), 'Medium': e.get('Medium', 100), 'Large': e.get('Large', 100)}
 
 fill = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mob_dp_fill.json'), encoding='utf-8'))
-for k, v in fill.items():          # stub or missing in the server mob_db: Divine Pride stats (tools/build_mob_dp_fill.py)
-    if int(k) not in out_mobs or out_mobs[int(k)]['hp'] <= 1:
-        out_mobs[int(k)] = {**{kk: vv for kk, vv in v.items() if kk != 'source'}, 'dp': True}
+for k, v in fill.items():          # stub or missing in the server mob_db: Divine Pride stats (chosen by tools/build_mob_dp_fill.py)
+    old = out_mobs.get(int(k))
+    srv = {kk: old[kk] for kk in v if old and kk in old and kk != 'full'}
+    out_mobs[int(k)] = {**(old or {}), **v, 'dp': True, **({'server': srv} if srv and not v.get('full') else {})}
 json.dump({str(k): v for k, v in out_mobs.items()}, open(f'{out}/mobs.json', 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 json.dump({'attr': attr, 'size': size}, open(f'{out}/battle.json', 'w', encoding='utf-8'), separators=(',', ':'))

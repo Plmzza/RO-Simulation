@@ -280,6 +280,12 @@ export function calculateDamage(db, build, opt) {
     res = { ...sc(res), crit: sc(res.crit) };
     steps.push(['Damage taken', `${+(mobBase.dmgRate * 100).toFixed(2)}% (monster trait)`]);
   }
+  const ignKind = type === 'Magic' ? 'Magic' : type === 'Misc' ? 'Misc' : isLong ? 'Ranged' : 'Melee';
+  if (mobBase.ignore?.includes(ignKind)) {                   // mob_db Modes Ignore*: every hit of this kind does 1
+    const one = (o) => o && { ...o, min: 1, max: 1, avg: 1 };
+    res = { ...one(res), crit: one(res.crit) };
+    steps.push(['Damage taken', `1 per hit (${ignKind} immune)`]);
+  }
 
   // ---------------------------------------------------------------- cast / delay (skills)
   let cast = null;

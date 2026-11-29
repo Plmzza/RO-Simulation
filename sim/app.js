@@ -26,6 +26,8 @@ const SCX = await fetch('../data/scconflict.json').then((r) => (r.ok ? r.json() 
 const SERIES = await fetch('../data/series.json').then((r) => (r.ok ? r.json() : { series: [] })).catch(() => ({ series: [] }));
 const SKILLDESC = await fetch('../data/skilldesc.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));   // Divine Pride text (tools/build_skill_desc.py)
 const SPAWN = await fetch('../data/mobspawn.json').then((r) => (r.ok ? r.json() : { mobs: {}, maps: {} })).catch(() => ({ mobs: {}, maps: {} }));
+// monsters the picker lists (tools/build_mob_dp_fill.py): spawn on a field / dungeon / memorial dungeon, not 1-damage, data checked with Divine Pride
+const MOBPICK = new Set(await fetch('../data/mobpick.json').then((r) => (r.ok ? r.json() : [])).catch(() => []));
 const SKILLINFO = await fetch('../data/skillinfo.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 const C = db.equip.constants;
 
@@ -1304,19 +1306,18 @@ const SIZE_TH = { Small: 'เล็ก', Medium: 'กลาง', Large: 'ให�
 const mobKind = (m) => (m.mvp ? 'mvp' : m.class === 'Boss' ? 'boss' : m.class === 'Normal' ? 'normal' : 'other');
 const KIND_TH = { normal: 'ปกติ', boss: 'บอส', mvp: 'MVP', other: 'อื่นๆ' };
 const HIDE_MOBS = new Set([1078, 1079, 1080, 1081, 1082, 1083, 1084, 1085]);   // plants / mushrooms: every hit does 1 (Illusion's Black Mushroom 3755 stays)
-const MOBS = Object.entries(db.mobs).filter(([id]) => !HIDE_MOBS.has(Number(id))).map(([id, m]) => ({ id: Number(id), m, lc: m.name.toLowerCase(), kind: mobKind(m),
-  race: String(m.race).toLowerCase() === 'demihuman' ? 'Demihuman' : m.race, maps: (SPAWN.mobs[id] || []).map(([mp]) => mp) }));
-const ZTYPE_TH = { field: 'ฟิลด์', dungeon: 'ดันเจี้ยน', memorial: 'Memorial Dungeon', other: 'อื่นๆ' };
 const zoneOf = (mp) => SPAWN.zones?.[mp] || [SPAWN.maps[mp] || mp, 'other'];
+const MOBS = Object.entries(db.mobs).filter(([id]) => (MOBPICK.size ? MOBPICK.has(Number(id)) : !HIDE_MOBS.has(Number(id)))).map(([id, m]) => ({ id: Number(id), m, lc: m.name.toLowerCase(), kind: mobKind(m),
+  race: String(m.race).toLowerCase() === 'demihuman' ? 'Demihuman' : m.race, maps: (SPAWN.mobs[id] || []).map(([mp]) => mp).filter((mp) => zoneOf(mp)[1] !== 'other') }));
+const ZTYPE_TH = { field: 'ฟิลด์', dungeon: 'ดันเจี้ยน', memorial: 'Memorial Dungeon' };
 const ZONES = {};                      // zone name -> { type, maps }
 for (const mp of new Set(MOBS.flatMap((x) => x.maps))) { const [z, t] = zoneOf(mp); (ZONES[z] ||= { type: t, maps: [] }).maps.push(mp); }   // only maps with a listed monster
 Object.values(ZONES).forEach((z) => z.maps.sort());
 let mobQ = '', mobSel = null;
-const mfState = () => (S.ui.mobF = { ztype: '', zone: '', map: '', race: '', ele: '', size: '', kind: '', lvMin: '', lvMax: '', spawnOnly: true, sort: 'lv', ...(S.ui.mobF || {}) });
+const mfState = () => (S.ui.mobF = { ztype: '', zone: '', map: '', race: '', ele: '', size: '', kind: '', lvMin: '', lvMax: '', sort: 'lv', ...(S.ui.mobF || {}) });
 function mobFilter() {
   const f = mfState(), q = mobQ.trim().toLowerCase();
   return MOBS.filter((x) => (!q || x.lc.includes(q) || String(x.id) === q)
-    && (!f.spawnOnly || x.maps.length || String(x.id) === q)
     && (!f.ztype || x.maps.some((mp) => zoneOf(mp)[1] === f.ztype)) && (!f.zone || x.maps.some((mp) => zoneOf(mp)[0] === f.zone)) && (!f.map || x.maps.includes(f.map))
     && (!f.race || x.race === f.race) && (!f.ele || x.m.ele === f.ele) && (!f.size || x.m.size === f.size) && (!f.kind || x.kind === f.kind)
     && (f.lvMin === '' || x.m.lv >= +f.lvMin) && (f.lvMax === '' || x.m.lv <= +f.lvMax));
@@ -1336,7 +1337,7 @@ function renderMobFilters() {
       <span>ประเภท</span>${sel('mfKind', f.kind, [['', 'ทั้งหมด'], ...Object.entries(KIND_TH).map(([k, t]) => [k, t])])}</div>
     <div class="cfrow"><span>เลเวล</span><input type="number" id="mfLvMin" placeholder="ต่ำสุด" value="${f.lvMin}"> – <input type="number" id="mfLvMax" placeholder="สูงสุด" value="${f.lvMax}">
       <span>เรียง</span>${sel('mfSort', f.sort, [['lv', 'เลเวล'], ['name', 'ชื่อ'], ['hp', 'HP มาก→น้อย'], ['id', 'ID']])}</div>
-    <div class="cfrow"><label class="chk"><input type="checkbox" id="mfSpawn" ${f.spawnOnly ? 'checked' : ''}>เฉพาะที่เกิดบนแผนที่</label><button id="mfReset">ล้างตัวกรอง</button></div>`;
+    <div class="cfrow"><button id="mfReset">ล้างตัวกรอง</button></div>`;
 }
 function renderMobList() {
   const f = mfState(), list = mobFilter();
@@ -1363,7 +1364,7 @@ function mobCard(id, small) {
     <table class="mtab">${r('HP', m.hp.toLocaleString())}${r('ATK', `${m.atk.toLocaleString()} ~ ${m.atk2.toLocaleString()}`)}
       ${r('DEF / MDEF', `${m.def} + ${ms.def2} / ${m.mdef} + ${ms.mdef2}`)}${m.res || m.mres ? r('RES / MRES', `${m.res} / ${m.mres}`) : ''}
       ${r('HIT / FLEE', `${ms.hit} / ${ms.flee}`)}${r('STR AGI VIT', `${m.str} / ${m.agi} / ${m.vit}`)}${r('INT DEX LUK', `${m.int} / ${m.dex} / ${m.luk}`)}
-      ${m.dmgRate ? r('รับดาเมจ', `<b>${+(m.dmgRate * 100).toFixed(2)}%</b> ของดาเมจที่ทำได้`) : ''}${m.dp ? r('ที่มาค่าสเตตัส', 'Divine Pride (เซิร์ฟเวอร์ยังไม่มีข้อมูล)') : ''}
+      ${m.dmgRate ? r('รับดาเมจ', `<b>${+(m.dmgRate * 100).toFixed(2)}%</b> ของดาเมจที่ทำได้`) : ''}${m.dp ? r('ที่มาค่าสเตตัส', m.server ? `Divine Pride (เซิร์ฟเวอร์เดิม: ${Object.entries(m.server).map(([k, v]) => `${k.toUpperCase()} ${typeof v === 'number' ? v.toLocaleString() : v}`).join(', ')})` : 'Divine Pride (เซิร์ฟเวอร์ยังไม่มีข้อมูล)') : ''}
       ${r('ระยะโจมตี', `${m.range} ช่อง · ASPD ${m.adelay} ms`)}
       ${r('HIT ที่ต้องมี (โดน 100%)', `<b>${flee100}</b>`)}${r('FLEE ที่ต้องมี (หลบ 95%)', `<b>${dodge95}</b>`)}</table>
     ${small ? '' : `<div class="mmaps"><b>เกิดที่</b>${Object.keys(byZone).length ? Object.entries(byZone).map(([z, l]) => `<div class="mzone"><b>${esc(z)}</b> <small class="muted">${ZTYPE_TH[zoneOf(l[0][0])[1]]}</small> ${l.map(([mp, n]) => `<span class="mmap">${mp.startsWith('md:') ? '' : esc(mp) + ' '}×${n}</span>`).join(' ')}</div>`).join('') : '<span class="muted">ไม่เกิดบนแผนที่ (ซัมมอน / อินสแตนซ์ / อีเวนต์)</span>'}</div>`}`;
@@ -1382,7 +1383,6 @@ $('mfFilters').addEventListener('change', (e) => {
   const f = mfState(), t = e.target;
   const map = { mfZType: 'ztype', mfZone: 'zone', mfMap: 'map', mfRace: 'race', mfEle: 'ele', mfSize: 'size', mfKind: 'kind', mfLvMin: 'lvMin', mfLvMax: 'lvMax', mfSort: 'sort' };
   if (map[t.id]) { f[map[t.id]] = t.value; if (t.id === 'mfZType') f.zone = ''; if (t.id !== 'mfMap') f.map = ''; }
-  else if (t.id === 'mfSpawn') f.spawnOnly = t.checked;
   else return;
   renderMobFilters(); renderMobList(); save();
 });
