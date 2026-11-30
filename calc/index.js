@@ -132,6 +132,6 @@ export function calculateBuild(db, input) {
     equip = evaluateEquipment(db.equip, build, who(status.total), extras);
   }
   status = calculate(db.status, { ...input, sc: extraSc, scCalc, equip: equip.status, baseLv: status.baseLv, jobLv: status.jobLv });
-  return { status, equip, skills: input.skills || {}, consumables: cons, classId,
+  return { status, equip, skills: input.skills || {}, consumables: cons, classId, charm: input.charm || null,   // Kagerou / Oboro spirit charms
     buffs: { active: act.active, refused: act.refused, unsupported: [...act.unsupported, ...(scCalc ? scCalc.unsupported : [])] } };
 }

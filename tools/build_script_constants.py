@@ -66,8 +66,9 @@ pc = strip(open(f'{rdir}/src/map/pc.cpp', encoding='utf-8').read())
 def body(fn):
     i = pc.index(fn); j = pc.index('\n}', i); return pc[i:j]
 j2m = {}
-for m in re.finditer(r'case\s+(JOB_\w+)\s*:\s*return\s+(MAPID_\w+)\s*;', body('uint64 pc_jobid2mapid(')):
-    if m.group(1) in sym and m.group(2) in sym: j2m[sym[m.group(1)]] = sym[m.group(2)]
+for m in re.finditer(r'((?:case\s+JOB_\w+\s*:\s*)+)return\s+(MAPID_\w+)\s*;', body('uint64 pc_jobid2mapid(')):   # "case JOB_BARD: case JOB_DANCER: return …"
+    for jn in re.findall(r'case\s+(JOB_\w+)', m.group(1)):
+        if jn in sym and m.group(2) in sym: j2m[sym[jn]] = sym[m.group(2)]
 m2j = {}
 for m in re.finditer(r'case\s+(MAPID_\w+)\s*:\s*return\s+(?:sex\s*\?\s*)?(JOB_\w+)', body('int32 pc_mapid2jobid(')):
     if m.group(1) in sym and m.group(2) in sym: m2j.setdefault(sym[m.group(1)], sym[m.group(2)])

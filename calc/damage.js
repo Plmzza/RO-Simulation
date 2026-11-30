@@ -221,8 +221,11 @@ export function calculateDamage(db, build, opt) {
     max_hp: r.hp, hp: r.hp, max_sp: r.sp, sp: r.sp, batk: r.atk, patk: r.patk, smatk: r.smatk, crate: r.crate,
     base_level: r.baseLv, job_level: r.jobLv };
   const C = db.equip.constants;
+  if (C.CHARM_TYPE_NONE === undefined) Object.assign(C, { CHARM_TYPE_NONE: 0, CHARM_TYPE_WATER: 1, CHARM_TYPE_LAND: 2, CHARM_TYPE_FIRE: 3, CHARM_TYPE_WIND: 4 });
+  const CHARM = { water: 1, earth: 2, fire: 3, wind: 4 }, ch = build.charm;      // spirit charms (Charm items + KO_*_ENTEN etc.)
   const SD = { status: { job_level: r.jobLv, base_level: r.baseLv, str: r.base.str, weapon: C[W_CODE[weaponType]] ?? 0 },
-    weapontype1: C[W_CODE[weaponType]] ?? 0, weapontype2: 0, spiritball: 0, spiritball_old: 0, spiritcharm: 0, spiritcharm_type: -1,
+    weapontype1: C[W_CODE[weaponType]] ?? 0, weapontype2: 0, spiritball: 0, spiritball_old: 0,
+    spiritcharm: ch && CHARM[ch.type] ? Math.max(0, Math.min(10, ch.count | 0)) : 0, spiritcharm_type: ch && CHARM[ch.type] ? CHARM[ch.type] : 0,
     cart_weight: 0, cart_weight_max: 0, class_: r.job.id };
   // status changes as the skill code sees them (sc->getSCE(SC_EDP), tsc->getSCE(SC_PROVOKE)...)
   const scObj = (act) => ({ getSCE: (n) => act[n] || 0, hasSCE: (n) => (act[n] ? 1 : 0), empty: () => (Object.keys(act).length ? 0 : 1) });

@@ -8,7 +8,7 @@ import {
   buffAvailability, consumableAvailability, debuffList, jobTreeName,
 } from '../calc/index.js';
 import { STATS, TRAITS, statCost } from '../calc/status.js';
-import { drawCharacter, hairStyles } from './sprite.js';
+import { drawCharacter, hairStyles, genderLock } from './sprite.js';
 import { STAT_TABS, labelOf, categoryOf, RACES, ELES, SIZES, OPTIONS, optionScript } from './labels.js';
 
 const $ = (id) => document.getElementById(id);
@@ -47,6 +47,33 @@ let editing = null;                 // craft form: { uid|null, id, refine, grade
 
 // ------------------------------------------------------------------ build
 const invItem = (uid) => S.inventory.find((x) => x.uid === uid);
+// ---- ammo pouch: arrows / bullets / kunai… (Ammo items) + "ยันต์": spirit charms (Kagerou / Oboro) and Soul Talisman (Soul Ascetic)
+const CHARMS = [[6512, 'fire', 'Charm Fire', 'ไฟ'], [6513, 'water', 'Charm Ice', 'น้ำ'], [6514, 'wind', 'Charm Wind', 'ลม'], [6515, 'earth', 'Charm Earth', 'ดิน']];
+const CHARM_JOBS = new Set([4211, 4212, 4223, 4224, 4304, 4305]);           // Kagerou / Oboro (+ baby, Shinkiro / Shiranui)
+const TALISMAN = [1000563, 'Soul Talisman'], TALISMAN_JOBS = new Set([4303]);   // Soul Ascetic
+const charmInput = () => (S.charm && CHARM_JOBS.has(S.jobId) ? { type: S.charm.type, count: S.charm.count } : null);
+function ammoPouch() {
+  const cid = classIdOf(db, { jobId: S.jobId, trans: S.trans });
+  const ORDER = ['Arrow', 'Bullet', 'Grenade', 'Cannonball', 'CannonBall', 'Throwweapon', 'Dagger', 'Kunai', 'Shuriken'];
+  // items whose job list is missing (Grenade spheres, Light Shuriken): take it from the other ammo of the same kind
+  const SUBJOBS = { Grenade: 'Bullet' }, subJobs = {};
+  for (const it of Object.values(db.equip.items)) if (it.type === 'Ammo' && it.jobs && !subJobs[it.sub]) subJobs[it.sub] = it;
+  const withJobs = (it) => (it.jobs ? it : { ...it, jobs: (subJobs[SUBJOBS[it.sub] || it.sub] || {}).jobs, classes: (subJobs[SUBJOBS[it.sub] || it.sub] || {}).classes });
+  const list = Object.entries(db.equip.items)
+    .filter(([id, it]) => it.type === 'Ammo' && !/^IDTest/i.test(it.name) && itemUsableBy(db.equip, withJobs(it), cid, S.baseLv).ok)   // only what this job can use
+    .map(([id, it]) => ({ id: Number(id), it }))
+    .sort((a, b) => ((ORDER.indexOf(a.it.sub) + 99) % 99) - ((ORDER.indexOf(b.it.sub) + 99) % 99) || a.id - b.id);
+  return { list, charms: CHARM_JOBS.has(S.jobId), talisman: TALISMAN_JOBS.has(S.jobId) };
+}
+function wearAmmo(id) {
+  const cur = invItem(S.equipped.ammo);
+  if (cur && cur.id === id) { delete S.equipped.ammo; S.inventory = S.inventory.filter((x) => !(x.ammo && x.uid === cur.uid)); return; }   // again = take off
+  S.inventory = S.inventory.filter((x) => !x.ammo || x.uid === S.equipped.ammo);
+  if (cur?.ammo) S.inventory = S.inventory.filter((x) => x !== cur);
+  const x = { uid: 'a' + Date.now().toString(36), id, refine: 0, grade: 0, cards: [], enchants: [], options: [], ammo: true };
+  S.inventory.push(x);
+  S.equipped.ammo = x.uid;
+}
 function equipmentInput() {
   const out = {};
   const cid = classIdOf(db, { jobId: S.jobId, trans: S.trans });
@@ -60,7 +87,7 @@ function equipmentInput() {
   return out;
 }
 const baseInput = () => ({ jobId: S.jobId, trans: S.trans, baseLv: S.baseLv, jobLv: S.jobLv, base: S.base, traitBase: S.trait,
-  skills: { ...S.skills, ...linkSkills() }, equipment: equipmentInput(), pet: S.pet || null });
+  skills: { ...S.skills, ...linkSkills() }, equipment: equipmentInput(), pet: S.pet || null, charm: charmInput() });
 let build, avail;
 function compute() {
   const input = baseInput();
@@ -645,7 +672,10 @@ function renderEquip() {
 async function drawSprite() {
   const lk = S.ui.look, cv = $('charCv');
   if (!cv) return;
-  const styles = await hairStyles(lk.gender);
+  const lock = await genderLock(S.jobId), gender = lock >= 0 ? lock : lk.gender;   // Bard / Dancer lines: one gender only
+  const gs = document.querySelector('#equipGrid [data-look=gender]');
+  if (gs) { gs.value = String(gender); gs.disabled = lock >= 0; gs.title = lock >= 0 ? 'อาชีพนี้มีเพศเดียว' : 'เพศ'; }
+  const styles = await hairStyles(gender);
   if (styles.length) {
     if (!styles.some((x) => x[0] === lk.hair)) lk.hair = styles[0][0];
     const pals = styles.find((x) => x[0] === lk.hair)[1];
@@ -657,7 +687,8 @@ async function drawSprite() {
   const worn = {};
   for (const [slot, uid] of Object.entries(S.equipped)) { const x = invItem(uid); if (x) worn[slot] = x.id; }
   drawCharacter(cv, S.jobId, worn, lk, (ok) => {
-    if (!ok || !cv.isConnected) return;
+    if (!cv.isConnected) return;
+    if (!ok) { cv.hidden = true; const img = $('charImg'); if (img) img.hidden = false; return; }   // no sprite: job picture
     cv.hidden = false; const img = $('charImg'); if (img) img.hidden = true;
   });
 }
@@ -666,7 +697,11 @@ $('equipGrid').onchange = (e) => {
   if (k) { S.ui.look[k] = +e.target.value; save(); drawSprite(); }
 };
 $('equipTabs').onclick = (e) => { const t = e.target.dataset.t; if (t) { S.ui.equipTab = t; renderEquip(); save(); } };
-$('equipGrid').onclick = (e) => { const el = e.target.closest('.slot'); if (el && !S.equipped[el.dataset.slot]) pickForSlot(el.dataset.slot); };
+$('equipGrid').onclick = (e) => {
+  const el = e.target.closest('.slot');
+  if (el && el.dataset.slot === 'ammo') { S.ui.invTab = 'ammo'; invSearch = ''; renderInv(); save(); $('wInv')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }   // ammo lives in its own pouch
+  if (el && !S.equipped[el.dataset.slot]) pickForSlot(el.dataset.slot);
+};
 $('equipGrid').ondblclick = (e) => {
   const el = e.target.closest('.slot');
   if (el && S.equipped[el.dataset.slot]) { delete S.equipped[el.dataset.slot]; refresh(); }
@@ -731,6 +766,25 @@ function renderInv() {
     const h = list.map((c) => `<div class="ii${on.has(c.id) ? ' on' : ''}${c.usable ? '' : ' off'}${replaced.has(c.id) ? ' weak' : ''}" data-cons="${c.id}">${iconI(c.id)}</div>`).join('');
     $('invList').innerHTML = fill(h, list.length);
     $('invFoot').innerHTML = `<span>ใช้อยู่ ${S.consumables.length}</span><span class="grow"></span><button id="consClear">เลิกใช้ทั้งหมด</button>`;
+  } else if (S.ui.invTab === 'ammo') {
+    $('invTools').innerHTML = `<input id="invQ" placeholder="ค้นหา…" value="${esc(invSearch)}">`;
+    const P = ammoPouch(), worn = invItem(S.equipped.ammo)?.id;
+    const match = (n, id) => !q || n.toLowerCase().includes(q) || String(id) === q;
+    let h = P.list.filter((x) => match(x.it.name, x.id))
+      .map((x) => `<div class="ii${worn === x.id ? ' on' : ''}" data-ammo="${x.id}" data-tip="${esc(x.it.name)}${x.it.atk ? ' · ATK ' + x.it.atk : ''}">${iconI(x.id)}</div>`).join('');
+    let n = h ? h.split('data-ammo').length - 1 : 0;
+    if (P.charms) for (const [id, type, name, th] of CHARMS) if (match(name, id)) {
+      h += `<div class="ii${S.charm?.type === type ? ' on' : ''}" data-charm="${type}" data-tip="${esc(name)} — ยันต์ธาตุ${th} (สกิล Kagerou / Oboro)">${iconI(id)}</div>`; n++;
+    }
+    if (P.talisman && match(TALISMAN[1], TALISMAN[0])) {
+      h += `<div class="ii${S.talisman ? ' on' : ''}" data-talisman="1" data-tip="${TALISMAN[1]} — ยันต์ที่สกิล Soul Ascetic ใช้ (ไม่มีผลต่อค่าสถานะ)">${iconI(TALISMAN[0])}</div>`; n++;
+    }
+    $('invList').innerHTML = n ? fill(h, n) : '<p class="muted" style="padding:8px">อาชีพนี้ไม่มีลูกธนู / กระสุน / ยันต์ที่ใช้ได้</p>';
+    const w = worn && db.equip.items[worn];
+    const ch = P.charms && S.charm && CHARMS.find((c) => c[1] === S.charm.type);
+    $('invFoot').innerHTML = (w ? `<span>${esc(w.name)}</span>` : '<span class="muted">ดับเบิลคลิกเพื่อใส่</span>') +
+      (ch ? `<span>${esc(ch[2])} ×</span><select id="charmN">${Array.from({ length: 10 }, (_, i) => `<option ${S.charm.count === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select>` : '') +
+      `<span class="grow"></span>${w || ch ? '<button id="ammoOff">ถอดทั้งหมด</button>' : ''}`;
   } else if (S.ui.invTab === 'pet') {
     // pets (data/pets.json): one pet at a time, its bonus by intimacy
     $('invTools').innerHTML = `<input id="invQ" placeholder="ค้นหาสัตว์เลี้ยง…" value="${esc(invSearch)}">`;
@@ -745,31 +799,38 @@ function renderInv() {
     $('invTools').innerHTML = `<input id="invQ" placeholder="ค้นหา…" value="${esc(invSearch)}">`;
     const worn = new Set(Object.values(S.equipped));
     // worn pieces leave the inventory (like in the game) and come back when taken off
-    const list = S.inventory.filter((x) => !worn.has(x.uid) && (!q || itemLabel(x).toLowerCase().includes(q)))
+    const list = S.inventory.filter((x) => !worn.has(x.uid) && !x.ammo && db.equip.items[x.id]?.type !== 'Ammo' && (!q || itemLabel(x).toLowerCase().includes(q)))
       .sort((a, b) => a.id - b.id || (b.refine || 0) - (a.refine || 0));
     const h = list.map((x) => { const u = itemUsableBy(db.equip, db.equip.items[x.id], build.classId, build.status.baseLv);
       return `<div class="ii${worn.has(x.uid) ? ' eq' : ''}${u.ok ? '' : ' off'}" data-inv="${x.uid}">${iconI(x.id)}${x.refine ? `<span class="cnt">+${x.refine}</span>` : ''}</div>`; }).join('');
     $('invList').innerHTML = fill(h, list.length);
-    $('invFoot').innerHTML = `<span>${S.inventory.length}/${MAX_INV}</span><span class="grow"></span><button id="invNew">+ คราฟใหม่</button>`;
+    $('invFoot').innerHTML = `<span>${S.inventory.filter((x) => !x.ammo).length}/${MAX_INV}</span><span class="grow"></span><button id="invNew">+ คราฟใหม่</button>`;
   }
 }
 $('invTabs').onclick = (e) => { const t = e.target.dataset.t; if (t) { S.ui.invTab = t; invSearch = ''; renderInv(); save(); } };
 $('wInv').addEventListener('input', (e) => { if (e.target.id === 'invQ') { invSearch = e.target.value; const p = e.target.selectionStart; renderInv(); $('invQ').focus(); $('invQ').setSelectionRange(p, p); } });
 $('wInv').addEventListener('change', (e) => {
   if (e.target.id === 'invAll') { S.ui.invAll = e.target.checked; renderInv(); save(); }
+  if (e.target.id === 'charmN' && S.charm) { S.charm = { ...S.charm, count: Number(e.target.value) }; refresh(); }
   if (e.target.id === 'petInt' && S.pet) { S.pet = { ...S.pet, intimacy: e.target.value }; refresh(); }
 });
 $('wInv').addEventListener('click', (e) => {
   if (e.target.id === 'consClear') { S.consumables = []; refresh(); return; }
   if (e.target.id === 'petOff') { S.pet = null; refresh(); return; }
+  if (e.target.id === 'ammoOff') { if (invItem(S.equipped.ammo)?.ammo) wearAmmo(invItem(S.equipped.ammo).id); else delete S.equipped.ammo; S.charm = null; refresh(); return; }
   if (e.target.id === 'invNew') { openCraft(newDraft()); return; }
-  const el = e.target.closest('[data-cons],[data-inv],[data-pet]');
+  const el = e.target.closest('[data-cons],[data-inv],[data-pet],[data-ammo],[data-charm],[data-talisman]');
   if (el) { document.querySelectorAll('#invList .ii.sel').forEach((x) => x.classList.remove('sel')); el.classList.add('sel'); }
 });
 // double click: use a consumable (again = stop using) / wear or take off equipment, like the client
 $('wInv').addEventListener('dblclick', (e) => {
   const c = e.target.closest('[data-cons]');
   if (c) { toggleCons(Number(c.dataset.cons)); return; }
+  const am = e.target.closest('[data-ammo]');
+  if (am) { wearAmmo(Number(am.dataset.ammo)); refresh(); return; }
+  const cm = e.target.closest('[data-charm]');
+  if (cm) { const t = cm.dataset.charm; S.charm = S.charm?.type === t ? null : { type: t, count: S.charm?.count || 10 }; refresh(); return; }
+  if (e.target.closest('[data-talisman]')) { S.talisman = !S.talisman; refresh(); return; }
   const pt = e.target.closest('[data-pet]');
   if (pt) { const k = pt.dataset.pet; S.pet = S.pet?.id === k ? null : { id: k, intimacy: S.pet?.intimacy || 'loyal' }; refresh(); return; }
   const it = e.target.closest('[data-inv]');

@@ -203,6 +203,12 @@ def effect(part, mult):
     if m: return [f'bonus bFixedCast,-{v(m.group(1), 1000)};']
     m = re.fullmatch(r'ลดระยะเวลาร่ายแบบคงที่\s*' + NUM + '%', p)
     if m: return [f'bonus bFixedCastrate,-{v(m.group(1))};']
+    m = re.fullmatch(r'ลดระยะเวลาร่ายแบบแปรผัน(?:ของ)?สกิล\s*(.+?)\s*' + NUM + '%', p)
+    if m:
+        sk = skill_names(m.group(1))
+        if sk: return [f'bonus2 bVariableCastrate,"{s_}",-{v(m.group(2))};' for s_ in sk]
+    m = re.fullmatch(r'เพิ่ม HIT Damage ทางกายภาพ\s*' + NUM + '%', p, re.I)        # kRO AddDamage_HIT: sim-only bonus (shown, not in the formula)
+    if m: return [f'bonus bHitDamageRate,{v(m.group(1))};']
     m = re.fullmatch(r'(?:ลดระยะเวลาร่ายแบบแปรผัน|ลด Variable Cast Time)\s*' + NUM + '%', p)
     if m: return [f'bonus bVariableCastrate,-{v(m.group(1))};']
     m = re.fullmatch(r'เพิ่ม Damage ทางกายภาพระยะ(ใกล้/ไกล|ใกล้|ไกล)\s*' + NUM + '%', p)
@@ -264,8 +270,14 @@ def fmt(x):
     return str(int(x)) if float(x).is_integer() else str(x)
 
 
+NAME2ID_NS = {}
+for _n, _ids in NAME2ID.items():
+    NAME2ID_NS.setdefault(_n.replace(' ', ''), _ids)
+
+
 def find_item(name):
-    ids = NAME2ID.get(name.strip().lower())
+    n = re.sub(r'\s+', ' ', name.strip().rstrip(',').strip().lower()).replace('hanlder', 'handler')   # client typo
+    ids = NAME2ID.get(n) or NAME2ID_NS.get(n.replace(' ', ''))     # "Crown (Windhawk)" = "Crown (Wind Hawk)"
     return ids[0] if ids else None
 
 
@@ -458,7 +470,9 @@ def translate(iid, info, new_items):
             target.extend(stmts)
 
     for raw in lines:
-        l = raw.strip()
+        l = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", raw.strip())      # "MaxHP + 5,000"
+        l = l.replace('Damageทาง', 'Damage ทาง')
+        l = re.sub(r'(\d%?)\s+(?=(?:MATK|ATK|HIT|FLEE|DEF|MDEF|CRI)\s*[+-]\s*\d)', r'\1, ', l)   # "MATK + 10 MATK + 1%"
         if not l or l in ('_', '-') or l.startswith('―'):
             cond = None
             continue
@@ -473,7 +487,7 @@ def translate(iid, info, new_items):
         # combo header: "เมื่อสวมใส่ร่วมกับ X," (X can be "A และ B" / "A, B")
         m = re.match(r'เมื่อสวมใส่ร่วม(?:กัน)?กับ\s*(.+?)\s*,?\s*$', l)
         if m:
-            names = [n for n in re.split(r'\s*,\s*|\s+และ\s+', m.group(1)) if n]
+            names = [n for n in re.split(r'\s*,\s*(?:และ\s+)?|\s+และ\s+', m.group(1)) if n]     # "A, และ B" too
             # "A หรือ B และ C" -> sets [self, A, C] and [self, B, C]
             alts = [[find_item(x) for x in re.split(r'\s+หรือ\s+', n)] for n in names]
             ids = [all(a) for a in alts]
@@ -567,6 +581,15 @@ def translate(iid, info, new_items):
             continue
         fresh_header = False
         c = ' && '.join(x for x in (cond, prefix_cond) if x)
+        # "เมื่อโจมตีทางเวทมนตร์มีโอกาส 3% ที่จะ S.MATK + 20, SPL + 100 เป็นเวลา 10 วินาที" -> autobonus
+        pre = []
+        mab = re.search(r'เมื่อโจมตีทาง(เวทมนตร์|เวทย์|กายภาพ)\s*มีโอกาส\s*' + NUM + r'%\s*ที่จะ\s*(.+?)\s*เป็นเวลา\s*' + NUM + r'\s*วินาที', rest)
+        if mab:
+            inner = [effect(x, None) for x in re.split(r'\s*,\s*', mab.group(3))]
+            if all(x is not None for x in inner):
+                flag = 'BF_MAGIC' if mab.group(1) != 'กายภาพ' else 'BF_WEAPON'
+                pre = ['autobonus "{ ' + ' '.join(y for x in inner for y in x) + f' }}",{int(float(mab.group(2)) * 10)},{int(float(mab.group(4)) * 1000)},{flag};']
+                rest = (rest[:mab.start()] + rest[mab.end():]).strip().strip(',').strip()
         # split "A, B" into parts, but keep skill lists ("Skill A, Skill B 10%") together
         parts = []
         rest = re.sub(r'(ได้(?:\s*\([^)]*\))?)\s*,\s*', lambda mm: mm.group(1) + '\x00', rest)     # "...ใช้งานสกิล X Lv.5 ได้, ..." ends a part
@@ -574,9 +597,14 @@ def translate(iid, info, new_items):
             parts.append(part)
         if 'สกิลดังกล่าว' in rest and last_skills:
             parts = [x.replace('สกิลดังกล่าว', 'สกิล ' + ', '.join(last_skills)) for x in parts]
-        stmts, ok = [], True
+        stmts, ok = list(pre), True
+        skill_prefix = None
         for part in parts:
             r = effect(part, mult)
+            if r is None and skill_prefix and re.fullmatch(r'[A-Za-z][A-Za-z\'\s.-]+\s*' + NUM + '%', part.strip()):
+                r = effect(skill_prefix + ' ' + part.strip(), mult)       # "เพิ่ม Damage สกิล A 4%, B 10%"
+            mp = re.match(r'(เพิ่ม Damage สกิล)\s', part.strip())
+            skill_prefix = mp.group(1) if mp else skill_prefix
             if r is None:
                 ok = False; break
             stmts += r
