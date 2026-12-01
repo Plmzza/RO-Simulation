@@ -4,7 +4,7 @@
  * State is kept in localStorage and can be exported / imported as JSON.
  */
 import {
-  loadAll, calculateBuild, calculateDamage, calculateDefense, mobStatus, classIdOf, SLOTS, cardsForSlot, itemUsableBy,
+  loadAll, calculateBuild, calculateDamage, calculateDefense, mobStatus, classIdOf, SLOTS, cardsForSlot, cardsForItem, itemUsableBy,
   buffAvailability, consumableAvailability, debuffList, jobTreeName,
 } from '../calc/index.js';
 import { STATS, TRAITS, statCost } from '../calc/status.js';
@@ -1128,7 +1128,7 @@ function renderCraft() {
       ${canRef ? '' : '<span class="muted">ไอเท็มนี้ตีบวกไม่ได้ (ตามข้อมูลเซิร์ฟเวอร์)</span>'}</div>`;
     h += `<div class="row"><span>เกรด</span><select id="cGrade" ${canGrade ? '' : 'disabled'}>${GRADES.map((g, i) => `<option value="${i}" ${i === (editing.grade || 0) ? 'selected' : ''}>${i ? 'Grade ' + g : 'ไม่มีเกรด'}</option>`).join('')}</select>
       ${canGrade ? '' : '<span class="muted">ไอเท็มนี้ไม่มีระบบเกรด</span>'}</div>`;
-    const cardOpts = slot ? cardsForSlot(db.equip, slot).map((id) => `${db.equip.items[id].name} [${id}]`) : [];
+    const cardOpts = cardsForItem(db.equip, it).map((id) => `${db.equip.items[id].name} [${id}]`);   // rAthena rules (left / right accessory cards)
     $('cardList') || document.body.insertAdjacentHTML('beforeend', '<datalist id="cardList"></datalist><datalist id="enchList"></datalist>');
     $('cardList').innerHTML = cardOpts.map((t) => `<option value="${esc(t)}">`).join('');
     $('enchList').innerHTML = enchantList.map((t) => `<option value="${esc(t)}">`).join('');
@@ -1184,7 +1184,12 @@ $('craftBox').addEventListener('change', (e) => {
   const d = e.target.dataset;
   if (e.target.id === 'cRef') { editing.refine = Number(e.target.value); renderCraft(); return; }
   else if (e.target.id === 'cGrade') { editing.grade = Number(e.target.value); renderCraft(); }
-  else if (d.card !== undefined) editing.cards[d.card] = idFromText(e.target.value);
+  else if (d.card !== undefined) {
+    const cid = idFromText(e.target.value), it = db.equip.items[editing.id];
+    if (cid && it && !cardsForItem(db.equip, it).includes(cid)) {           // e.g. a card for the left accessory on a right / both-sides accessory
+      notice(`${db.equip.items[cid]?.name || '#' + cid} ใส่ในไอเท็มนี้ไม่ได้ (ตำแหน่งการ์ดไม่ตรง)`); e.target.value = ''; editing.cards[d.card] = null;
+    } else editing.cards[d.card] = cid;
+  }
   else if (d.ench !== undefined) {
     editing.enchants[d.ench] = Number(e.target.value) || null;
     if (!editing.enchants[d.ench] && !ENCH.defs[ENCH.items[editing.id]]?.free) editing.enchants.length = Number(d.ench);   // slots are enchanted in order: later ones go too (not for position-based costume stones)

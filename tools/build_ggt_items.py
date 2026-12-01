@@ -426,10 +426,16 @@ def translate(iid, info, new_items):
     kind = (kind or '').replace('  ', ' ')
     if info.get('enchant'):
         rec['type'] = 'Card'; rec['sub'] = 'Enchant'; rec['loc'] = []
+    elif kind == 'card' and ((not loc_label and not re.search(r'card', rec['name'], re.I))
+                             or any('(Enchant)' in l for l in info.get('desc', []))):
+        rec['type'] = 'Card'; rec['sub'] = 'Enchant'; rec['loc'] = []      # "Card" type without a compound place: an enchant (Dim Crystals)
     elif kind == 'card':
         rec['type'] = 'Card'
-        rec['loc'] = (['Right_Hand'] if (loc_label or '').startswith('weapon') else
-                      TYPE_LOC.get(loc_label or '', []) or ['Both_Accessory'])
+        lab = (loc_label or '').replace('accesory', 'accessory')
+        rec['loc'] = (['Right_Hand'] if lab.startswith('weapon') else
+                      ['Head_Top', 'Head_Mid', 'Head_Low'] if lab.startswith(('headgear', 'helm')) else
+                      ['Shoes'] if lab.startswith(('foot', 'shoe')) else
+                      TYPE_LOC.get(lab, []) or ['Both_Accessory'])
     elif kind in WEAPON:
         rec['type'] = 'Weapon'; rec['sub'] = WEAPON[kind]; rec['wlv'] = rec.get('wlv', 1)
         rec['loc'] = ['Both_Hand'] if rec['sub'] in TWO_HAND else ['Right_Hand']

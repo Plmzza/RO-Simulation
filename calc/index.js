@@ -23,7 +23,7 @@ import { scActivate, scCalculator } from './sc.js';
 import { passiveBonuses } from './passive.js';
 
 export { calculate } from './status.js';
-export { SLOTS, itemsForSlot, cardsForSlot, refineBonus, evaluateEquipment, sumBonuses } from './equip.js';
+export { SLOTS, itemsForSlot, cardsForSlot, cardsForItem, refineBonus, evaluateEquipment, sumBonuses } from './equip.js';
 export { calculateDamage, calculateDefense, mobStatus } from './damage.js';
 export { DEBUFFS, debuffList, EXTRA_BUFFS, buffList, buffAvailability, consumableAvailability, debuffEffects, autobonusUptime, consumableEffects, jobSkills, jobTreeName } from './buffs.js';
 export { scActivate, scCalculator } from './sc.js';

@@ -111,6 +111,30 @@ export function cardsForSlot(data, slot) {
   return itemsForSlot(data, slot, { type: 'Card' });
 }
 
+// equip location bits (rAthena EQP_*): a card fits an item by these, not by the slot it is worn in
+const EQP = { Head_Low: 1, Right_Hand: 2, Garment: 4, Left_Accessory: 8, Armor: 16, Left_Hand: 32, Shoes: 64, Right_Accessory: 128,
+  Head_Top: 256, Head_Mid: 512, Both_Hand: 34, Both_Accessory: 136 };
+const eqpBits = (loc) => (loc || []).reduce((m, l) => m | (EQP[l] || 0), 0);
+/**
+ * Cards that can be compounded on this item, like rAthena pc_can_insert_card_into:
+ * a shield card never goes on a weapon; a card for the left (or right) accessory only goes on an
+ * accessory worn on that side only — an accessory for both sides takes only cards for both sides.
+ */
+export function cardsForItem(data, item) {
+  const ie = eqpBits(item?.loc);
+  if (!ie) return [];
+  const out = [];
+  for (const [id, c] of Object.entries(data.items)) {
+    if (c.type !== 'Card' || c.sub === 'Enchant') continue;
+    const ce = eqpBits(c.loc);
+    if (!(ie & ce)) continue;
+    if (item.type === 'Weapon' && ce === EQP.Left_Hand) continue;
+    if (item.type === 'Armor' && (ce & 136) && (ce & 136) !== 136 && (ie & 136) !== (ce & 136)) continue;
+    out.push(Number(id));
+  }
+  return out;
+}
+
 function compiled(data, key, src) {
   if (!data.compiled.has(key)) data.compiled.set(key, compile(src));
   return data.compiled.get(key);
