@@ -78,6 +78,7 @@ export function labelOf(key, value, db) {
   if (typeof value !== 'number') return value ? { v: '', order: 95, text: name.replace(/^b/, '') } : null;
   if (!value && !B[name]?.[2]?.startsWith('ไม่')) return null;
   const sign = (pct) => `${value > 0 ? '+' : ''}${value}${pct === 1 ? '%' : pct === 2 ? '%' : ''}`;
+  if (B[name] && /^b(Atk|Def|Arrow)Ele$/.test(name) && a !== undefined) return { v: '', order: B[name][1], text: `${B[name][2]}: ${a.replace(/^Ele_/, '')}` };   // "bArrowEle:Ele_Water"
   if (B[name] && a === undefined) {
     const [, order, text, pct] = B[name];
     if (/^b(Atk|Def|Arrow)Ele$/.test(name)) return { v: '', order, text: `${text}: ${['Neutral', 'Water', 'Earth', 'Fire', 'Wind', 'Poison', 'Holy', 'Dark', 'Ghost', 'Undead'][value] ?? value}` };

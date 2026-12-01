@@ -10,6 +10,17 @@
 }
 * { box-sizing: border-box; }
 body { zoom: 0.9; min-height: 111vh; }
+/* wide screens (sim/app.js fitPage): one 16:9 screen, zoomed to the window — the windows keep their own scroll bars, the page has none */
+html.fit, html.fit body { overflow: hidden; }
+html.fit body { min-height: 0; }
+html.fit main { display: flex; flex-direction: column; overflow: hidden; }
+html.fit .row1 { flex: 0 0 auto; }
+html.fit .row2 { flex: 1 1 0; min-height: 0; align-items: stretch; }
+html.fit #wDmg { display: flex; flex-direction: column; min-height: 0; }
+html.fit .dmgout { flex: 1 1 0; min-height: 0; align-items: stretch; }
+html.fit .dmgout > div { min-height: 0; overflow: auto; }
+html.fit .dmgout .dmgall { max-height: none; }
+html.fit .credit { white-space: nowrap; overflow: hidden; }
 html { background: #7f8f9f linear-gradient(160deg, #8fa0ad, #5d6f80) fixed; }
 html, body { margin: 0; color: var(--text); font: 11px/1.3 "MiSans RO", "MiSans", Tahoma, "Leelawadee UI", "Segoe UI", sans-serif;
   background: #7f8f9f linear-gradient(160deg, #8fa0ad, #5d6f80) fixed; }
@@ -33,6 +44,18 @@ main { padding: 8px; }
 .row1, .row2 { display: flex; gap: 4px; align-items: flex-start; }
 .row2 { margin-top: 8px; flex-wrap: wrap; }
 .col { display: flex; flex-direction: column; gap: 4px; }
+/* desktop: the page is as wide as the top row; the bottom row (buffs + damage) fills exactly that width */
+@media (min-width: 1001px) {
+  .row2 { width: 0; min-width: 100%; }
+  /* responsive top row: fixed-size windows keep their width, the others share what the screen has left */
+  #wSkill { width: auto; flex: 1.5 1 420px; }
+  .col { flex: 0 0 300px; }
+  #wEqStat { width: auto; flex: 0.7 1 210px; }
+  #wInv { flex: 0 0 282px; }
+  html:not(.fit) .row1 { flex-wrap: wrap; }   /* too narrow for one row: windows wrap and the page scrolls */
+  html:not(.fit) #wBuff .bufflist { flex: none; max-height: 300px; min-height: 120px; }
+  #wDmg { min-width: 0; }
+}
 .win { background: var(--win); border: 1px solid var(--frame); border-radius: 3px; box-shadow: 1px 2px 6px rgba(0,0,0,.35);
   display: flex; flex-direction: column; min-width: 0; }
 .win > h2, .mbox > h2 { margin: 0; padding: 2px 6px; font-size: 11px; font-weight: normal; color: #fff; display: flex; align-items: center;
@@ -53,10 +76,26 @@ main { padding: 8px; }
 
 /* ---- skill window: 7-column icon grid like the client */
 .skillwrap { display: flex; }
-.skillgrid { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 64px; gap: 0; padding: 6px 4px; height: 400px; overflow-y: auto; align-content: start; }
+/* desktop: the skill window is as tall as the equipment + status column next to it */
+@media (min-width: 1001px) {
+  #wSkill { align-self: stretch; display: flex; flex-direction: column; }
+  #wSkill .skillwrap { flex: 1 1 0; min-height: 0; }
+  #wSkill .skillgrid { height: auto; }
+  /* the other windows of the top row: as tall as the skill window, their lists fill the space */
+  #wEqStat, #wInv, #wBuff { align-self: stretch; display: flex; flex-direction: column; }
+  #wEqStat .eqstat { flex: 1 1 0; min-height: 0; height: auto; }
+  #wInv .invwrap { flex: 1 1 0; min-height: 0; }
+  #wInv .invmain { display: flex; flex-direction: column; min-height: 0; }
+  #wInv .invgrid { flex: 1 1 0; min-height: 0; height: auto; }
+  #wBuff { width: auto; flex: 1 1 260px; }   /* fills the row up to the right edge */
+  #wBuff .bufflist { flex: 1 1 0; min-height: 0; max-height: none; grid-template-columns: 1fr; align-content: start; }
+}
+.skillgrid { flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: 82px; gap: 0; padding: 6px 4px; height: 456px; overflow-y: auto; align-content: start; }
 .cell { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 2px; position: relative; }
-.cell.empty::before { content: ''; width: 24px; height: 24px; margin-top: 14px; border-radius: 4px; background: #eef1f6; box-shadow: inset 0 0 0 1px #e1e6ef; }
-.sk .nm { font-size: 10px; max-width: 70px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 13px; color: #333; }
+.cell.empty::before { content: ''; width: 24px; height: 24px; margin-top: 37px; border-radius: 4px; background: #eef1f6; box-shadow: inset 0 0 0 1px #e1e6ef; }
+.sk .nm { font-size: 10px; line-height: 11px; width: 100%; padding: 0 1px; box-sizing: border-box; text-align: center; height: 33px; color: #333;
+  display: flex; align-items: flex-end; justify-content: center; overflow: visible; word-break: break-word; }   /* full name: up to 3 lines, bottom-aligned so the icons line up */
+.sk .nm > span { display: block; }
 .sk .ic { width: 24px; height: 24px; border-radius: 4px; cursor: pointer; image-rendering: pixelated; background: #e6ebf3; }
 .sk.off .ic { filter: grayscale(1) opacity(.45); }
 .sk.locked .ic { filter: grayscale(1) opacity(.3); }
@@ -80,9 +119,10 @@ main { padding: 8px; }
 .slot .n { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .slot.empty .n { color: #c7ced9; }
 .slot.empty::before { content: ''; width: 16px; height: 10px; border-radius: 5px; background: #dde3ec; flex: none; }
-.char { grid-column: 2; grid-row: 1 / span 4; text-align: center; align-self: start; margin-top: -4px; }
+.char { grid-column: 2; grid-row: 1 / span 4; text-align: center; align-self: center; justify-self: center; width: 100px; }   /* wider than its 70px column: centred over it */
 .char img { max-width: 70px; max-height: 120px; image-rendering: pixelated; display: block; margin: 8px auto 0; }
 .char canvas { width: 100px; height: 130px; image-rendering: pixelated; display: block; margin: 0 auto; }
+.char img[hidden], .char canvas[hidden] { display: none; }   /* display: block above would beat the hidden attribute */
 .look { grid-column: 1 / span 3; grid-row: 6; display: flex; gap: 2px; justify-content: center; margin-top: 2px; }
 .look select { font-size: 11px; padding: 0 2px; max-width: 58px; }
 
@@ -95,15 +135,17 @@ main { padding: 8px; }
 .st .b .plus { font-size: 10px; }
 .st button { padding: 0 3px; font-size: 9px; line-height: 11px; }
 .st .c { width: 16px; text-align: right; color: #666; }
-.vals { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; }
+.vals { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; grid-auto-rows: 18px; align-content: start; }   /* one line per stat row (Str, Agi, ...) */
 .vals .v { display: flex; height: 18px; align-items: center; white-space: nowrap; font-size: 10.5px; gap: 3px; }
+.vals .v.sp { grid-row: 6; grid-column: 1; }   /* (T.)Status Point on the last line (Luk / Crt row), apart from the values */
 .vals .v span:first-child { color: #444; } .vals .v span:last-child { margin-left: auto; }
 .hpsp { padding: 2px 6px 4px; display: flex; gap: 10px; border-top: 1px solid var(--line); }
 
 /* ---- equipment status */
 .eqstat { display: flex; height: 352px; }
 .vtabs.txt button { min-height: 52px; }
-.eqlist { flex: 1; overflow: auto; }
+.eqlist { flex: 1; overflow: auto;   /* stripes all the way down, also below the last row */
+  background: repeating-linear-gradient(var(--row) 0 19px, transparent 19px 38px); background-attachment: local; }
 .eqlist .r { display: flex; gap: 6px; padding: 1px 4px; height: 19px; align-items: center; border-bottom: 1px solid #fff; }
 .eqlist .r:nth-child(odd) { background: var(--row); }
 .eqlist .v { width: 48px; text-align: right; color: var(--blue); flex: none; }
@@ -145,12 +187,25 @@ main { padding: 8px; }
 .dmgform { display: flex; gap: 8px; flex-wrap: wrap; padding: 5px; }
 .dmgform label { display: inline-flex; gap: 4px; align-items: center; }
 .dmgform #mob { width: 180px; }
-.dmgout { padding: 0 5px 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dmgout { padding: 0 5px 5px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.dmgout .dmgform { padding: 5px 0; }
+.dmgpic { display: flex; flex-direction: column; }
+.dmgpic #dmgMob { flex: 1 1 auto; display: flex; flex-direction: column; text-align: center; min-height: 0; }
+.mobstage { flex: 1 1 auto; min-height: 220px; display: flex; align-items: center; justify-content: center; overflow: hidden; }   /* picture centred in the column */
+.mobbig { flex: none; image-rendering: pixelated; display: block; }   /* size set by fitMob() */
+.dmgout h4 .mobnm { margin-left: 8px; }
+@media (min-width: 1001px) { .dmgout #dmgInfo, .dmgout #dmgHit { padding-top: 28px; } }   /* level with the picker / skill row of the side columns */
+/* desktop: one screen, no page scroll — the long skill list (+ steps) is a 4th column on the right with its own scroll */
+@media (min-width: 1001px) {
+  .dmgout { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; }
+  .dmgout .dmgall { grid-column: auto; max-height: max(240px, calc(100vh - 640px)); overflow: auto; }
+  .dmgout .dmgall .lvtab th { position: sticky; top: 0; z-index: 1; }
+}
 .dmgout table { width: 100%; border-collapse: collapse; }
 .dmgout td { padding: 1px 3px; border-bottom: 1px dotted #d3dbea; }
 .dmgout td:last-child { text-align: right; }
 .dmgout h4 { margin: 3px 0; font-size: 11px; }
-.dmgout details { grid-column: 1 / -1; }
+.dmgout details { grid-column: 1 / -1; margin-top: 4px; }
 
 /* ---- skill description window */
 .win.float { position: fixed; z-index: 40; left: 580px; top: 60px; width: 430px; max-height: 80vh; }
@@ -250,7 +305,7 @@ main { padding: 8px; }
 
 /* skills that cost no points: quest (Q) / Soul Link */
 .cell.sk { position: relative; }
-.cell.sk .qtag { position: absolute; top: 1px; right: 2px; font-size: 8px; font-weight: bold; color: #fff; background: #c98a1b; border-radius: 2px; padding: 0 2px; line-height: 11px; }
+.cell.sk .qtag { position: absolute; top: 36px; left: calc(50% + 16px); font-size: 8px; font-weight: bold; color: #fff; background: #c98a1b; border-radius: 2px; padding: 0 2px; line-height: 11px; }
 .cell.sk .lv.link { color: #1d7a3a; font-size: 9px; }
 
 /* ---- responsive: phones / narrow windows — every window full width, one under another */
@@ -266,6 +321,7 @@ main { padding: 8px; }
   .dmgform label { flex: 1 1 100%; }
   .dmgform #mob { flex: 1; width: auto; min-width: 0; }
   .dmgout { grid-template-columns: 1fr; }
+  .sk .nm { font-size: 9px; letter-spacing: -0.2px; }   /* narrow cells: keep whole words on a line */
   .bufflist { grid-template-columns: 1fr; max-height: 50vh; }
   .win.float, #wCastInfo, #wSkillInfo.roinfo { left: 4px !important; right: 4px; width: auto !important; max-width: calc(100vw - 8px); top: 50px !important; max-height: 80vh; overflow: auto; }
   #wCastInfo { top: auto !important; bottom: 4px; }
@@ -291,7 +347,7 @@ main { padding: 8px; }
 .mtab td:last-child { text-align: right; }
 .mmaps { margin-top: 6px; line-height: 1.9; }
 .mmap { display: inline-block; background: var(--row); border: 1px solid var(--line); border-radius: 2px; padding: 0 4px; font-size: 10px; }
-.dmgcard { grid-column: 1 / -1; display: flex; gap: 8px; align-items: flex-start; }
+.dmgcard { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 3px; }
 .dmgcard .mobimg { width: 56px; height: 56px; object-fit: contain; }
 .dmgall { grid-column: 1 / -1; }
 .dmgall table td:first-child { text-align: left; white-space: nowrap; }

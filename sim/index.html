@@ -38,8 +38,7 @@
         <nav class="vtabs" id="skillTabs"></nav>
         <div class="skillgrid" id="skillGrid"></div>
       </div>
-      <footer><img class="jobspr" id="jobSprite" alt=""><span id="skillPoint"></span><span class="grow"></span>
-        <button id="skillMax" title="อัปทุกสกิลของแท็บนี้เท่าที่แต้มพอ">Max</button><button id="skillReset">Reset</button></footer>
+      <footer><span id="skillPoint"></span><span class="grow"></span><button id="skillReset">Reset</button></footer>
     </section>
 
     <div class="col">
@@ -84,24 +83,27 @@
       </div>
       <footer id="invFoot"></footer>
     </section>
-  </div>
 
-  <div class="row2">
+    <!-- 6. Buffs / monster debuffs -->
     <section class="win" id="wBuff">
       <h2>บัพ / ดีบัพมอนสเตอร์</h2>
       <nav class="tabs" id="buffTabs"><button data-t="self" class="on">สกิลตัวเอง</button><button data-t="party">จากคนอื่น / ปาร์ตี้</button><button data-t="debuff">ดีบัพมอนสเตอร์</button></nav>
       <div class="invtools"><input id="buffSearch" placeholder="ค้นหา…"><select id="buffJob" title="อาชีพ" hidden></select><label class="chk"><input type="checkbox" id="buffAll"> แสดงที่ใช้ไม่ได้ด้วย</label></div>
       <div class="bufflist" id="buffList"></div>
     </section>
+  </div>
+
+  <div class="row2">
 
     <section class="win" id="wDmg">
       <h2>Damage</h2>
-      <div class="dmgform">
-        <label>มอนสเตอร์ <button id="mobPick" class="mobpick" title="เลือกมอนสเตอร์"></button></label>
-        <label>สกิล <select id="atkSkill"></select></label>
-        <label>Lv <input type="number" id="atkLv" min="1" max="10"></label>
+      <!-- 4 columns: monster picker + picture | monster info | it hits us / we hit it | skill + every attack skill -->
+      <div class="dmgout" id="dmgGrid">
+        <div class="dmgc dmgpic"><div class="dmgform"><label>มอนสเตอร์ <button id="mobPick" class="mobpick" title="เลือกมอนสเตอร์"></button></label></div><div id="dmgMob"></div></div>
+        <div class="dmgc" id="dmgInfo"></div>
+        <div class="dmgc" id="dmgHit"></div>
+        <div class="dmgc dmgall"><div class="dmgform"><label>สกิล <select id="atkSkill"></select></label><label>Lv <input type="number" id="atkLv" min="1" max="10"></label></div><div id="dmgOut"></div></div>
       </div>
-      <div class="dmgout" id="dmgOut"></div>
     </section>
   </div>
 </main>

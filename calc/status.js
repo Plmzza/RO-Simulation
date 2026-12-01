@@ -62,8 +62,9 @@ export function calculate(data, input) {
   }
   for (const k of TRAITS) {
     base[k] = job.traits ? clamp(input.traitBase?.[k] ?? 0, 0, data.maxTrait) : 0;
-    total[k] = job.traits ? base[k] + jb[k] + (Number(input.traitBonus?.[k]) || 0) + (eq.stats?.[k] || 0) : 0;
-    if (job.traits) total[k] = Math.max(0, SCF(k, total[k] + (input.passiveStats?.[k] || 0)));
+    // rAthena status_calc_pc: base + param_bonus + param_equip for every job (no 4th-job check); only the points need a 4th job
+    total[k] = base[k] + (job.traits ? jb[k] || 0 : 0) + (Number(input.traitBonus?.[k]) || 0) + (eq.stats?.[k] || 0);
+    total[k] = Math.max(0, SCF(k, total[k] + (input.passiveStats?.[k] || 0)));
   }
 
   const pointsTotal = data.statPoints[baseLv - 1] + (upper ? data.transcendentPoints : 0);

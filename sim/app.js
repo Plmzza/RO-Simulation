@@ -14,7 +14,21 @@ import { STAT_TABS, labelOf, categoryOf, RACES, ELES, SIZES, OPTIONS, optionScri
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const KEY = 'ro-sim-v1';
-const ZOOM = matchMedia('(max-width: 1000px)').matches ? 1 : 0.9;   // page drawn at 90% on wide screens (style.css body { zoom }), 100% on phones
+// wide screens: one screen without page scroll, windows stretch to the window size; narrow desktop: windows wrap; phones: 100%, normal flow
+let ZOOM = matchMedia('(max-width: 1000px)').matches ? 1 : 0.9;
+function fitPage() {
+  const desk = !matchMedia('(max-width: 1000px)').matches;
+  // text size follows the screen height (75%-110%); the windows stretch to the width (style.css flex sizes)
+  ZOOM = desk ? Math.min(1.1, Math.max(0.75, innerHeight / 1000)) : 1;
+  const fit = desk && innerWidth / ZOOM >= 1510;            // the top row fits on one line: page = one screen, no scroll
+  document.body.style.zoom = ZOOM;
+  document.documentElement.classList.toggle('fit', fit);
+  const main = document.getElementById('app');
+  if (!fit || !main) { if (main) main.style.height = ''; return; }
+  const bar = document.querySelector('.bar'), cr = document.querySelector('.credit');
+  main.style.height = Math.max(420, innerHeight / ZOOM - (bar?.offsetHeight || 0) - (cr?.offsetHeight || 0) - 2) + 'px';
+}
+addEventListener('resize', fitPage);
 const GRADES = ['-', 'D', 'C', 'B', 'A'];
 const MAX_INV = 100;
 
@@ -28,6 +42,7 @@ const SKILLDESC = await fetch('../data/skilldesc.json').then((r) => (r.ok ? r.js
 const SPAWN = await fetch('../data/mobspawn.json').then((r) => (r.ok ? r.json() : { mobs: {}, maps: {} })).catch(() => ({ mobs: {}, maps: {} }));
 // monsters the picker lists (tools/build_mob_dp_fill.py): spawn on a field / dungeon / memorial dungeon, not 1-damage, data checked with Divine Pride
 const MOBPICK = new Set(await fetch('../data/mobpick.json').then((r) => (r.ok ? r.json() : [])).catch(() => []));
+const MOBANI = await fetch('../data/mobani.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));   // monster id -> sim/mobspr/<key>.spr.gz + .act.gz (client sprites cut to the standing action, tools/build_mob_ani.py)
 const SKILLINFO = await fetch('../data/skillinfo.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 const C = db.equip.constants;
 
@@ -316,7 +331,6 @@ function renderSkills() {
     h += '<div class="cell empty"></div>'.repeat(Math.max(0, 42 - list.length));
     $('skillGrid').innerHTML = h;
     $('skillPoint').innerHTML = list.length ? `สกิลจากอุปกรณ์ ${list.length} สกิล` : '<span class="muted">ยังไม่มีสกิลจากอุปกรณ์ที่สวมใส่</span>';
-    $('jobSprite').src = `../costume/thumbs/job/${S.jobId}.png`;
     renderSkillInfo();
     return;
   }
@@ -359,19 +373,15 @@ function renderSkills() {
     const cls = ['cell sk', lv ? '' : 'off', lock ? 'locked' : '', can ? 'can' : '', n === skillSel ? 'sel' : '', selReq.has(n) ? 'req' : '', selDep.has(n) ? 'dep' : ''].join(' ');
     const tip = `${skName(n)}` + (given ? `\nLv ${lv} จากบัพ Soul Link (ไม่ใช้ Skill Point)` : lv ? `\nLv ${lv} / ${max}` : can ? '\nคลิกเพื่อเรียน' : '') +
       (isQuestSk(n) && !given ? '\nสกิลเควส: ไม่ใช้ Skill Point' : '') + (why && lv < max && !lv ? `\n${why}` : '');
-    const short = skName(n).length > 9 ? skName(n).slice(0, 8) + '...' : skName(n);
-    h += `<div class="${cls}" data-n="${n}" data-tip="${esc(tip)}"><span class="nm">${esc(short)}</span><span class="icw">${iconS(n)}</span>
+    h += `<div class="${cls}" data-n="${n}" data-tip="${esc(tip)}"><span class="nm"><span>${esc(skName(n))}</span></span><span class="icw">${iconS(n)}</span>
       ${given ? `<span class="lv link"><b>${lv}</b> Soul Link</span>` : lv ? `<span class="lv"><button data-d="${n}">◀</button><b>${lv} / ${max}</b><button data-u="${n}" ${why ? 'disabled' : ''}>▶</button></span>` : ''}${isQuestSk(n) ? '<span class="qtag" title="สกิลเควส: ไม่ใช้ Skill Point">Q</span>' : ''}</div>`;
   }
   $('skillGrid').innerHTML = h;
   const used = (t) => t.skills.reduce((a, [n]) => a + (freeSk(n) ? 0 : S.skills[n] || 0), 0);
   const left = tier.points - used(tier);
   $('skillPoint').innerHTML = `SkillPoint : <b class="${left < 0 ? 'bad' : ''}">${left}</b> <span class="muted">/ ${tier.points} (${esc(tier.label)})</span>`;
-  $('jobSprite').src = `../costume/thumbs/job/${S.jobId}.png`;
   renderSkillInfo();
 }
-$('jobSprite').onerror = () => { $('jobSprite').style.visibility = 'hidden'; };
-$('jobSprite').onload = () => { $('jobSprite').style.visibility = ''; };
 $('skillTabs').onclick = (e) => { const k = e.target.dataset.k; if (k) { S.ui.skillTier = k; skillSel = null; renderSkills(); save(); } };
 $('skillGrid').onclick = (e) => {
   const { u, d } = e.target.dataset;
@@ -392,7 +402,7 @@ $('skillGrid').onclick = (e) => {
   refresh();
 };
 function skillMsg(t) { $('skillPoint').innerHTML = `<span class="bad">${esc(t)}</span>`; flash($('skillPoint')); setTimeout(renderSkills, 2500); }
-$('skillMax').onclick = () => {
+if ($('skillMax')) $('skillMax').onclick = () => {   // (button removed from the skill window)
   const t = curTier();
   if (!t) return;
   let again = true;
@@ -539,21 +549,21 @@ $('ciClose').onclick = () => { $('wCastInfo').hidden = true; castPopFor = null; 
 // ------------------------------------------------------------------ 2. status (client layout)
 function renderStatus() {
   const r = build.status, eq = build.equip.status;
-  const st = (k, base, total, cost, kind) => `<div class="st"><span class="k">${k[0].toUpperCase() + k.slice(1)}</span>
-    <span class="b"><input type="number" data-${kind}="${k}" value="${base}" min="${kind === 'st' ? 1 : 0}"><span class="plus">${total - base ? (total - base > 0 ? '+' : '') + (total - base) : ''}</span></span>
-    <button data-${kind}up="${k}" ${cost == null ? 'disabled' : ''}>▲</button><span class="c">${cost ?? ''}</span></div>`;
+  const st = (k, base, total, cost, kind, dis) => `<div class="st"><span class="k">${k[0].toUpperCase() + k.slice(1)}</span>
+    <span class="b"><input type="number" data-${kind}="${k}" value="${base}" min="${kind === 'st' ? 1 : 0}" ${dis ? 'disabled' : ''}><span class="plus">${total - base ? (total - base > 0 ? '+' : '') + (total - base) : ''}</span></span>
+    <button data-${kind}up="${k}" ${cost == null || dis ? 'disabled' : ''}>▲</button><span class="c">${cost ?? ''}</span></div>`;
   const v = (k, x) => `<div class="v"><span>${k}</span><span>${x}</span></div>`;
   const atkR = (eq.weaponAtk || 0) + (eq.refineAtk || 0) + (eq.equipAtk || 0);
   const matkR = (eq.weaponMatk || 0) + (eq.refineMatk || 0) + (eq.equipMatk || 0);
   $('statusBox').innerHTML = `<div>${STATS.map((k) => st(k, r.base[k], r.total[k], r.nextCost[k], 'st')).join('')}</div>
     <div class="vals">${v('Atk', `${r.atk} + ${atkR}`)}${v('Def', `${r.hardDef} + ${r.def}`)}${v('Matk', `${r.matk} + ${matkR}`)}${v('Mdef', `${r.hardMdef} + ${r.mdef}`)}
     ${v('Hit', r.hit)}${v('Flee', `${r.flee} + ${r.perfectDodge}`)}${v('Critical', r.crit)}${v('Aspd', r.aspd)}
-    ${v('Status Point', `<b class="${r.points.left < 0 ? 'bad' : ''}">${r.points.left}</b>`)}</div>`;
+    ${v('Status Point', `<b class="${r.points.left < 0 ? 'bad' : ''}">${r.points.left}</b>`).replace('class="v"', 'class="v sp"')}</div>`;
   const traits = (r.traitPoints?.total || 0) > 0;
-  $('traitBox').innerHTML = traits ? `<div>${TRAITS.map((k) => st(k, S.trait[k] || 0, r.total[k] ?? (S.trait[k] || 0), 1, 'tr')).join('')}</div>
+  // always shown; before a 4th job the points cannot be raised (equipment bonuses still show)
+  $('traitBox').innerHTML = `<div${traits ? '' : ' class="locked" data-tip="อัพได้เฉพาะอาชีพขั้น 4"'}>${TRAITS.map((k) => st(k, traits ? S.trait[k] || 0 : 0, r.total[k] ?? 0, traits ? 1 : null, 'tr', !traits)).join('')}</div>
     <div class="vals">${v('P.Atk', r.patk)}${v('Res', r.res)}${v('S.Matk', r.smatk)}${v('Mres', r.mres)}${v('H.Plus', r.hplus)}<div></div>${v('C.Rate', r.crate)}<div></div>
-    ${v('T.Status Point', `<b class="${(r.traitPoints?.left || 0) < 0 ? 'bad' : ''}">${r.traitPoints?.left ?? 0}</b>`)}</div>`
-    : '<p class="muted" style="padding:3px 6px;margin:0;grid-column:1/-1">มีเฉพาะอาชีพขั้น 4</p>';
+    ${v('T.Status Point', traits ? `<b class="${(r.traitPoints?.left || 0) < 0 ? 'bad' : ''}">${r.traitPoints?.left ?? 0}</b>` : '<span class="muted" title="อัพได้เฉพาะอาชีพขั้น 4">-</span>').replace('class="v"', 'class="v sp"')}</div>`;
   $('hpsp').innerHTML = `<span>HP <b>${r.hp.toLocaleString()}</b></span><span>SP <b>${r.sp.toLocaleString()}</b></span>` +
     `<span class="muted">Weight ${r.weight}</span>`;
 }
@@ -620,7 +630,7 @@ const EQ_LAYOUT = {     // [slot, label, column (1 left / 2 middle / 3 right), r
     ['accR', 'accessory', 1, 5], ['ammo', 'ammo', 2, 5], ['accL', 'accessory', 3, 5]],
   special: [['costumeTop', 'head', 1, 1], ['costumeMid', 'head', 3, 1], ['costumeLow', 'head', 1, 2], ['shadowArmor', 'armor', 3, 2],
     ['shadowWeapon', 'weapon', 1, 3], ['shadowShield', 'shield', 3, 3], ['costumeGarment', 'robe', 1, 4], ['shadowShoes', 'shoes', 3, 4],
-    ['shadowAccR', 'accessory', 1, 5], ['shadowAccL', 'accessory', 3, 5]],
+    ['shadowAccR', 'accessory', 1, 5], ['pet', 'pet', 2, 5], ['shadowAccL', 'accessory', 3, 5]],   // pet: not an equipment slot (S.pet)
 };
 const fits = (it, slot) => it && it.loc.some((l) => SLOTS[slot].loc.includes(l));
 function itemLabel(x) {
@@ -658,10 +668,17 @@ function renderEquip() {
     <div class="look"><select data-look="gender" title="เพศ"><option value="1"${lk.gender === 1 ? ' selected' : ''}>ชาย</option><option value="0"${lk.gender === 0 ? ' selected' : ''}>หญิง</option></select>
     <select data-look="hair" title="ทรงผม"></select><select data-look="color" title="สีผม"></select></div>`;
   list.forEach(([slot, lab, col, row]) => {
+    if (slot === 'pet') {           // the pet taken along (inventory tab "pet")
+      const p = S.pet && db.pets?.[S.pet.id];
+      h += `<div class="slot mid${p ? '' : ' empty'}" style="grid-column:${col};grid-row:${row}" data-slot="pet"${p ? ` data-pet="${esc(S.pet.id)}"` : ''}>
+        ${p ? iconI(p.egg) : ''}<span class="n">${p ? esc(p.name) : lab}</span></div>`;
+      return;
+    }
     const x = invItem(S.equipped[slot]);
     const right = col === 3;
     const style = `grid-column:${col};grid-row:${row}`;
     const lockR = x ? itemUsableBy(db.equip, db.equip.items[x.id], build.classId, build.status.baseLv) : { ok: true };
+    // (charms / Soul Talisman are chosen in the ammo tab only: they are used up by skills, not worn)
     h += `<div class="slot${right ? ' r' : ''}${col === 2 ? ' mid' : ''}${x ? '' : ' empty'}${lockR.ok ? '' : ' lock'}" style="${style}" data-slot="${slot}">
       ${x ? iconI(x.id) : ''}<span class="n">${x ? esc(itemLabel(x)) : lab}</span></div>`;
   });
@@ -699,11 +716,13 @@ $('equipGrid').onchange = (e) => {
 $('equipTabs').onclick = (e) => { const t = e.target.dataset.t; if (t) { S.ui.equipTab = t; renderEquip(); save(); } };
 $('equipGrid').onclick = (e) => {
   const el = e.target.closest('.slot');
+  if (el && el.dataset.slot === 'pet') { S.ui.invTab = 'pet'; invSearch = ''; renderInv(); save(); return; }   // pets: inventory tab "pet"
   if (el && el.dataset.slot === 'ammo') { S.ui.invTab = 'ammo'; invSearch = ''; renderInv(); save(); $('wInv')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }   // ammo lives in its own pouch
   if (el && !S.equipped[el.dataset.slot]) pickForSlot(el.dataset.slot);
 };
 $('equipGrid').ondblclick = (e) => {
   const el = e.target.closest('.slot');
+  if (el?.dataset.slot === 'pet') { if (S.pet) { S.pet = null; refresh(); } return; }     // double click: leave the pet at home
   if (el && S.equipped[el.dataset.slot]) { delete S.equipped[el.dataset.slot]; refresh(); }
 };
 function pickForSlot(slot) {
@@ -1324,19 +1343,21 @@ function renderDamage() {
   const maxLv = S.atkSkill ? Math.max(S.skills[S.atkSkill] || 0, build.equip.grantedSkills?.[S.atkSkill]?.lv || 0) : 1;
   S.atkLv = Math.min(Math.max(1, S.atkLv), maxLv || 1);
   $('atkLv').value = S.atkLv; $('atkLv').max = maxLv || 1; $('atkLv').disabled = !S.atkSkill;
-  if (!m) { $('dmgOut').innerHTML = '<p class="muted">เลือกมอนสเตอร์</p>'; return; }
+  const put = (mob, info, hit, all) => { $('dmgMob').innerHTML = mob; $('dmgInfo').innerHTML = info; $('dmgHit').innerHTML = hit; $('dmgOut').innerHTML = all; };
+  if (!m) { put('', '<p class="muted">เลือกมอนสเตอร์</p>', '', ''); return; }
   try {
     const d = calculateDamage(db, build, { mobId: S.mobId, skill: S.atkSkill || undefined, level: S.atkLv, debuffs: S.debuffs });
     const df = calculateDefense(db, build, { mobId: S.mobId, debuffs: S.debuffs });
     const n = (v) => (v == null ? '-' : Math.round(v).toLocaleString());
+    const sec = (v) => (v == null ? '-' : (+v).toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' วินาที');   // thousands separators + unit
     const tr = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
     const a = [tr('ดาเมจ (ต่ำสุด ~ สูงสุด)', `${n(d.min)} ~ ${n(d.max)}`), tr('เฉลี่ย', `<b>${n(d.avg)}</b>`),
       d.crit ? tr('คริติคอล (เฉลี่ย)', n(d.crit.avg)) : '', tr('โอกาสโดน / คริ', `${d.chance.land}% / ${d.chance.crit}%`),
-      tr('DPS', `<b>${n(d.dps)}</b>`), d.cast ? tr('ร่าย / ดีเลย์ / คูลดาวน์', `${d.cast.castTime} / ${d.cast.delay} / ${d.cast.cooldown} ms`) : '',
-      tr('ตีกี่ครั้งตาย', d.kill ? `${d.kill.hits} (${d.kill.seconds ?? '-'} วินาที)` : '-'),
+      tr('DPS', `<b>${n(d.dps)}</b> ดาเมจ/วินาที`), d.cast ? tr('ร่าย / ดีเลย์ / คูลดาวน์', `${n(d.cast.castTime)} / ${n(d.cast.delay)} / ${n(d.cast.cooldown)} ms`) : '',
+      tr('ตีกี่ครั้งตาย', d.kill ? `${n(d.kill.hits)} ครั้ง (${sec(d.kill.seconds)})` : '-'),
       d.autospell?.length ? tr('Autospell / Proc', d.autospell.map((x) => `${skName(x.skill)} +${n(x.expectedPerAttack)}`).join('<br>')) : ''].join('');
     const b = [tr('มอนสเตอร์ตีเรา', `${n(df.min)} ~ ${n(df.max)}`), tr('โอกาสโดน', `${df.land}%`), tr('Flee / Perfect Dodge', `${df.hitRate}% โดน · PD ${df.perfectDodge}%`),
-      tr('โดนกี่ครั้งตาย', `${df.hitsToDie} (${df.secondsToDie ?? '-'} วินาที)`),
+      tr('โดนกี่ครั้งตาย', `${n(df.hitsToDie)} ครั้ง (${sec(df.secondsToDie)})`),
       df.reflect?.percent ? tr('สะท้อนกลับ', `${df.reflect.percent}% (${n(df.reflect.avg)})`) : ''].join('');
     const steps = (d.steps || []).map(([k, v]) => tr(esc(STEP_TH[k] || k), esc(v))).join('');
     // every attack skill learned (or granted by equipment) against this monster, each at its learned level
@@ -1348,18 +1369,27 @@ function renderDamage() {
       } catch { return null; }
     }).filter(Boolean).sort((p, q) => (q.x.dps || 0) - (p.x.dps || 0));
     const all = rows.map(({ sk, lv, x }) => `<tr data-atk="${sk}" class="${sk === (S.atkSkill || '') ? 'cur' : ''}"><td>${sk ? iconS(sk) + esc(skName(sk)) : 'ตีปกติ'}</td><td>${sk ? lv : '-'}</td>
-      <td>${n(x.avg)}</td><td>${x.kill ? x.kill.hits : '-'}</td><td>${n(x.dps)}</td><td>${x.kill?.seconds != null ? (+x.kill.seconds).toLocaleString(undefined, { maximumFractionDigits: 1 }) : '-'}</td></tr>`).join('');
+      <td>${n(x.avg)}</td><td>${x.kill ? n(x.kill.hits) : '-'}</td><td>${n(x.dps)}</td><td>${x.kill?.seconds != null ? (+x.kill.seconds).toLocaleString(undefined, { maximumFractionDigits: 1 }) : '-'}</td></tr>`).join('');
     const ms = mobStatus(m, null, db);
-    $('dmgOut').innerHTML = `<div class="dmgcard"><img class="mobimg" src="${MOB_IMG(S.mobId)}" alt="" onerror="this.style.display='none'">
-        <div><b>${esc(m.name)}</b> <span class="muted">#${m.base || S.mobId} · Lv ${m.lv} · ${esc(m.race)} · ${esc(m.ele)} ${m.eleLv} · ${SIZE_TH[m.size] || m.size}${m.mvp ? ' · MVP' : m.class === 'Boss' ? ' · บอส' : ''}</span><br>
-        ${m.levels ? `${mobLevelSel(S.mobId)} ` : ''}${m.mech ? mobMechRadios(S.mobId, 'dmg') : ''}${m.dmgRate && m.dmgRate < 1 ? `<span class="muted">รับดาเมจ ${+(m.dmgRate * 100).toFixed(2)}% · </span>` : ''}<span class="muted">HP ${m.hp.toLocaleString()} · DEF ${m.def}+${ms.def2} · MDEF ${m.mdef}+${ms.mdef2}${m.res || m.mres ? ` · RES ${m.res} · MRES ${m.mres}` : ''} · HIT ที่ต้องมี ${ms.flee + 100} · FLEE ที่ต้องมี ${ms.hit - 5}</span></div></div>
-      <div><h4>เราตี ${esc(m.name)}${S.atkSkill ? ` ด้วย ${esc(skName(S.atkSkill))} Lv ${S.atkLv}` : ' (ตีปกติ)'}</h4><table>${a}</table></div>
-      <div><h4>${esc(m.name)} ตีเรา</h4><table>${b}</table></div>
-      <div class="dmgall"><h4>ดาเมจทุกสกิลโจมตี <span class="muted">(เรียงตาม DPS · คลิกเพื่อเลือก)</span></h4>
-        <table class="lvtab"><tr><th>สกิล</th><th>Lv</th><th>เฉลี่ย/ครั้ง</th><th>ตีกี่ทีตาย</th><th>DPS</th><th>วินาทีที่ฆ่า</th></tr>${all}</table></div>
-      <details><summary class="muted">ขั้นตอนการคำนวณ</summary><table>${steps}</table></details>`;
+    const cls = m.mvp ? 'MVP' : m.class === 'Boss' ? 'บอส' : 'ทั่วไป';
+    const mi = [tr('ID', `#${m.base || S.mobId}`), tr('Lv', m.lv), tr('เผ่า', esc(m.race)), tr('ธาตุ', `${esc(m.ele)} ${m.eleLv}`), tr('ขนาด', SIZE_TH[m.size] || m.size),
+      tr('ประเภท', cls), tr('HP', `<b>${m.hp.toLocaleString()}</b>`), tr('DEF', `${m.def} + ${ms.def2}`), tr('MDEF', `${m.mdef} + ${ms.mdef2}`),
+      m.res || m.mres ? tr('RES / MRES', `${m.res} / ${m.mres}`) : '', tr('HIT ที่ต้องมี (โดน 100%)', ms.flee + 100), tr('FLEE ที่ต้องมี (หลบ 95%)', ms.hit - 5),
+      m.dmgRate && m.dmgRate < 1 ? tr('รับดาเมจ', `${+(m.dmgRate * 100).toFixed(2)}%`) : ''].join('');
+    // three equal columns: the monster / we hit it / it hits us; the skill list and the steps below, full width
+    const ani = MOBANI[db.mobs[S.mobId]?.base || S.mobId];        // client sprite (drawn like the character); else RateMyServer GIF; else Divine Pride picture
+    put(`<div class="mobstage" data-ani="${ani || ''}"><img class="mobbig" src="${MOB_GIF(S.mobId)}" alt="" onload="fitMob(this)"${ani ? ' hidden' : ''}
+          onerror="if(!this.dataset.png){this.dataset.png=1;this.src='${MOB_IMG(S.mobId)}'}else this.style.display='none'"></div>
+        ${m.levels ? `<div>${mobLevelSel(S.mobId)}</div>` : ''}${m.mech ? mobMechRadios(S.mobId, 'dmg') : ''}`,
+      `<h4>ข้อมูลมอนสเตอร์ <b class="mobnm">${esc(m.name)}</b></h4><table>${mi}</table>`,
+      `<h4>${esc(m.name)} ตีเรา</h4><table>${b}</table>
+        <h4>เราตี ${esc(m.name)}${S.atkSkill ? ` ด้วย ${esc(skName(S.atkSkill))} Lv ${S.atkLv}` : ' (ตีปกติ)'}</h4><table>${a}</table>`,
+      `<h4>ดาเมจทุกสกิลโจมตี <span class="muted">(เรียงตาม DPS · คลิกเพื่อเลือก)</span></h4>
+        <table class="lvtab"><tr><th>สกิล</th><th>Lv</th><th>เฉลี่ย/ครั้ง</th><th>ตีกี่ทีตาย (ครั้ง)</th><th>DPS (ดาเมจ/วินาที)</th><th>ฆ่าได้ใน (วินาที)</th></tr>${all}</table>
+        <details><summary class="muted">ขั้นตอนการคำนวณ</summary><table>${steps}</table></details>`);
+    playMob(document.querySelector('.mobstage'));
   } catch (err) {
-    $('dmgOut').innerHTML = `<p class="bad">คำนวณไม่ได้: ${esc(err.message)}</p>`;
+    put('', `<p class="bad">คำนวณไม่ได้: ${esc(err.message)}</p>`, '', '');
   }
 }
 /** step labels of calc/damage.js in Thai */
@@ -1381,6 +1411,69 @@ $('dmgOut').addEventListener('click', (e) => {
 });
 // ---- monster picker: filters (name / ID, map, race, element, size, class, level) + stat card
 const MOB_IMG = (id) => `https://static.divine-pride.net/images/mobs/png/${db.mobs[id]?.base || id}.png`;     // Divine Pride monster pictures
+const MOB_GIF = (id) => `https://file5s.ratemyserver.net/mobs/${db.mobs[id]?.base || id}.gif`;            // animated (RateMyServer); falls back to MOB_IMG
+/** damage window: monster picture as big as its box allows (whole pixels look sharp: up to 3x) */
+window.fitMob = (img) => {
+  const box = img.parentNode, w = img.naturalWidth, h = img.naturalHeight;
+  if (!w || !h || !box) return;
+  const k = Math.min(3, (box.clientWidth - 8) / w, (box.clientHeight - 8) / h);
+  const z = k >= 1 ? Math.min(3, k) : k;
+  img.style.width = Math.floor(w * z) + 'px'; img.style.height = Math.floor(h * z) + 'px';
+};
+addEventListener('resize', () => { const mb = document.querySelector('.mobbig'); if (mb?.complete && !mb.hidden) fitMob(mb); else if (mobAnim.box) mobAnim.fit(); });
+// ---- monster standing animation from the client sprite (sim/mobspr, tools/build_mob_ani.py), drawn with the costume renderer
+const mobAnim = { key: null, timer: null, frames: null, delay: 100, box: null, cv: null, fit: () => {} };
+const mobSprCache = new Map();
+async function playMob(box) {
+  const key = box?.dataset.ani;
+  clearInterval(mobAnim.timer); mobAnim.box = null;
+  if (!key) return;
+  try {
+    let data = mobSprCache.get(key);
+    if (!data) {
+      const m = await import('../costume/src/index.js');
+      const load = async (ext) => {
+        const r = await fetch(`mobspr/${key}.${ext}.gz`);
+        if (!r.ok) throw new Error(r.status);
+        return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      };
+      const [sb, ab] = await Promise.all([load('spr'), load('act')]);
+      const spr = new m.SprFile(sb), act = new m.ActFile(ab), action = act.getAction(0);
+      const comp = new m.CharacterComposer({ canvasWidth: 640, canvasHeight: 640, originX: 320, originY: 480 });
+      const raw = action.frames.map((_, i) => {
+        const c = document.createElement('canvas'); c.width = 640; c.height = 640;
+        comp.drawFrame(c.getContext('2d'), spr, act, 0, i, null);
+        return c;
+      });
+      let x0 = 640, y0 = 640, x1 = -1, y1 = -1;               // one box around every frame: the monster does not jump
+      for (const c of raw) {
+        const d = c.getContext('2d').getImageData(0, 0, 640, 640).data;
+        for (let y = 0; y < 640; y++) for (let x = 0; x < 640; x++) if (d[(y * 640 + x) * 4 + 3]) {
+          if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        }
+      }
+      if (x1 < 0) throw new Error('empty');
+      data = { frames: raw, box: [x0, y0, x1 - x0 + 1, y1 - y0 + 1], delay: Math.max(20, action.delayMs || 100) };
+      mobSprCache.set(key, data);
+    }
+    if (box.dataset.ani !== key || !box.isConnected) return;
+    const [bx, by, bw, bh] = data.box;
+    const cv = document.createElement('canvas'); cv.className = 'mobbig'; cv.width = bw; cv.height = bh;
+    box.querySelector('img')?.remove(); box.append(cv);
+    const ctx = cv.getContext('2d');
+    let i = 0;
+    const draw = () => { ctx.clearRect(0, 0, bw, bh); ctx.drawImage(data.frames[i % data.frames.length], bx, by, bw, bh, 0, 0, bw, bh); i++; };
+    Object.assign(mobAnim, { key, box, cv, fit: () => {
+      const k = Math.min(3, (box.clientWidth - 8) / bw, (box.clientHeight - 8) / bh);
+      const z = k >= 1 ? Math.min(3, k) : k;
+      cv.style.width = Math.floor(bw * z) + 'px'; cv.style.height = Math.floor(bh * z) + 'px';
+    } });
+    mobAnim.fit(); draw();
+    if (data.frames.length > 1) mobAnim.timer = setInterval(draw, data.delay);
+  } catch (e) {
+    const img = box.querySelector('img'); if (img) img.hidden = false;     // no sprite: the picture
+  }
+}
 const ELE_TH2 = { Neutral: 'Neutral', Water: 'Water', Earth: 'Earth', Fire: 'Fire', Wind: 'Wind', Poison: 'Poison', Holy: 'Holy', Dark: 'Dark', Ghost: 'Ghost', Undead: 'Undead' };
 const RACE_LIST = ['Formless', 'Undead', 'Brute', 'Plant', 'Insect', 'Fish', 'Demon', 'Demihuman', 'Angel', 'Dragon'];
 const SIZE_TH = { Small: 'เล็ก', Medium: 'กลาง', Large: 'ใหญ่' };
@@ -1565,8 +1658,8 @@ function roText(t) {
 async function showItem(x) {
   const id = Number(x.id);
   const it = db.equip.items[id], c = db.consumables[id];
-  const name = x.uid ? itemLabel(x) : (it?.name || c?.name || '#' + id);
-  $('iiTitle').textContent = it?.name || c?.name || 'Item';
+  const name = x.uid ? itemLabel(x) : (it?.name || c?.name || x.name || '#' + id);
+  $('iiTitle').textContent = it?.name || c?.name || x.name || 'Item';
   const info = [];
   if (it) {
     info.push(`${esc(it.type)}${it.sub ? ' / ' + esc(it.sub) : ''}${it.slots ? ` · Slot ${it.slots}` : ''}`);
@@ -1601,9 +1694,20 @@ async function showItem(x) {
   if (act) $('itemInfo').insertAdjacentHTML('beforeend', `<p class="acts">${act}</p>`);
   itemCtx = x;
   $('wItemInfo').hidden = false;
-  const d = await itemDesc(id);
+  const d = (await itemDesc(id)) || x.desc;
   const box = $('itemInfo').querySelector('.d');
   if (box) box.innerHTML = d ? d.map(roText).join('\n') : '<span class="muted">ไม่มีคำอธิบายในไคลเอนต์</span>';
+}
+/** right click on a pet egg: the egg's text + the pet bonus for each intimacy */
+async function showPet(k) {
+  const p = db.pets?.[k];
+  if (!p) return;
+  const lv = S.pet?.id === k ? S.pet.intimacy || 'loyal' : null;
+  await showItem({ id: p.egg, name: p.eggName || p.name, desc: [`สัตว์เลี้ยง: ${p.name}`] });
+  $('iiTitle').textContent = p.name;
+  const extra = `<div class="now">${lv ? `พาไปด้วยอยู่ · ความสนิท ${esc(lv)}` : 'ดับเบิลคลิกไข่เพื่อพาไปด้วย'}${p.note ? '<br>' + esc(p.note) : ''}</div>` +
+    (p.script ? `<details open><summary class="muted">โบนัสตามความสนิท (สคริปต์ของเซิร์ฟเวอร์)</summary><div class="desc">${esc(p.script)}</div></details>` : '<p class="muted">สัตว์เลี้ยงตัวนี้ไม่มีโบนัส</p>');
+  $('itemInfo').querySelector('.d')?.insertAdjacentHTML('beforebegin', extra);
 }
 $('iiClose').onclick = () => { $('wItemInfo').hidden = true; };
 let itemCtx = null;
@@ -1627,7 +1731,7 @@ $('itemInfo').addEventListener('click', (e) => {
   }
 });
 document.addEventListener('contextmenu', (e) => {
-  const el = e.target.closest('[data-inv],[data-slot],[data-pick],[data-cons],.sk[data-n],.bf[data-n],[data-bf],[data-db]');
+  const el = e.target.closest('[data-inv],[data-slot],[data-pick],[data-cons],[data-ammo],[data-charm],[data-talisman],[data-pet],.sk[data-n],.bf[data-n],[data-bf],[data-db]');
   if (!el) return;
   e.preventDefault();
   $('tip').hidden = true;
@@ -1638,7 +1742,10 @@ document.addEventListener('contextmenu', (e) => {
   place($('wItemInfo'), 380); place($('wSkillInfo'), 430);
   const d = el.dataset;
   // right click on the same thing again closes its window (like the client)
-  const key = d.inv ? 'inv:' + d.inv : d.slot ? 'inv:' + (S.equipped[d.slot] || '') : d.pick ? 'id:' + d.pick : d.cons ? 'id:' + d.cons : 'sk:' + (d.n || d.bf || d.db);
+  const charm = d.charm && CHARMS.find((c) => c[1] === d.charm);
+  if (d.slot === 'pet' && !d.pet) return;
+  const key = d.pet ? 'pet:' + d.pet : d.inv ? 'inv:' + d.inv : d.slot ? 'inv:' + (S.equipped[d.slot] || '') : d.pick ? 'id:' + d.pick : d.cons ? 'id:' + d.cons
+    : d.ammo ? 'id:' + d.ammo : charm ? 'id:' + charm[0] : d.talisman ? 'id:' + TALISMAN[0] : d.pet ? 'pet:' + d.pet : 'sk:' + (d.n || d.bf || d.db);
   const isSkill = key.startsWith('sk:');
   const win = isSkill ? $('wSkillInfo') : $('wItemInfo');
   if (!win.hidden && win.dataset.key === key) {
@@ -1648,9 +1755,14 @@ document.addEventListener('contextmenu', (e) => {
   }
   win.dataset.key = key;
   if (d.inv) return showItem(invItem(d.inv));
+  if (d.pet) return showPet(d.pet);
   if (d.slot) { const x = invItem(S.equipped[d.slot]); if (x) showItem(x); return; }
   if (d.pick) return showItem({ id: d.pick });
   if (d.cons) return showItem({ id: d.cons, cons: true });
+  if (d.ammo) return showItem({ id: d.ammo });
+  if (charm) return showItem({ id: charm[0], name: charm[2], desc: [`ยันต์ธาตุ${charm[3]} ของ Kagerou / Oboro`, 'ใช้กับสกิลอัญเชิญยันต์ (Kahu Enten ฯลฯ) — จำนวนยันต์เพิ่มดาเมจสกิลนินจาธาตุเดียวกัน และ Release Ninja Spell', 'ตั้งจำนวน 1–10 ได้ที่ด้านล่างของแท็บ ammo'] });
+  if (d.talisman) return showItem({ id: TALISMAN[0], name: TALISMAN[1], desc: ['ยันต์ที่สกิลของ Soul Ascetic ใช้', 'ไม่มีผลต่อค่าสถานะ — ตัวจำลองไม่ได้เช็กจำนวนของที่สกิลใช้'] });
+  if (d.pet) return showPet(d.pet);
   const n = d.n || d.bf || d.db;
   if (n && SKILLINFO[n]) { skillSel = n; $('wSkillInfo').hidden = false; renderSkills(); }
 });
@@ -1705,5 +1817,5 @@ function refresh() {
   bindTop(); renderSkills(); renderStatus(); renderEquip(); renderEqStat(); renderInv(); renderCraft(); renderBuffs(); renderDamage();
   save();
 }
-$('loading').hidden = true; $('app').hidden = false;
+$('loading').hidden = true; $('app').hidden = false; fitPage();
 refresh();
