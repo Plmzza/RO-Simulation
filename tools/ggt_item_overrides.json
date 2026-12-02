@@ -1,0 +1,9 @@
+{
+ "_doc": "Server items whose GGT version differs (place / bonuses): the sim follows GGT (user, 2026-12-02). Applied at the end of build_ext_items.py. Scripts written from the GGT client text.",
+ "items": {
+  "300547": {"loc": ["Right_Hand"], "script": "bonus2 bAddSize,Size_All,10;",
+             "note": "GGT: Weapon card, physical damage to all sizes +10% (server: Garment, DEF)"},
+  "300552": {"loc": ["Garment"], "script": ".@int = readparam(bInt);\nbonus bDelayrate,-(.@int/20);\nif (.@int >= 125) {\n  bonus2 bMagicAtkEle,Ele_All,30;\n  bonus bHealPower,30;\n}",
+             "note": "GGT: Garment card, every 20 base INT global cooldown -1%; base INT 125+: magic damage all elements +30%, heal +30% (server: Weapon, MATK)"}
+ }
+}

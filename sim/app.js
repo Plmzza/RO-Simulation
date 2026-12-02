@@ -1135,6 +1135,7 @@ function renderCraft() {
     const nm = (id) => (id && db.equip.items[id] ? `${db.equip.items[id].name} [${id}]` : '');
     for (let i = 0; i < (it.slots || 0); i++) {
       h += `<div class="row"><span>การ์ด ${i + 1}</span><input class="wide" list="cardList" data-card="${i}" value="${esc(nm(editing.cards[i]))}" placeholder="ชื่อการ์ด"></div>`;
+      if (editing.cards[i]) h += `<div class="cardfx" data-cfx="${editing.cards[i]}"></div>`;     // what the card does (client text), filled below
     }
     // enchants exactly as the server's enchant table allows (db/re/item_enchant.yml): fixed slots, fixed lists per slot
     const ed = ENCH.defs[ENCH.items[editing.id]];
@@ -1179,6 +1180,19 @@ function renderCraft() {
       ${editing.uid ? '<button id="cNew">ยกเลิกแก้ไข</button>' : ''}</div>`;
   }
   $('craftBox').innerHTML = h;
+  fillCardFx($('craftBox'));
+}
+/** client text of a card without its type / weight lines (GGT wording) */
+async function cardFx(id) {
+  const d = await itemDesc(id);
+  return (d || []).filter((l) => !/^\s*(ประเภท|น้ำหนัก|ใช้กับ|ใส่กับ|ตำแหน่ง|ติดตั้ง|สวมใส่|บริเวณที่สวมใส่|อาชีพ)/.test(String(l).replace(/\^[0-9a-fA-F]{6}/g, ''))
+    && !/^\s*(\^ffffff)?_?\s*$/.test(l));
+}
+async function fillCardFx(root) {
+  for (const el of root.querySelectorAll('[data-cfx]')) {
+    const fx = await cardFx(el.dataset.cfx);
+    el.innerHTML = fx.length ? fx.map(roText).join('<br>') : '<span class="muted">ไม่มีคำอธิบายในไคลเอนต์</span>';
+  }
 }
 $('craftBox').addEventListener('change', (e) => {
   const d = e.target.dataset;
@@ -1189,6 +1203,7 @@ $('craftBox').addEventListener('change', (e) => {
     if (cid && it && !cardsForItem(db.equip, it).includes(cid)) {           // e.g. a card for the left accessory on a right / both-sides accessory
       notice(`${db.equip.items[cid]?.name || '#' + cid} ใส่ในไอเท็มนี้ไม่ได้ (ตำแหน่งการ์ดไม่ตรง)`); e.target.value = ''; editing.cards[d.card] = null;
     } else editing.cards[d.card] = cid;
+    renderCraft();
   }
   else if (d.ench !== undefined) {
     editing.enchants[d.ench] = Number(e.target.value) || null;
@@ -1684,7 +1699,7 @@ async function showItem(x) {
   }
   if (x.uid) {
     const n = (cid) => db.equip.items[cid]?.name || cid;
-    if (x.cards?.some(Boolean)) parts.push('การ์ด: ' + x.cards.filter(Boolean).map(n).join(', '));
+    if (x.cards?.some(Boolean)) parts.push('การ์ด: ' + x.cards.filter(Boolean).map(n).join(', '));   // effects listed below the description
     if (x.enchants?.some(Boolean)) parts.push('Enchant: ' + x.enchants.filter(Boolean).map(n).join(', '));
     if (x.options?.length) parts.push('ออฟ: ' + x.options.map(roLabel).filter(Boolean).join(', '));
   }
@@ -1702,6 +1717,11 @@ async function showItem(x) {
   const d = (await itemDesc(id)) || x.desc;
   const box = $('itemInfo').querySelector('.d');
   if (box) box.innerHTML = d ? d.map(roText).join('\n') : '<span class="muted">ไม่มีคำอธิบายในไคลเอนต์</span>';
+  const cards = (x.cards || []).filter(Boolean);
+  if (cards.length && box) {
+    box.insertAdjacentHTML('afterend', `<div class="cardsfx">${cards.map((cid) => `<div class="cfh">${iconI(cid)}<b>${esc(db.equip.items[cid]?.name || '#' + cid)}</b></div><div class="cardfx" data-cfx="${cid}"></div>`).join('')}</div>`);
+    fillCardFx($('itemInfo'));
+  }
 }
 /** right click on a pet egg: the egg's text + the pet bonus for each intimacy */
 async function showPet(k) {

@@ -409,6 +409,11 @@ for sid, x in src['items'].items():
         rec['script'] = '\n'.join(lines)
     items[sid] = rec
     added += 1
+# server items that GGT changed: follow GGT (tools/ggt_item_overrides.json)
+_ov = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ggt_item_overrides.json'), encoding='utf-8'))['items']
+for _id, _o in _ov.items():
+    if _id in items:
+        items[_id].update({k: v for k, v in _o.items() if k != 'note'}); items[_id]['ggtOverride'] = True
 json.dump(dict(sorted(items.items(), key=lambda t: int(t[0]))), open(os.path.join(data, 'items.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 open(report_path, 'w', encoding='utf-8').write('\n'.join(report) + '\n')
