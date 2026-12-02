@@ -20,7 +20,7 @@ body = lambda p: ((yaml.load(open(p, encoding='utf-8'), Loader=Loader) or {}).ge
 aegis = {}
 for f in glob.glob(os.path.join(db, 're', 'item_db*.yml')) + glob.glob(os.path.join(db, 'import', 'item_db*.yml')):
     for it in body(f):
-        aegis[it['AegisName']] = it['Id']
+        if 'AegisName' in it: aegis[it['AegisName']] = it['Id']        # import entries may only change fields of an item
 # GGT-only items added by build_ggt_items.py have no aegis name in the server: match them by name in items.json
 items_json = json.load(open(os.path.join(data, 'items.json'), encoding='utf-8'))
 

@@ -403,8 +403,11 @@ def translate(iid, info, new_items):
     kind = loc_label = None
     for l in lines:
         m = re.match(r'ประเภท\s*(?::\s*|\s(?=Card$))(.+?)\s*(?:พลัง(?:ป้องกัน|โจมตี)\s*:\s*(\d+))?\s*$', l)   # 'ประเภท Card' (no colon) on some upgrade cards
+        if m and kind and re.sub(r'\s*น้ำหนัก.*$', '', m.group(1)).strip().lower() in ('upper', 'middle', 'lower', 'garment', 'upper, middle', 'upper, middle, lower', 'middle, lower'):
+            loc_label = re.sub(r'\s*น้ำหนัก.*$', '', m.group(1)).strip().lower(); m = None              # a second 'ประเภท : Upper' line holds the place (some costumes)
         if m:
             kind = m.group(1).strip().lower()
+            kind = {'katra': 'katar'}.get(kind, kind)                  # client typo
             val = int(m.group(2)) if m.group(2) else 0
             if 'พลังโจมตี' in l: rec['atk'] = val
             elif val: rec['def'] = val
@@ -636,6 +639,12 @@ _found = [c for c in _cands if os.path.exists(c)]
 if not _found:
     raise SystemExit('ggt-only.json not found (written by build_equip_data.py; looked in data/, ./ and .cache/)')
 ggt_only = json.load(open(_found[0], encoding='utf-8'))
+# equipment Divine Pride lists for thROG that the client list does not have yet (thROG Thai text from the item page)
+_dp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dp_throg_items.json')
+if os.path.exists(_dp):
+    for _k, _v in json.load(open(_dp, encoding='utf-8')).items():
+        if not _k.startswith('_') and _k not in ggt_only and _k not in items:
+            ggt_only[_k] = _v
 
 new_items, new_combos, report = {}, [], []
 # two passes so combos can find the location of other GGT-only items
@@ -644,7 +653,9 @@ for pass_no in (1, 2):
     for sid, info in sorted(ggt_only.items(), key=lambda x: int(x[0])):
         rec, cmb, todo = translate(int(sid), info, new_items)
         if sid in manual:
-            rec.update(manual[sid]); todo = []
+            rec.update({k: v for k, v in manual[sid].items() if k not in ('combos', 'note')}); todo = []
+            if 'combos' in manual[sid]:          # hand-written set bonuses replace the ones read from the text
+                cmb = [{'sets': c['sets'], 'script': c['script'], 'src': 'ggt'} for c in manual[sid]['combos']]
         if not rec['loc'] and rec.get('sub') != 'Enchant':
             report.append(f'{sid}\t{info["name"]}\t(no equip location) ' + ' | '.join(l for l in info['desc'] if 'ประเภท' in l))
             continue

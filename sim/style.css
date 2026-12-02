@@ -32,6 +32,7 @@ input, select { font: inherit; padding: 1px 3px; border: 1px solid var(--line); 
 input[type=number] { width: 52px; }
 .grow { flex: 1; }
 .chk { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
+.chk[hidden] { display: none; }
 .muted { color: var(--muted); } .bad { color: var(--bad); } .good { color: var(--good); } .plus { color: var(--blue); }
 
 .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 5px 10px;
@@ -184,6 +185,12 @@ main { padding: 8px; }
 .bf.off { opacity: .45; }
 .bfh { grid-column: 1 / -1; font-weight: 700; color: #3b5a8c; padding: 5px 2px 1px; border-bottom: 1px solid #b8c6e0; }
 .bf input[type=number] { width: 38px; }
+/* debuffs (on the monster) apart from buffs: red */
+#buffTabs .dbt { color: #b3261e; }
+#buffTabs .dbt.on { background: #fdecea; color: #8c1d18; border-color: #e3a19b; }
+.bufflist.debuffs .bf { border-bottom-color: #f0c9c5; }
+.bufflist.debuffs .bf .nm { color: #8c1d18; }
+.bufflist.debuffs .bfh { color: #b3261e; border-bottom-color: #e3a19b; }
 .dmgform { display: flex; gap: 8px; flex-wrap: wrap; padding: 5px; }
 .dmgform label { display: inline-flex; gap: 4px; align-items: center; }
 .dmgform #mob { width: 180px; }

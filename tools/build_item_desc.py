@@ -44,6 +44,22 @@ if os.path.exists(th_x) and os.path.exists(extra):
     for i, lines in json.load(open(th_x, encoding='utf-8')).items():
         if i in ids and lines and out.get(i) == (extra_items.get(i) or {}).get('desc'):
             out[i] = lines
+_here = os.path.dirname(os.path.abspath(__file__))
+dp_x = os.path.join(_here, 'dp_throg_items.json')     # thROG items the client list lacks (Divine Pride item pages)
+if os.path.exists(dp_x):
+    for i, x in json.load(open(dp_x, encoding='utf-8')).items():
+        if i in ids and i not in out and isinstance(x, dict) and x.get('desc'):
+            out[i] = x['desc']
+ko = os.path.join(_here, 'ko_th.json')                 # Korean client texts translated to Thai
+if os.path.exists(ko):
+    for i, x in json.load(open(ko, encoding='utf-8'))['items'].items():
+        if i not in ids:
+            continue
+        if x.get('desc'):
+            out[i] = x['desc']
+        for a, b in x.get('replace', []):
+            if i in out:
+                out[i] = [l.replace(a, b) for l in out[i]]
 d = os.path.join(data, 'itemdesc')
 os.makedirs(d, exist_ok=True)
 buckets = {}

@@ -453,7 +453,7 @@ try:
     _aeg = {}
     for _f in _glob.glob(os.path.join(root, 'db', 're', 'item_db*.yml')):
         for _it in (_yaml.load(open(_f, encoding='utf-8'), Loader=_L) or {}).get('Body') or []:
-            _aeg[_it['AegisName']] = _it['Id']
+            if 'AegisName' in _it: _aeg[_it['AegisName']] = _it['Id']
     _h = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'slot_hints.json'), encoding='utf-8'))
     n_h = 0
     for name, si in _h['items'].items():

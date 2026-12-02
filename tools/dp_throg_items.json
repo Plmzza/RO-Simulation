@@ -1,0 +1,118 @@
+{
+ "_doc": "Equipment Divine Pride lists for thROG that the GGT client item list (items_all.json) does not have yet. desc = the thROG Thai text from the Divine Pride item page (dp-history/extract_th.py). Read by build_ggt_items.py like GGT-only items.",
+ "480830": {
+  "name": "Evil Soul Twin Blades",
+  "res": "",
+  "slots": 0,
+  "desc": [
+   "ทุก ๆ การอัพเกรด 2 ขั้น, ATK + 15, POW + 2, CRI + 2",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Kunai Splash, Swirling Petal 35%",
+   "เมื่ออัพเกรดถึงขั้น 7, ASPD + 15%",
+   "เมื่ออัพเกรดถึงขั้น 9, เพิ่ม Damage สกิล Huuma Shuriken - Grasp, Huuma Shuriken - Construct, Shadow Dance, Shadow Flash 20%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม HIT Damage ทางกายภาพ 12%, Critical Damage 25%",
+   "เมื่ออัพเกรดถึงขั้น 13, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกเผ่า 12%",
+   "[Option เพิ่มเติมตาม Grade]",
+   "[Grade D] เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูทุกธาตุ 12%",
+   "[Grade C] เมื่อเรียนรู้ Shadow Hunting และ Shadow Dance ถึง Lv.10, ลด Cooldown สกิล Mirage 2 วินาที, ลด Cooldown สกิล Shadow Flash 0.2 วินาที",
+   "เมื่อใช้สกิล Kunai - Nightmare ลด Cooldown สกิล Huuma Shuriken - Construct 0.2 วินาที เป็นเวลา 30 วินาที, เมื่อใช้สกิล Huuma Shuriken - Grasp จะเกิด Huuma Shuriken - Construct เพิ่มเติมด้วยเลเวลสูงสุดที่เรียนรู้ (มีผลเมื่อเรียนรู้สกิล Huuma Shuriken - Construct ตั้งแต่ Lv.1 ขึ้นไป)",
+   "[Grade B] เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 12%",
+   "[Grade A] เมื่ออัพเกรดถึงขั้น 14, ยกเลิกบทลงโทษขนาดของอาวุธ",
+   "ประเภท : Garment พลังป้องกัน : 0",
+   "น้ำหนัก : 10",
+   "เลเวล Armor : 2",
+   "เลเวลที่ต้องการ : 150",
+   "อาชีพที่ใส่ได้ : Ninja Classes"
+  ]
+ },
+ "480894": {
+  "name": "Black Smoke Cloak",
+  "res": "",
+  "slots": 0,
+  "desc": [
+   "ทุก ๆ การอัพเกรด 2 ขั้น, ATK + 15, CON + 2, CRI + 2",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, เพิ่ม Damage ทางกายภาพระยะไกล 8%",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, Global Cooldown - 3%",
+   "เมื่ออัพเกรดถึงขั้น 7, ASPD + 15%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK + 70, เพิ่ม Damage สกิล Only One Bullet, Spiral Shooting, Magazine for One 20%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม HIT Damage ทางกายภาพ 12%, Critical Damage + 25%",
+   "เมื่ออัพเกรดถึงขั้น 13, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกเผ่า 12%",
+   "[Option เพิ่มเติมตาม Grade]",
+   "[Grade D] เพิ่ม Damage ทางกายภาพต่อศัตรูทุกธาตุ 12%",
+   "[Grade C] เพิกเฉยต่อพลังต้านทานทางกายภาพของศัตรูทุกเผ่า 10%",
+   "[Grade B] เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 12%",
+   "[Grade A] เมื่อใช้สกิล Hidden Card, DEX + 100, ลด Cooldown สกิล Megazine for One, Spiral Shooting 0.15 วินาที, ลด Cooldown สกิล Only One Bullet 0.1 วินาที เป็นเวลา 300 วินาที",
+   "ประเภท : Garment พลังป้องกัน : 0",
+   "น้ำหนัก : 10",
+   "เลเวล Armor : 2",
+   "เลเวลที่ต้องการ : 150",
+   "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+  ]
+ },
+ "22260": {
+  "name": "[Not For Sale] Tohil's Shoes",
+  "res": "",
+  "slots": 0,
+  "desc": [
+   "ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "จงเต้นรำและสรรเสริญถึง \"คิงมาร์ติน\" ผู้เป็นลอร์ดทั้งสามเหล่าชั้น นั่นคือลอร์ดแห่งสายฝน ลอร์ดแห่งข้าวโพด และลอร์ดแห่งขุนเขาทั้งปวง",
+   "เมื่อใช้สกิล เพิ่มปริมาณการใช้ SP 10%",
+   "ลดระยะเวลาร่ายแบบแปรผัน 10%",
+   "เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูเผ่า Demi-Human, Player, Demon, Undead 10%",
+   "เมื่อสวมใส่ร่วมกับ Burning Knuckle-OS [2],",
+   "ลด Cooldown สกิล Lightning Ride 0.5 วินาที",
+   "ทุก ๆ การอัพเกรด Tohil's Shoes 3 ขั้น เพิ่ม Damage สกิล Lightning Ride 20%",
+   "เมื่อสวมใส่ร่วมกับ Ultio-OS [2],",
+   "ลด Cooldown สกิล Adoramus 1 วินาที",
+   "ทุก ๆ การอัพเกรด Tohil's Shoes 3 ขั้น เพิ่ม Damage ทางเวทมนตร์ธาตุ Holy 10%",
+   "เมื่อสวมใส่ร่วมกับ Ultio-OS [2] และ Arch Bishop Shadow Weapon,",
+   "เพิ่ม Cooldown สกิล Adoramus 1 วินาที",
+   "ประเภท : Shoes พลังป้องกัน : 20",
+   "น้ำหนัก : 30",
+   "เลเวลที่ต้องการ : 100",
+   "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+  ]
+ },
+ "22261": {
+  "name": "[Not For Sale] Emerald Boots",
+  "res": "",
+  "slots": 0,
+  "desc": [
+   "ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "รองเท้าที่มีอัญมณีมรกตฝังอยู่",
+   "ดูกลมกลืนเข้ากับเครื่องประดับอัญมณีมรกตอื่น ๆ",
+   "ทุก ๆ การอัพเกรด 2 ขั้น DEX +3",
+   "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage สกิล Severe Rainstorm และ Arrow Storm 10%",
+   "เมื่ออัพเกรดถึงขั้น 7, ATK +5%",
+   "เมื่ออัพเกรดถึงขั้น 9 เพิ่ม Damage ทางกายภาพระยะไกล 7%",
+   "เมื่ออัพเกรดถึงขั้น 11 เมื่อโจมตีทางกายภาพ มีโอกาส 3% ที่ Hawkeye จะทำงาน เป็นเวลา 10 วินาที",
+   "เมื่อสวมใส่ร่วมกับ Emerald Ring,",
+   "ลด Cooldown สกิล Severe Rainstorm 1 วินาที",
+   "เพิ่ม Damage สกิล Severe Rainstorm 20%",
+   "เพิ่ม Damage สกิล Arrow Storm 40%",
+   "เมื่อสวมใส่ร่วมกับ Emerald Earrings,",
+   "ลด Cooldown สกิล Arrow Vulcan 0.7 วินาที",
+   "เพิ่ม Damage สกิล Arrow Vulcan 20%",
+   "ทุก ๆ การเรียนรู้สกิล Lesson 1 เลเวล ATK +20",
+   "ประเภท : Shoes พลังป้องกัน : 25",
+   "น้ำหนัก : 20",
+   "เลเวลที่ต้องการ : 100",
+   "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+  ]
+ },
+ "450612": {
+  "name": "[Event] Broken Armor",
+  "res": "",
+  "slots": 0,
+  "desc": [
+   "ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "ชุดเกราะพัง ๆ ที่มีคนปริศนาขอให้ช่วยดูแลต่อหากทำการตีบวกตั้งแต่ +8 ขึ้นไป",
+   "สามารถแลกของรางวัลได้ที Beta Tester",
+   "ประเภท : Armor พลังป้องกัน : 0",
+   "น้ำหนัก : 10",
+   "เลเวล Armor : 2",
+   "เลเวลที่ต้องการ : 1",
+   "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+  ]
+ }
+}

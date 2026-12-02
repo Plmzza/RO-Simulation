@@ -414,6 +414,9 @@ _ov = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'g
 for _id, _o in _ov.items():
     if _id in items:
         items[_id].update({k: v for k, v in _o.items() if k != 'note'}); items[_id]['ggtOverride'] = True
+for _id, _o in json.load(open(os.path.join(here, 'ko_th.json'), encoding='utf-8'))['items'].items():   # Korean client names -> Thai / English
+    if _id in items and _o.get('name'):
+        items[_id]['name'] = _o['name']
 json.dump(dict(sorted(items.items(), key=lambda t: int(t[0]))), open(os.path.join(data, 'items.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 open(report_path, 'w', encoding='utf-8').write('\n'.join(report) + '\n')

@@ -339,6 +339,10 @@ NOT_BUFF = {'AL_CRUCIS', 'AS_VENOMDUST', 'AS_CLOAKING', 'BA_FROSTJOKER', 'DC_DON
             'SU_ARCLOUSEDASH', 'GC_HALLUCINATIONWALK', 'RA_CAMOUFLAGE', 'TR_GEF_NOCTURN', 'MI_HARMONIZE', 'SH_TEMPORARY_COMMUNION',
             'PR_STRECOVERY', 'RK_DRAGONHOWLING', 'WM_SATURDAY_NIGHT_FEVER', 'BD_ETERNALCHAOS', 'CG_MARIONETTE',
             'WM_BEYOND_OF_WARCRY', 'TR_AIN_RHAPSODY', 'SM_SELFPROVOKE'}
+# traps / songs / areas whose status lands on the enemy, not on the party (user 2026-12-02: keep debuffs out of the buff lists)
+ENEMY_STATUS = {'HT_ANKLESNARE', 'HT_SANDMAN', 'BD_LULLABY', 'DC_SCREAM', 'RA_ELECTRICSHOCKER', 'RA_MAGENTATRAP', 'RA_COBALTTRAP',
+                'RA_MAIZETRAP', 'RA_VERDURETRAP', 'SC_MANHOLE', 'SC_ESCAPE', 'GN_BLOOD_SUCKER', 'WM_VOICEOFSIREN', 'SU_NYANGGRASS'}
+NOT_BUFF |= ENEMY_STATUS
 # skills whose cast code spreads the status over the party (party_foreachsamemap in src/map/skills/**) -> 'party'
 party_skills = set()
 for dp, _, fs in os.walk(f'{SRC}/skills'):
@@ -437,7 +441,7 @@ for e in skills.values():
 # debuffs a player puts on monsters: statuses that change the target's stats (status_calc_* code), grouped by status
 # area skills that hit enemies although their target type is Self, and statuses that are the caster's own
 ENEMY_AREA = {'RK_DRAGONHOWLING', 'AL_CRUCIS', 'BD_ETERNALCHAOS', 'DC_DONTFORGETME', 'WM_MELODYOFSINK', 'TR_AIN_RHAPSODY',
-              'TR_GEF_NOCTURN', 'WM_BEYOND_OF_WARCRY', 'WM_SATURDAY_NIGHT_FEVER', 'AB_ORATIO'}
+              'TR_GEF_NOCTURN', 'WM_BEYOND_OF_WARCRY', 'WM_SATURDAY_NIGHT_FEVER', 'AB_ORATIO'} | ENEMY_STATUS
 SELF_ONLY_SC = {'SC_FLASHCOMBO', 'SC_ZENKAI', 'SC_WILD_WALK', 'SC_T_FIFTH_GOD', 'SC_SKE', 'SC_SKA'}
 NOT_DEBUFF_SC = {'SC_STUN', 'SC_FREEZE', 'SC_STONE', 'SC_SLEEP', 'SC_BURNING', 'SC_POISON', 'SC_FREEZING', 'SC_CURSE'}
 debuffs = {}
@@ -464,7 +468,11 @@ for n in ENEMY_AREA:
         buffs.pop(n)                                        # an enemy-area status (Oratio): a monster debuff, not a buff
 out = {
     'start': {sc: simplify(code) + ';' for sc, code in start_vals.items()},
-    'refuse': {sc: simplify(code) for sc, code in start_checks.items() if any(b['sc'] == sc for b in buffs.values())},
+    'refuse': {sc: simplify(code) for sc, code in start_checks.items()
+               if any(b['sc'] == sc for b in buffs.values()) or sc in debuffs},
+    # status.yml BossResist / MvpResist: status immune monsters (Boss / Guardian class, Modes StatusImmune) / MVPs never get it
+    'resist': {k: [f for f, fl in (('boss', 'BossResist'), ('mvp', 'MvpResist')) if (v.get('Flags') or {}).get(fl)]
+               for k, v in status_yml.items() if (v.get('Flags') or {}).get('BossResist') or (v.get('Flags') or {}).get('MvpResist')},
     'receiverWeaponSkill': receiver_weapon_skill,
     'calc': calc,
     'buffs': buffs,
@@ -472,7 +480,7 @@ out = {
     'skillMax': {e['Name']: e.get('MaxLevel', 1) for e in skills.values()},
     # element per level for skills that put an element on (Elemental Converters: ITEM_ENCHANTARMS)
     'skillEle': {e['Name']: ([x.get('Element') for x in e['Element']] if isinstance(e.get('Element'), list) else e.get('Element'))
-                 for e in skills.values() if e.get('Element') and e['Name'] in buffs},
+                 for e in skills.values() if e.get('Element') and (e['Name'] in buffs or any(e['Name'] in d['skills'] for d in debuffs.values()))},
     'skillWeapons': {e['Name']: sorted(k for k, v in ((e.get('Requires') or {}).get('Weapon') or {}).items() if v)
                      for e in skills.values() if (e.get('Requires') or {}).get('Weapon')},
 }

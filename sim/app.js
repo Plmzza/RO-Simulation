@@ -5,7 +5,7 @@
  */
 import {
   loadAll, calculateBuild, calculateDamage, calculateDefense, mobStatus, classIdOf, SLOTS, cardsForSlot, cardsForItem, itemUsableBy,
-  buffAvailability, consumableAvailability, debuffList, jobTreeName,
+  buffAvailability, consumableAvailability, debuffList, debuffResist, playerDebuffList, jobTreeName,
 } from '../calc/index.js';
 import { STATS, TRAITS, statCost } from '../calc/status.js';
 import { drawCharacter, hairStyles, genderLock } from './sprite.js';
@@ -50,13 +50,14 @@ const C = db.equip.constants;
 const DEFAULT = () => ({
   v: 1, jobId: 0, trans: false, baseLv: 1, jobLv: 1,
   base: { str: 1, agi: 1, vit: 1, int: 1, dex: 1, luk: 1 }, trait: { pow: 0, sta: 0, wis: 0, spl: 0, con: 0, crt: 0 },
-  skills: {}, buffs: {}, debuffs: {}, consumables: [], inventory: [], equipped: {},
+  skills: {}, buffs: {}, debuffs: {}, mobDebuffs: {}, consumables: [], inventory: [], equipped: {},
   ui: { skillTier: null, equipTab: 'general', eqTab: 'all', invTab: 'cons', buffTab: 'self', buffJob: '', inGameOnly: true, look: { gender: 1, hair: 1, color: 0 } },
   mobId: 1002, atkSkill: '', atkLv: 1,
 });
 let S;
 try { S = { ...DEFAULT(), ...JSON.parse(localStorage.getItem(KEY) || 'null') }; } catch { S = DEFAULT(); }
 S.ui = { ...DEFAULT().ui, ...(S.ui || {}) };
+S.mobDebuffs = S.mobDebuffs || {};                  // statuses monsters put on us: { SC_X: lv }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode */ } };
 let editing = null;                 // craft form: { uid|null, id, refine, grade, cards, enchants, options }
 
@@ -116,6 +117,7 @@ function compute() {
     if (a && max > 0 && lv > max) S.buffs[id] = max;         // skill lowered in the simulator: the buff follows
     if (a && a.available && max > 0 && lv > 0) buffs[id] = Math.min(lv, max);
   }
+  for (const [sc, lv] of Object.entries(S.mobDebuffs)) if (lv > 0) buffs[sc] = lv;   // SC_* keys go in as statuses (calc/index.js)
   build = calculateBuild(db, { ...input, consumables: S.consumables, buffs });
 }
 /** self buffs need the skill learned (or granted by equipment / an item); others up to the skill's max */
@@ -1298,19 +1300,51 @@ function renderBuffs() {
   const q = buffQ.toLowerCase(), all = $('buffAll').checked;
   const match = (b) => !q || b.name.toLowerCase().includes(q) || b.id.toLowerCase().includes(q);
   const active = build.buffs.active;
+  const jsel = $('buffJob');
+  $('buffList').classList.toggle('debuffs', S.ui.buffTab === 'debuff' || S.ui.buffTab === 'mobdebuff');
+  $('buffAll').closest('label').hidden = S.ui.buffTab === 'debuff' || S.ui.buffTab === 'mobdebuff';   // every debuff is shown anyway
+  if (S.ui.buffTab === 'mobdebuff') {
+    // statuses monsters put on us: the ones the chosen monster can cause first
+    jsel.hidden = true;
+    const all = playerDebuffList(db, S.mobId).filter((d) => !q || d.name.toLowerCase().includes(q) || d.sc.toLowerCase().includes(q));
+    const row = (d) => {
+      const lv = S.mobDebuffs[d.sc] || 0;
+      const tip = `${d.name}\n${d.effect}\nจากสกิล: ${[...new Set(d.from.map(skName))].join(', ')}`;
+      return `<div class="bf" data-mdi="${d.sc}" data-tip="${esc(tip + '\n(คลิกขวาดูคำอธิบาย)')}"><input type="checkbox" data-mdb="${d.sc}" ${lv ? 'checked' : ''}>${iconS(d.byMob[0] || d.from[0])}
+        <span class="nm">${esc(d.name)}</span>
+        ${d.maxLv > 1 ? `<input type="number" data-mdblv="${d.sc}" min="1" max="${d.maxLv}" value="${lv || d.maxLv}">` : ''}</div>`;
+    };
+    const mine = all.filter((d) => d.byMob.length), rest = all.filter((d) => !d.byMob.length);
+    const mname = db.mobs[S.mobId]?.name || '';
+    $('buffList').innerHTML = (mine.length ? `<div class="bfh">${esc(mname)} ใช้ได้</div>` + mine.map(row).join('') : `<div class="bfh">${esc(mname)} ไม่มีสกิลที่ทำให้ติดสถานะเหล่านี้</div>`) +
+      (rest.length ? `<div class="bfh">มอนสเตอร์อื่น</div>` + rest.map(row).join('') : '');
+    return;
+  }
   if (S.ui.buffTab === 'debuff') {
-    $('buffList').innerHTML = debuffList(db).filter(match).map((d) => {
+    // debuffs players put on the monster, grouped by the job line that casts them (red, apart from the buffs)
+    const mob = db.mobs[S.mobId];
+    let list = debuffList(db).filter(match).map((d) => [buffLine(d), d]);
+    const lines = [...new Set(list.map(([l]) => l))].sort((a, b) => a - b);
+    if (S.ui.buffJob !== '' && !lines.includes(+S.ui.buffJob)) S.ui.buffJob = '';
+    jsel.hidden = false;
+    jsel.innerHTML = `<option value="">ทุกอาชีพ</option>` + lines.map((i) => `<option value="${i}"${String(i) === String(S.ui.buffJob) ? ' selected' : ''}>${esc(lineName(i))}</option>`).join('');
+    list = list.filter(([l]) => S.ui.buffJob === '' || l === +S.ui.buffJob).sort((a, b) => a[0] - b[0]);
+    let last = -1;
+    $('buffList').innerHTML = list.map(([l, d]) => {
+      const head = l !== last ? `<div class="bfh">${esc(lineName(l))}</div>` : '';
+      last = l;
       const lv = S.debuffs[d.id] || 0;
-      return `<div class="bf"><input type="checkbox" data-db="${d.id}" ${lv ? 'checked' : ''}><span class="nm" title="${esc(d.id)}">${esc(d.name)}</span>
+      const also = d.skills.filter((x) => x !== d.id).map(skName).join(', ');
+      const no = debuffResist(db, mob, d);                       // this monster never takes it
+      return `${head}<div class="bf${no ? ' off' : ''}" data-n="${d.id}" data-tip="${esc(d.name + (also ? '\nจากสกิล: ' + also : '') + (no ? '\n✖ ' + no : '') + '\n(คลิกขวาดูคำอธิบาย)')}"><input type="checkbox" data-db="${d.id}" ${lv ? 'checked' : ''}>${iconS(d.id)}<span class="nm">${esc(d.name)}${no ? ' <span class="bad">(ไม่ติด)</span>' : ''}</span>
         <input type="number" data-dblv="${d.id}" min="1" max="${d.maxLv}" value="${lv || d.maxLv}"></div>`;
-    }).join('');
+    }).join('') || '<p class="muted">ไม่มีดีบัพ</p>';
     return;
   }
   const self = S.ui.buffTab === 'self';
   // from others: only skills some player job can cast (or worn equipment grants); item buffs are used from the inventory
   let list = avail.filter((b) => (self ? b.kind === 'self' : b.kind !== 'self' && b.kind !== 'item' && (b.castBy?.length || b.fromEquip)) &&
     soulLinkFits(b.id) && match(b));
-  const jsel = $('buffJob');
   jsel.hidden = self;
   if (!self) {
     const lines = [...new Set(list.map(buffLine))].sort((a, b) => a - b);
@@ -1345,6 +1379,8 @@ $('buffList').onchange = (e) => {
   else if (d.bflv) { if (S.buffs[d.bflv]) S.buffs[d.bflv] = Number(e.target.value) || 1; }
   else if (d.db) { if (e.target.checked) S.debuffs[d.db] = lvOf(d.db); else delete S.debuffs[d.db]; }
   else if (d.dblv) { if (S.debuffs[d.dblv]) S.debuffs[d.dblv] = Number(e.target.value) || 1; }
+  else if (d.mdb) { if (e.target.checked) S.mobDebuffs[d.mdb] = Number(document.querySelector(`[data-mdblv="${d.mdb}"]`)?.value) || 1; else delete S.mobDebuffs[d.mdb]; }
+  else if (d.mdblv) { if (S.mobDebuffs[d.mdblv]) S.mobDebuffs[d.mdblv] = Number(e.target.value) || 1; }
   else return;
   refresh();
 };
@@ -1391,10 +1427,13 @@ function renderDamage() {
     const all = rows.map(({ sk, lv, x }) => `<tr data-atk="${sk}" class="${sk === (S.atkSkill || '') ? 'cur' : ''}"><td>${sk ? iconS(sk) + esc(skName(sk)) : 'ตีปกติ'}</td><td>${sk ? lv : '-'}</td>
       <td>${n(x.avg)}</td><td>${x.kill ? n(x.kill.hits) : '-'}</td><td>${n(x.dps)}</td><td>${x.kill?.seconds != null ? (+x.kill.seconds).toLocaleString(undefined, { maximumFractionDigits: 1 }) : '-'}</td></tr>`).join('');
     const ms = mobStatus(m, null, db);
+    const md = d.mobStatus || ms;                               // with the debuffs that are on (and taken)
+    const chg = (a, b) => (String(a) === String(b) ? String(a) : `${a} → <b class="bad">${b}</b>`);
     const cls = m.mvp ? 'MVP' : m.class === 'Boss' ? 'บอส' : 'ทั่วไป';
     const mi = [tr('ID', `#${m.base || S.mobId}`), tr('Lv', m.lv), tr('เผ่า', esc(m.race)), tr('ธาตุ', `${esc(m.ele)} ${m.eleLv}`), tr('ขนาด', SIZE_TH[m.size] || m.size),
-      tr('ประเภท', cls), tr('HP', `<b>${m.hp.toLocaleString()}</b>`), tr('DEF', `${m.def} + ${ms.def2}`), tr('MDEF', `${m.mdef} + ${ms.mdef2}`),
-      m.res || m.mres ? tr('RES / MRES', `${m.res} / ${m.mres}`) : '', tr('HIT ที่ต้องมี (โดน 100%)', ms.flee + 100), tr('FLEE ที่ต้องมี (หลบ 95%)', ms.hit - 5),
+      tr('ประเภท', cls), tr('HP', `<b>${m.hp.toLocaleString()}</b>`), tr('DEF', chg(`${m.def} + ${ms.def2}`, `${md.def} + ${md.def2}`)), tr('MDEF', chg(`${m.mdef} + ${ms.mdef2}`, `${md.mdef} + ${md.mdef2}`)),
+      m.res || m.mres ? tr('RES / MRES', chg(`${m.res} / ${m.mres}`, `${md.res} / ${md.mres}`)) : '', tr('HIT ที่ต้องมี (โดน 100%)', chg(ms.flee + 100, md.flee + 100)), tr('FLEE ที่ต้องมี (หลบ 95%)', chg(ms.hit - 5, md.hit - 5)),
+      md.debuffRefused?.length ? tr('ดีบัพที่ไม่ติด', `<span class="bad">${esc(md.debuffRefused.map(skName).join(', '))}</span>`) : '',
       m.dmgRate && m.dmgRate < 1 ? tr('รับดาเมจ', `${+(m.dmgRate * 100).toFixed(2)}%`) : ''].join('');
     // three equal columns: the monster / we hit it / it hits us; the skill list and the steps below, full width
     const ani = MOBANI[db.mobs[S.mobId]?.base || S.mobId];        // client sprite (drawn like the character); else RateMyServer GIF; else Divine Pride picture
@@ -1756,7 +1795,7 @@ $('itemInfo').addEventListener('click', (e) => {
   }
 });
 document.addEventListener('contextmenu', (e) => {
-  const el = e.target.closest('[data-inv],[data-slot],[data-pick],[data-cons],[data-ammo],[data-charm],[data-talisman],[data-pet],.sk[data-n],.bf[data-n],[data-bf],[data-db]');
+  const el = e.target.closest('[data-inv],[data-slot],[data-pick],[data-cons],[data-ammo],[data-charm],[data-talisman],[data-pet],.sk[data-n],.bf[data-n],[data-bf],[data-db],[data-mdi]');
   if (!el) return;
   e.preventDefault();
   $('tip').hidden = true;
@@ -1770,7 +1809,7 @@ document.addEventListener('contextmenu', (e) => {
   const charm = d.charm && CHARMS.find((c) => c[1] === d.charm);
   if (d.slot === 'pet' && !d.pet) return;
   const key = d.pet ? 'pet:' + d.pet : d.inv ? 'inv:' + d.inv : d.slot ? 'inv:' + (S.equipped[d.slot] || '') : d.pick ? 'id:' + d.pick : d.cons ? 'id:' + d.cons
-    : d.ammo ? 'id:' + d.ammo : charm ? 'id:' + charm[0] : d.talisman ? 'id:' + TALISMAN[0] : d.pet ? 'pet:' + d.pet : 'sk:' + (d.n || d.bf || d.db);
+    : d.ammo ? 'id:' + d.ammo : charm ? 'id:' + charm[0] : d.talisman ? 'id:' + TALISMAN[0] : d.pet ? 'pet:' + d.pet : d.mdi ? 'st:' + d.mdi : 'sk:' + (d.n || d.bf || d.db);
   const isSkill = key.startsWith('sk:');
   const win = isSkill ? $('wSkillInfo') : $('wItemInfo');
   if (!win.hidden && win.dataset.key === key) {
@@ -1788,9 +1827,37 @@ document.addEventListener('contextmenu', (e) => {
   if (charm) return showItem({ id: charm[0], name: charm[2], desc: [`ยันต์ธาตุ${charm[3]} ของ Kagerou / Oboro`, 'ใช้กับสกิลอัญเชิญยันต์ (Kahu Enten ฯลฯ) — จำนวนยันต์เพิ่มดาเมจสกิลนินจาธาตุเดียวกัน และ Release Ninja Spell', 'ตั้งจำนวน 1–10 ได้ที่ด้านล่างของแท็บ ammo'] });
   if (d.talisman) return showItem({ id: TALISMAN[0], name: TALISMAN[1], desc: ['ยันต์ที่สกิลของ Soul Ascetic ใช้', 'ไม่มีผลต่อค่าสถานะ — ตัวจำลองไม่ได้เช็กจำนวนของที่สกิลใช้'] });
   if (d.pet) return showPet(d.pet);
+  if (d.mdi) return showStatusInfo(d.mdi);
   const n = d.n || d.bf || d.db;
   if (n && SKILLINFO[n]) { skillSel = n; $('wSkillInfo').hidden = false; renderSkills(); }
+  else if (n) showStatusInfo(null, n);                       // no skill window data: name / what it does / who casts it
 });
+/** Right-click window for a status a monster puts on us (sc) or a buff / debuff skill without skill window data (skill) */
+function showStatusInfo(sc, skill) {
+  const win = $('wItemInfo');
+  const pd = sc && playerDebuffList(db, S.mobId).find((x) => x.sc === sc);
+  const md = !pd && debuffList(db).find((x) => x.id === skill || x.skills.includes(skill));
+  const bf = !pd && !md && avail?.find((b) => b.id === skill);
+  const name = pd?.name || md?.name || bf?.name || skName(skill);
+  const lines = [];
+  if (pd) {
+    lines.push('<b>ผลต่อตัวเรา:</b> ' + esc(pd.effect));
+    lines.push('<b>มอนสเตอร์ทำให้ติดด้วยสกิล:</b> ' + esc([...new Set(pd.from.map(skName))].join(', ')));
+    lines.push(pd.byMob.length ? `<span class="bad">${esc(db.mobs[S.mobId]?.name || '')} ใช้: ${esc(pd.byMob.map(skName).join(', '))}</span>`
+      : `<span class="muted">${esc(db.mobs[S.mobId]?.name || '')} ไม่มีสกิลที่ทำให้ติดสถานะนี้</span>`);
+    lines.push('<span class="muted">สถานะ ' + esc(pd.sc) + ' · ค่าตามโค้ด status_calc ของเซิร์ฟเวอร์</span>');
+  } else if (md) {
+    const no = debuffResist(db, db.mobs[S.mobId], md);
+    lines.push('<b>ดีบัพที่ใส่ให้มอนสเตอร์</b> (สถานะ ' + esc(md.sc || '') + ')');
+    lines.push('<b>จากสกิล:</b> ' + esc(md.skills.map(skName).join(', ')));
+    lines.push(no ? `<span class="bad">${esc(db.mobs[S.mobId]?.name || '')}: ${esc(no)}</span>` : `<span class="muted">${esc(db.mobs[S.mobId]?.name || '')} ติดได้</span>`);
+  } else {
+    lines.push(esc(bf?.note || bf?.reason || 'ไม่มีคำอธิบายของสกิลนี้'));
+  }
+  $('iiTitle').textContent = name;
+  $('itemInfo').innerHTML = `<div class="head">${iconS(pd ? (pd.byMob[0] || pd.from[0]) : skill)}<div><b>${esc(name)}</b></div></div><div class="d">${lines.join('<br>')}</div>`;
+  win.hidden = false;
+}
 // both description windows can be dragged by their title bar
 for (const w of [$('wItemInfo')]) {
   const h = w.querySelector('h2');

@@ -15,7 +15,7 @@
  *   calculateDefense(db, build, { mobId, attackers })  monster -> player: hit chance, perfect dodge, damage taken
  */
 import { runRatio, runVar } from './cskill.js';
-import { debuffEffects } from './buffs.js';
+import { debuffEffects, debuffList, debuffResist, mobImmune } from './buffs.js';
 import { scActivate, scCalculator, ELE_NAMES, eleIndex } from './sc.js';
 
 const ELE = ['Neutral', 'Water', 'Earth', 'Fire', 'Wind', 'Poison', 'Holy', 'Dark', 'Ghost', 'Undead'];
@@ -53,13 +53,22 @@ export function mobStatus(mob, deb, db) {
   let def = mob.def, def2 = trunc((mob.lv + mob.vit) / 2), mdef = mob.mdef, mdef2 = trunc((mob.int + mob.lv) / 4);
   let hit = mob.lv + mob.dex + 175, flee = mob.lv + mob.agi + 100, res = mob.res, mres = mob.mres;
   let active = {}, refused = [];
+  // debuffs this monster never takes (Boss / status immune, MVP, undead for Provoke...): left out (calc/buffs.js debuffResist)
+  if (deb && db?.sc && Object.keys(deb.sc || {}).length) {
+    const list = debuffList(db), sc = {};
+    for (const [k, v] of Object.entries(deb.sc)) {
+      const d = list.find((x) => x.id === k || x.skills.includes(k)) || { id: k, sc: db.sc.debuffs?.[k]?.sc };
+      if (debuffResist(db, mob, { ...d, id: k }) || debuffResist(db, mob, d)) refused.push(k); else sc[k] = v;
+    }
+    deb = { ...deb, sc };
+  }
   // debuffs: the server's status code run on the monster (Provoke, Decrease AGI, Signum Crucis, Quagmire, strips...)
   if (deb && db?.sc && Object.keys(deb.sc || {}).length) {
     const env = { blType: 'BL_MOB', status: { ...st, baseLv: mob.lv, hp: mob.hp, sp: 0 }, race: 'RC_' + String(mob.race).toUpperCase().replace(/[^A-Z_]/g, ''),
-      defEle: mob.ele, classType: mob.class === 'Boss' || mob.mvp ? 'CLASS_BOSS' : 'CLASS_NORMAL',
+      defEle: mob.ele, classType: mob.class === 'Boss' || mob.mvp ? 'CLASS_BOSS' : 'CLASS_NORMAL', statusImmune: mobImmune(db, mob),
       undead: mob.ele === 'Undead' || mob.race === 'Undead', skills: {}, src: { type: 'BL_PC', id: 2 } };   // cast by a player
     const act = scActivate(db.sc, deb.sc, env);
-    active = act.active; refused = act.refused;
+    active = act.active; refused = [...refused, ...act.refused];
     const C = scCalculator(db.sc, active, env);
     for (const k of ['str', 'agi', 'vit', 'int', 'dex', 'luk']) st[k] = Math.max(0, C(k, st[k]));
     def = C('def', def); def2 = C('def2', trunc((mob.lv + st.vit) / 2)); mdef = C('mdef', mdef); mdef2 = C('mdef2', trunc((st.int + mob.lv) / 4));

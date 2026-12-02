@@ -131,13 +131,79 @@ export function effectConditionMet(db, cond, classId, baseLv) {
 /** Monster debuffs computed by hand in damage.js (their effect is in battle_calc_damage, not in the status code). */
 export const DEBUFFS = [
   { id: 'PR_LEXAETERNA', sc: 'SC_AETERNA', name: 'Lex Aeterna (first attack ×2)', maxLv: 1 },
-  { id: 'SC_RAID', sc: 'SC_RAID', name: 'Raid debuff (+30% / Boss +15%)', maxLv: 1 },
+  { id: 'SC_RAID', sc: 'SC_RAID', name: 'Raid debuff (+30% / Boss +15%)', maxLv: 1, skills: ['SC_RAID', 'RG_RAID'] },
 ];
+
+/**
+ * Statuses monsters put on the player that change the player's numbers in rAthena's status_calc_* code (other ones –
+ * stun, sleep, silence, bleeding, poison on a player – stop actions or drain HP and change no stat). from = monster
+ * skills that cause it (skill_db Status / the NPC_*ATTACK additional effects).
+ */
+export const PLAYER_DEBUFFS = [
+  { sc: 'SC_CURSE', name: 'Curse (คำสาป)', maxLv: 1, effect: 'LUK เป็น 0, ATK −25%',
+    from: ['NPC_CURSEATTACK', 'NPC_WIDECURSE', 'NPC_HELLJUDGEMENT', 'NPC_HELLJUDGEMENT2', 'HW_NAPALMVULCAN'] },
+  { sc: 'SC_BLIND', name: 'Blind (ตาบอด)', maxLv: 1, effect: 'HIT −25%, FLEE −25%',
+    from: ['NPC_BLINDATTACK', 'TF_SPRINKLESAND', 'WZ_VERMILION', 'HT_FLASHER', 'CR_HOLYCROSS', 'NPC_DARKCROSS', 'NPC_EVILLAND'] },
+  { sc: 'SC_FREEZE', name: 'Frozen (แช่แข็ง)', maxLv: 1, effect: 'DEF ลดครึ่ง, MDEF +25%, ธาตุตัวเป็น Water 1',
+    from: ['MG_FROSTDIVER', 'WZ_STORMGUST', 'NPC_STORMGUST2', 'WZ_FROSTNOVA', 'HT_FREEZINGTRAP', 'NPC_ICEBREATH', 'NPC_ICEBREATH2', 'NPC_WIDEFREEZE'] },
+  { sc: 'SC_STONE', name: 'Stone Curse (กลายเป็นหิน)', maxLv: 1, effect: 'DEF ลดครึ่ง, MDEF +25%, ธาตุตัวเป็น Earth 1',
+    from: ['NPC_PETRIFYATTACK', 'MG_STONECURSE', 'NPC_WIDESTONE'] },
+  { sc: 'SC_DECREASEAGI', name: 'Decrease AGI', maxLv: 10, effect: 'AGI −(2 + Lv)', from: ['AL_DECAGI'] },
+  { sc: 'SC_QUAGMIRE', name: 'Quagmire', maxLv: 5, effect: 'AGI และ DEX −(5 × Lv), บัพเพิ่มความเร็วโจมตีไม่ทำงาน', from: ['WZ_QUAGMIRE'] },
+  { sc: 'SC_SPIDERWEB', name: 'Fiber Lock', maxLv: 1, effect: 'FLEE −50%', from: ['PF_SPIDERWEB'] },
+  { sc: 'SC_BURNING', name: 'Burning (ติดไฟ)', maxLv: 1, effect: 'MDEF −25%', from: ['NPC_COMET'] },
+  { sc: 'SC_CHANGEUNDEAD', name: 'Undead Attribute Change', maxLv: 1, effect: 'ธาตุตัวเป็น Undead 1', from: ['NPC_CHANGEUNDEAD'] },
+];
+
+/** PLAYER_DEBUFFS with byMob = the skills of this monster that cause it (data/mobskills.json) */
+export function playerDebuffList(db, mobId) {
+  const base = db.mobs?.[mobId]?.base || mobId;
+  const own = new Set((db.mobskills?.[base] || []).filter((m) => !['self', 'friend', 'slave', 'master'].includes(m.target)).map((m) => m.skill));
+  return PLAYER_DEBUFFS.map((d) => ({ ...d, byMob: d.from.filter((s) => own.has(s)) }));
+}
+
+/**
+ * Why this monster does not take the debuff ('' = it does), following rAthena:
+ *  - status.yml BossResist: status immune monsters (class Boss / Guardian / Battlefield, or Modes StatusImmune – mob.cpp)
+ *  - status.yml MvpResist: MVPs
+ *  - the skill's own check (skills/*.cpp): Provoke / Mind Breaker fail on status immune or undead, Elemental Change on
+ *    status immune, B.S. Sacramenti only takes on what is neither undead nor demon
+ * Checks in status_change_start itself (Signum Crucis only on undead / demons...) are run when the debuff is on (mobStatus).
+ */
+const SKILL_FAILS = {
+  SM_PROVOKE: ['immune', 'undead'], PF_MINDBREAKER: ['immune', 'undead'], LK_SPIRALPIERCE: ['immune'],
+  SA_ELEMENTWATER: ['immune'], SA_ELEMENTGROUND: ['immune'], SA_ELEMENTFIRE: ['immune'], SA_ELEMENTWIND: ['immune'],
+  PR_BENEDICTIO: ['undeadOrDemon'],
+};
+export function mobImmune(db, mob) {
+  return ['Boss', 'Guardian', 'Battlefield'].includes(mob?.class) || (db.mobmodes?.statusImmune || []).includes(Number(mob?.base || mob?.id));
+}
+export function debuffResist(db, mob, d) {
+  if (!mob) return '';
+  const immune = mobImmune(db, mob);
+  const undead = mob.ele === 'Undead' || mob.race === 'Undead';
+  const r = db.sc?.resist?.[d.sc] || [];
+  if (r.includes('boss') && immune) return 'มอนสเตอร์ Boss / Status Immune ไม่ติดสถานะนี้';
+  if (r.includes('mvp') && mob.mvp) return 'MVP ไม่ติดสถานะนี้';
+  for (const f of SKILL_FAILS[d.id] || []) {
+    if (f === 'immune' && immune) return 'สกิลนี้ใช้กับมอนสเตอร์ Boss / Status Immune ไม่ได้';
+    if (f === 'undead' && undead) return 'สกิลนี้ใช้กับมอนสเตอร์ธาตุ / เผ่า Undead ไม่ได้';
+    if (f === 'undeadOrDemon' && (undead || mob.race === 'Demon')) return 'ใช้กับ Undead / Demon ไม่ได้ (สกิลจะโจมตีแทน)';
+  }
+  return '';
+}
 
 /** Every monster debuff for the UI: [{ id, sc, name, maxLv, skills }] (generic ones from data/sc.json + DEBUFFS) */
 export function debuffList(db) {
-  const out = DEBUFFS.map((d) => ({ ...d, skills: [d.id] }));
-  for (const d of Object.values(db.sc?.debuffs || {})) out.push({ id: d.skill, sc: d.sc, name: d.name, maxLv: d.maxLv, skills: d.skills });
+  const out = DEBUFFS.map((d) => ({ ...d, skills: d.skills || [d.id] }));
+  for (const d of Object.values(db.sc?.debuffs || {})) {
+    if (!out.some((o) => o.id === d.skill)) out.push({ id: d.skill, sc: d.sc, name: d.name, maxLv: d.maxLv, skills: d.skills });
+  }
+  // castBy: jobs that have one of the skills in their own list (the page groups debuffs by job line like party buffs)
+  const tree = db.skills?.tree;
+  // sub-skills that are not in a skill tree themselves (GN_FIRE_EXPANSION_TEAR_GAS) count for the tree skill they come from
+  const own = (s) => { for (let n = s; n.includes('_'); n = n.replace(/_[^_]*$/, '')) { const j = jobsWithOwnSkill(tree, n); if (j.length) return j; } return []; };
+  for (const d of out) d.castBy = [...new Set(d.skills.flatMap(own))];
   return out;
 }
 

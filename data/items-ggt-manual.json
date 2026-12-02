@@ -139,5 +139,76 @@
   "force": true,
   "sub": "Enchant",
   "script": "if (isequipped(29547)) { bonus bVariableCastrate,-20; }\nif (isequipped(29548)) { bonus2 bIgnoreMdefRaceRate,RC_All,50; }\nif (isequipped(29549)) { bonus bPerfectHitAddRate,20; }\nif (isequipped(29550)) { bonus bMaxHPrate,15; }\nif (isequipped(29551)) { bonus bLongAtkRate,8; }\nif (isequipped(29552)) { bonus bFlee,40; }"
+ },
+ "4901": {
+  "force": true,
+  "type": "Card",
+  "sub": "Enchant",
+  "loc": [],
+  "script": "bonus bMdef,7;"
+ },
+ "22260": {
+  "script": "bonus bUseSPrate,10;\nbonus bVariableCastrate,-10;\nbonus2 bAddRace,RC_DemiHuman,10;\nbonus2 bAddRace,RC_Player_Human,10;\nbonus2 bAddRace,RC_Player_Doram,10;\nbonus2 bAddRace,RC_Demon,10;\nbonus2 bAddRace,RC_Undead,10;\nbonus2 bMagicAddRace,RC_DemiHuman,10;\nbonus2 bMagicAddRace,RC_Player_Human,10;\nbonus2 bMagicAddRace,RC_Player_Doram,10;\nbonus2 bMagicAddRace,RC_Demon,10;\nbonus2 bMagicAddRace,RC_Undead,10;",
+  "combos": [
+   {
+    "sets": [
+     [
+      22260,
+      1862
+     ]
+    ],
+    "script": "bonus2 bSkillCooldown,\"SR_RIDEINLIGHTNING\",-500;\nbonus2 bSkillAtk,\"SR_RIDEINLIGHTNING\",(getequiprefinerycnt(EQI_SHOES)/3)*20;"
+   },
+   {
+    "sets": [
+     [
+      22260,
+      16089
+     ]
+    ],
+    "script": "bonus2 bSkillCooldown,\"AB_ADORAMUS\",-1000;\nbonus2 bMagicAtkEle,Ele_Holy,(getequiprefinerycnt(EQI_SHOES)/3)*10;"
+   },
+   {
+    "sets": [
+     [
+      22260,
+      16089,
+      24292
+     ]
+    ],
+    "script": "bonus2 bSkillCooldown,\"AB_ADORAMUS\",1000;"
+   }
+  ],
+  "note": "GGT text: with Ultio-OS + Arch Bishop Shadow Weapon \"เพิ่ม Cooldown สกิล Adoramus 1 วินาที\" (increase) - written as the text says"
+ },
+ "22261": {
+  "script": "bonus bDex,(getrefine()/2)*3;\nbonus2 bSkillAtk,\"WM_SEVERE_RAINSTORM\",(getrefine()/3)*10;\nbonus2 bSkillAtk,\"RA_ARROWSTORM\",(getrefine()/3)*10;\nif (getrefine() >= 7) { bonus bAtkRate,5; }\nif (getrefine() >= 9) { bonus bLongAtkRate,7; }",
+  "combos": [
+   {
+    "sets": [
+     [
+      22261,
+      28573
+     ]
+    ],
+    "script": "bonus2 bSkillCooldown,\"WM_SEVERE_RAINSTORM\",-1000;\nbonus2 bSkillAtk,\"WM_SEVERE_RAINSTORM\",20;\nbonus2 bSkillAtk,\"RA_ARROWSTORM\",40;"
+   },
+   {
+    "sets": [
+     [
+      22261,
+      28536
+     ]
+    ],
+    "script": "bonus2 bSkillCooldown,\"CG_ARROWVULCAN\",-700;\nbonus2 bSkillAtk,\"CG_ARROWVULCAN\",20;\nbonus bBaseAtk,20*getskilllv(\"WM_LESSON\");"
+   }
+  ],
+  "note": "+11 Hawkeye autobonus not simulated (no rAthena status for it)"
+ },
+ "480830": {
+  "script": "bonus bBaseAtk,(getrefine()/2)*15;\nbonus bPow,(getrefine()/2)*2;\nbonus bCritical,(getrefine()/2)*2;\nbonus bShortAtkRate,(getrefine()/3)*5;\nbonus bLongAtkRate,(getrefine()/3)*5;\nbonus2 bSkillAtk,\"KO_HAPPOKUNAI\",(getrefine()/4)*35;\nbonus2 bSkillAtk,\"KO_HUUMARANKA\",(getrefine()/4)*35;\nif (getrefine() >= 7) { bonus bAspdRate,15; }\nif (getrefine() >= 9) { bonus2 bSkillAtk,\"SS_FUUMASHOUAKU\",20; bonus2 bSkillAtk,\"SS_FUUMAKOUCHIKU\",20; bonus2 bSkillAtk,\"SS_KAGENOMAI\",20; bonus2 bSkillAtk,\"SS_KAGEGISSEN\",20; }\nif (getrefine() >= 11) { bonus bHitDamageRate,12; bonus bCritAtkRate,25; }\nif (getrefine() >= 13) { bonus2 bAddRace,RC_All,12; }\nif (getenchantgrade() >= 1) { bonus2 bAddEle,Ele_All,12; bonus2 bMagicAddEle,Ele_All,12; }\nif (getenchantgrade() >= 2) {\n  if (getskilllv(\"SS_KAGEGARI\") >= 10 && getskilllv(\"SS_KAGENOMAI\") >= 10) { bonus2 bSkillCooldown,\"SS_SHINKIROU\",-2000; bonus2 bSkillCooldown,\"SS_KAGEGISSEN\",-200; }\n  autobonus3 \"{ bonus2 bSkillCooldown,\\\"SS_FUUMAKOUCHIKU\\\",-200; }\",1000,30000,\"SS_HITOUAKUMU\";\n  if (getskilllv(\"SS_FUUMAKOUCHIKU\") >= 1) { bonus4 bAutoSpellOnSkill,\"SS_FUUMASHOUAKU\",\"SS_FUUMAKOUCHIKU\",getskilllv(\"SS_FUUMAKOUCHIKU\"),1000; }\n}\nif (getenchantgrade() >= 3) { bonus2 bAddSize,Size_All,12; }\nif (getenchantgrade() >= 4 && getrefine() >= 14) { bonus bNoSizeFix; }"
+ },
+ "480894": {
+  "script": "bonus bBaseAtk,(getrefine()/2)*15;\nbonus bCon,(getrefine()/2)*2;\nbonus bCritical,(getrefine()/2)*2;\nbonus bLongAtkRate,(getrefine()/3)*8;\nbonus bDelayrate,-(getrefine()/4)*3;\nif (getrefine() >= 7) { bonus bAspdRate,15; }\nif (getrefine() >= 9) { bonus bBaseAtk,70; bonus2 bSkillAtk,\"NW_ONLY_ONE_BULLET\",20; bonus2 bSkillAtk,\"NW_SPIRAL_SHOOTING\",20; bonus2 bSkillAtk,\"NW_MAGAZINE_FOR_ONE\",20; }\nif (getrefine() >= 11) { bonus bHitDamageRate,12; bonus bCritAtkRate,25; }\nif (getrefine() >= 13) { bonus2 bAddRace,RC_All,12; }\nif (getenchantgrade() >= 1) { bonus2 bAddEle,Ele_All,12; }\nif (getenchantgrade() >= 2) { bonus2 bIgnoreResRaceRate,RC_All,10; }\nif (getenchantgrade() >= 3) { bonus2 bAddSize,Size_All,12; }\nif (getenchantgrade() >= 4) { autobonus3 \"{ bonus bDex,100; bonus2 bSkillCooldown,\\\"NW_MAGAZINE_FOR_ONE\\\",-150; bonus2 bSkillCooldown,\\\"NW_SPIRAL_SHOOTING\\\",-150; bonus2 bSkillCooldown,\\\"NW_ONLY_ONE_BULLET\\\",-100; }\",1000,300000,\"NW_HIDDEN_CARD\"; }"
  }
 }

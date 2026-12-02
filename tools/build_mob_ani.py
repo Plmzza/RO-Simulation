@@ -46,6 +46,12 @@ if folder:
     have |= {k[:-4] for k in idx if k.endswith('.spr')}
 mobs = json.load(open(os.path.join(ROOT, 'data', 'mobs.json'), encoding='utf-8'))
 pick = set(json.load(open(os.path.join(ROOT, 'data', 'mobpick.json'))))   # only monsters the page lets you pick
+def _bases(o):                                   # MD mode entries (ids 9xxxxxxx, data/mobspawn.json) are drawn with their base monster
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if isinstance(v, dict) and 'base' in v and k.isdigit() and int(k) in pick: pick.add(int(v['base']))
+            else: _bases(v)
+_bases(json.load(open(os.path.join(ROOT, 'data', 'mobspawn.json'), encoding='utf-8')))
 mobspr = {}
 strip = lambda n: n[2:] if n[:2] in ('G_', 'B_', 'I_') else n[3:] if n.startswith('MD_') else n
 for k, m in mobs.items():

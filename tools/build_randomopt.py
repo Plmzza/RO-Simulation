@@ -46,7 +46,7 @@ for f in ('re/item_randomopt_group.yml', 'import/item_randomopt_group.yml'):
 aegis = {}
 for f in glob.glob(os.path.join(db, 're', 'item_db*.yml')) + glob.glob(os.path.join(db, 'import', 'item_db*.yml')):
     for it in body(f):
-        aegis[it['AegisName']] = it['Id']
+        if 'AegisName' in it: aegis[it['AegisName']] = it['Id']        # import entries may only change fields of an item
 
 items = {}
 def walk(x):

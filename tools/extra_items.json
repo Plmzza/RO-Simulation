@@ -17018,6 +17018,197 @@
 "Required Level: ^777777200^000000",
 "Jobs: ^777777Alitea^000000"
 ]
+},
+"5979": {
+"name": "Costume: Fluttering Angel's Wing",
+"res": "",
+"desc": [
+"하늘하늘 흩날리는 의상용 날개.",
+"아름답게 흩날리는 날개로부터 하늘의 축복이 들리는것 같다.",
+"의상 인챈트 스톤 상자8로 교환 가능.",
+"계열 : 의상장비 방어 : 0",
+"위치 : 하단 무게 : 0",
+"요구 레벨 : 1",
+"장착 : 전 직업"
+],
+"from": "Divine Pride thROG history 2026-11-24"
+},
+"18554": {
+"name": "King Prawn Hat",
+"res": "",
+"desc": [
+"A delicious seafood, the favorite of many people.",
+"When using Shusi and Fish Slice, HP Recovery+100%.",
+"When equipped with Crab Card, Aster Card and Shellfish Card, damage to Water Type monster +10%.",
+"Class: Headgear Defense: 8",
+"Location: Upper Weight: 100",
+"Required Level: 1",
+"Jobs: All"
+],
+"from": "Divine Pride thROG history 2022-01-22"
+},
+"18731": {
+"name": "Valkyrie's Sunday Helm",
+"res": "",
+"desc": [
+"발키리가 외출할 때 애용한다는 나들이 모자. 어째서인지 전투용 투구와 별 차이가 없어 보인다.",
+"모든 기본 스테이터스 + 1, 고정캐스팅 1초 감소, ASPD + 1.",
+"\"이벤트 기간 종료 후 투구에 걸려있던 정품효과(특수옵션, 이미지 등)가 사라집니다.\"",
+"제련불가.",
+"계열 : 투구 방어 : 0",
+"위치 : 상단 무게 : 0",
+"방어구 레벨 : 1",
+"요구 레벨 : 1",
+"장착 : 전직업"
+],
+"from": "Divine Pride thROG history 2022-01-22"
+},
+"20079": {
+"name": "Costume: Love Daddy Wing Band",
+"res": "",
+"desc": [
+"천사를 통솔한다고 하는 주천사의 날개를 구현화한 의상용 헤어 밴드.",
+"황금빛 날개에서 하나님의 위광이 느껴진다.",
+"의상 인챈트 스톤 상자28로 교환 가능.",
+"계열 : 의상장비 방어 : 0",
+"위치 : 상단 무게 : 0",
+"요구 레벨 : 1",
+"장착 : 전 직업"
+],
+"from": "Divine Pride thROG history 2026-12-02"
+},
+"20162": {
+"name": "Costume Fleece Hat",
+"res": "",
+"desc": [
+"12지신 중 양의 기운이 가득한 모자.",
+"폭신 폭신한 느낌에 잠이 스르르 올 것만 같다.",
+"계열 : 의상장비",
+"위치 : 상중하단 무게 : 0",
+"요구 레벨 : 1",
+"장착 : 전 직업"
+],
+"from": "Divine Pride thROG history 2026-11-24"
+},
+"20763": {
+"name": "Costume: Amistr Bag",
+"res": "",
+"desc": [
+"Bag that looks like the Homunculus Amistr.",
+"MDEF+10",
+"Adds resistance against Player +1%.",
+"Special Effect:",
+"When equipping with 'Costume: Amistr Cap', additional resistance against Player +4%",
+"Class: Costume",
+"Location: Garment",
+"Weight: 0",
+"Required Level: 1",
+"Jobs: All"
+],
+"from": "Divine Pride thROG history 2026-11-24"
+},
+"31031": {
+"name": "Costume Drooping Pope Casual",
+"res": "",
+"desc": [
+"교국 아루나펠츠의 교황을 본따 만든 모자.",
+"사복 버전으로도 등장!",
+"의상 인챈트 스톤 상자13으로 교환 가능.",
+"계열 : 의상장비 방어 : 0",
+"위치 : 상단 무게 : 0",
+"요구 레벨 : 1",
+"장착 : 전 직업"
+],
+"from": "Divine Pride thROG history 2026-11-24"
+},
+"31494": {
+"name": "Costume Volume Low Twin",
+"res": "",
+"desc": [
+"착용하면 평소와는 다른 헤어스타일로 변한 기분을 느끼게 해주는 의상용 가발.",
+"낮은 위치에서 두 갈래로 묶은 볼륨있는 땋은 머리.",
+"계열 : 의상장비 방어 : 0",
+"위치 : 상단 무게 : 0",
+"요구 레벨 : 1",
+"장착 : 전 직업"
+],
+"from": "Divine Pride thROG history 2026-11-24"
+},
+"31553": {
+"name": "Costume Wing of Victory",
+"res": "",
+"desc": [
+"ヴァルキリーの羽毛と宝石で",
+"作られた衣装用の頭装備。",
+"多くの危険から、着用者を",
+"保護してくれると言う。",
+"―――――――――――――",
+"系列 : 衣装",
+"位置 : 中段",
+"属性 : -     スロット : 0",
+"Def : 0       Mdef : 0",
+"精錬 : 不可 破損 : しない",
+"重量 : 0",
+"要求レベル : 1",
+"装備 : 全ての職業"
+],
+"from": "Divine Pride thROG history 2026-11-24"
+},
+"410238": {
+"name": "Costume: Adventurer Pope Mini-Me",
+"res": "",
+"desc": [
+"환상총서 편집부의 자동인형 시리즈 상품.",
+"VR북 : 무지개 끝 너머 대모험",
+"교황",
+"\"... 모험... 즐거워.......\"",
+"교환전용 상품 입니다.",
+"계열 : 의상장비 방어 : 0",
+"위치 : 중단 무게 : 0",
+"요구 레벨 : 1",
+"장착 : 전 직업"
+],
+"from": "Divine Pride thROG history 2026-11-24"
+},
+"420354": {
+"name": "Costume: Candle Set",
+"res": "",
+"desc": [
+"양초로 만든 원 안에 들어가면 신비한 일이 일어난다는 소문이 돌며 프론테라 야시장에서 불티나게 팔리고 있는 촛불 세트.",
+"_",
+"계열 : 의상장비 방어 : 0",
+"위치 : 하단 무게 : 0",
+"요구 레벨 : 1",
+"장착 : 전 직업"
+],
+"from": "Divine Pride thROG history 2026-11-24"
+},
+"480152": {
+"name": "Costume: Fork Spoon Set",
+"res": "",
+"desc": [
+"친환경 의상용 스푼 & 포크.",
+"케이크나 과자등의 장식용 의상과 함께 착용하면 좋을 것 같다.",
+"무기로 사용은 할 수 없습니다.",
+"의상 인챈트 스톤 상자27로 교환 가능.",
+"계열 : 의상장비 방어 : 0",
+"위치 : 걸칠것 무게 : 0",
+"요구 레벨 : 1",
+"장착 : 전 직업"
+],
+"from": "Divine Pride thROG history 2026-11-24"
+},
+"480665": {
+"name": "Costume: Tan Spear",
+"res": "",
+"desc": [
+"탄이 즐겨 쓰던 창을 복사한 모조품. 무기로 쓸 수는 없지만 등에 걸쳐 탄을 따라할 수 있다.",
+"계열 : 의상장비 방어 : 0",
+"위치 : 걸칠것 무게 : 0",
+"요구 레벨 : 1",
+"장착 : 전 직업"
+],
+"from": "Divine Pride thROG history 2026-11-24"
 }
 }
 }

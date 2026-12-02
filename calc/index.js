@@ -25,7 +25,7 @@ import { passiveBonuses } from './passive.js';
 export { calculate } from './status.js';
 export { SLOTS, itemsForSlot, cardsForSlot, cardsForItem, refineBonus, evaluateEquipment, sumBonuses } from './equip.js';
 export { calculateDamage, calculateDefense, mobStatus } from './damage.js';
-export { DEBUFFS, debuffList, EXTRA_BUFFS, buffList, buffAvailability, consumableAvailability, debuffEffects, autobonusUptime, consumableEffects, jobSkills, jobTreeName } from './buffs.js';
+export { DEBUFFS, debuffList, debuffResist, PLAYER_DEBUFFS, playerDebuffList, EXTRA_BUFFS, buffList, buffAvailability, consumableAvailability, debuffEffects, autobonusUptime, consumableEffects, jobSkills, jobTreeName } from './buffs.js';
 export { scActivate, scCalculator } from './sc.js';
 export { passiveBonuses } from './passive.js';
 export { itemUsableBy } from './equip.js';
@@ -38,7 +38,8 @@ export async function loadAll(base = '../data/') {
   ]);
   const mobskills = await get('mobskills.json').catch(() => ({}));   // optional: monster skills (build_mob_skills.py)
   const pets = await get('pets.json').catch(() => ({}));             // optional: pet bonuses (build_pets.py)
-  return { status, equip, skills, mobs, battle, consumables, sc, mobskills, pets };
+  const mobmodes = await get('mobmodes.json').catch(() => ({}));     // optional: Modes StatusImmune (build_mob_modes.py)
+  return { status, equip, skills, mobs, battle, consumables, sc, mobskills, pets, mobmodes };
 }
 
 /** rAthena class id for the selected job (uses the transcendent class when ticked). */
