@@ -669,7 +669,7 @@ for sid, mrec in manual.items():
     if not isinstance(mrec, dict) or not mrec.get('force') or sid in new_items or sid not in ggt:
         continue
     g = ggt[sid]
-    rec = {'name': g.get('identifiedDisplayName') or sid, 'res': g.get('identifiedResourceName') or '', 'type': 'Card', 'loc': [],
+    rec = {'name': (g.get('identifiedDisplayName') or sid).strip(), 'res': g.get('identifiedResourceName') or '', 'type': 'Card', 'loc': [],
            'slots': 0, 'src': 'ggt'}
     rec.update({k: v for k, v in mrec.items() if k != 'force'})
     new_items[sid] = rec
