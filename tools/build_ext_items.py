@@ -423,13 +423,14 @@ for _id, _o in json.load(open(os.path.join(here, 'ko_th.json'), encoding='utf-8'
 _NOT_WANTED = re.compile(r'\(Bound\)|Not\s*For\s*Sale|\bCombination\b|\[Rental\]|Modification Cube|^IDTest', re.I)   # + [Rental], Modification Cube, Temporal Boots / Transcendent (user 2026-12-04), IDTest test items
 _KEEP_STAT_BOOTS = re.compile(r'^Temporal (?:Str|Int|Agi|Vit|Dex|Luk) Boots\b|^Temporal Boots (?:Str|Int|Agi|Vit|Dex|Luk)\b', re.I)   # Temporal Stat Boots (with / without slot) stay (user 2026-12-04)
 _gone = {k for k, v in items.items() if _NOT_WANTED.search(v.get('name') or '') and not _KEEP_STAT_BOOTS.search(v.get('name') or '')}
+_gone |= set(json.load(open(os.path.join(here, 'pvp_woe_excluded.json'), encoding='utf-8'))['items']) & set(items)   # PvP / WoE gear (user 2026-12-04)
 items = {k: v for k, v in items.items() if k not in _gone}
 _cp = os.path.join(data, 'combos.json')
 _cb = json.load(open(_cp, encoding='utf-8'))
 for _c in _cb:
     _c['sets'] = [st for st in _c['sets'] if not any(str(i) in _gone for i in st)]
 json.dump([_c for _c in _cb if _c['sets']], open(_cp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print('left out (Bound / Not For Sale / Combination / Rental / Modification Cube / Temporal Boots + Transcendent):', len(_gone))
+print('left out (Bound / Not For Sale / Combination / Rental / Modification Cube / IDTest / PvP + WoE):', len(_gone))
 json.dump(dict(sorted(items.items(), key=lambda t: int(t[0]))), open(os.path.join(data, 'items.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 open(report_path, 'w', encoding='utf-8').write('\n'.join(report) + '\n')

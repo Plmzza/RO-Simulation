@@ -102,7 +102,8 @@ check('D combos reference no GGT item missing from Sim', not gap,
 # E. Excluded kinds must not be present (Double Bound 1736 is the allowed exception).
 excl = re.compile(r'\(Bound\)|Not\s*For\s*Sale|\bCombination\b|\[Rental\]|Modification Cube|^IDTest', re.I)
 bad_names = [k for k, v in items.items() if excl.search(v.get('name', '')) and k != '1736']
-check('E no excluded kinds (Bound/NFS/Combination/Rental/Mod Cube/IDTest)', not bad_names,
+bad_names += sorted(set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pvp_woe_excluded.json'), encoding='utf-8'))['items']) & set(items))   # PvP / WoE list
+check('E no excluded kinds (Bound/NFS/Combination/Rental/Mod Cube/IDTest/PvP+WoE)', not bad_names,
       f'{len(bad_names)} present: {bad_names[:10]}')
 
 # F. Temporal series keeps the 57 members (400998 Temporal Circlet (Karnos) removed by decision).
