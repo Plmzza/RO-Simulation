@@ -105,10 +105,10 @@ bad_names = [k for k, v in items.items() if excl.search(v.get('name', '')) and k
 check('E no excluded kinds (Bound/NFS/Combination/Rental/Mod Cube/IDTest)', not bad_names,
       f'{len(bad_names)} present: {bad_names[:10]}')
 
-# F. Temporal series keeps the 58 v3 members.
+# F. Temporal series keeps the 57 members (400998 Temporal Circlet (Karnos) removed by decision).
 temporal = [s for s in series['series'] if s[0] == 'Temporal']
 t_n = len(temporal[0][1]) if temporal else 0
-check('F Temporal series = 58 members', t_n == 58, f'found {t_n}')
+check('F Temporal series = 57 members', t_n == 57, f'found {t_n}')
 
 # H. Name of each Sim item must match the GGT client name for the same id.
 def cname(cid):
