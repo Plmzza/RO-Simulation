@@ -2077,6 +2077,346 @@
     }
    ],
    "src": "generic option list (no official table)"
+  },
+  "ILL_PIECE_A": {
+   "slots": [
+    [
+     {
+      "o": "VAR_ATTPOWER",
+      "min": 5,
+      "max": 30
+     },
+     {
+      "o": "VAR_ATKPERCENT",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "o": "VAR_MAXHPAMOUNT",
+      "min": 100,
+      "max": 1500
+     },
+     {
+      "o": "DAMAGE_PROPERTY_GROUND_TARGET",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "o": "DAMAGE_PROPERTY_FIRE_TARGET",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "o": "DAMAGE_PROPERTY_TELEKINESIS_TARGET",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "o": "DAMAGE_PROPERTY_SAINT_TARGET",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "o": "DAMAGE_PROPERTY_NOTHING_TARGET",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "o": "DAMAGE_PROPERTY_POISON_TARGET",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "o": "DAMAGE_PROPERTY_DARKNESS_TARGET",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "o": "DAMAGE_PROPERTY_UNDEAD_TARGET",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "o": "DAMAGE_PROPERTY_WATER_TARGET",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "o": "DAMAGE_PROPERTY_WIND_TARGET",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "o": "DEC_SP_CONSUMPTION",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "o": "DEC_SPELL_DELAY_TIME",
+      "min": 1,
+      "max": 5
+     }
+    ]
+   ],
+   "maxRandom": 1,
+   "random": [
+    {
+     "o": "VAR_AVOIDSUCCESSVALUE",
+     "min": 5,
+     "max": 30
+    },
+    {
+     "o": "DAMAGE_CRI_TARGET",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "VAR_PLUSASPDPERCENT",
+     "min": 1,
+     "max": 10
+    },
+    {
+     "o": "RANGE_ATTACK_DAMAGE_TARGET",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_DAMAGE_ANGEL",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_DAMAGE_ANIMAL",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_DAMAGE_HUMAN",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_DAMAGE_DEVIL",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_DAMAGE_DRAGON",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_DAMAGE_FISHS",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_DAMAGE_NOTHING",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_DAMAGE_INSECT",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_DAMAGE_PLANT",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_DAMAGE_UNDEAD",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "DAMAGE_SIZE_LARGE_TARGET",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "DAMAGE_SIZE_MIDIUM_TARGET",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "DAMAGE_SIZE_SMALL_TARGET",
+     "min": 1,
+     "max": 5
+    }
+   ],
+   "src": "https://ro.gnjoy.in.th/illusion-random-option-update/ (GGT values; slot 1 sure, slot 2 by chance)"
+  },
+  "ILL_PIECE_B": {
+   "slots": [
+    [
+     {
+      "o": "VAR_ATTMPOWER",
+      "min": 5,
+      "max": 50
+     },
+     {
+      "o": "VAR_MAGICATKPERCENT",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "o": "VAR_MAXHPAMOUNT",
+      "min": 100,
+      "max": 1500
+     },
+     {
+      "o": "MDAMAGE_PROPERTY_GROUND_TARGET",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "o": "MDAMAGE_PROPERTY_FIRE_TARGET",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "o": "MDAMAGE_PROPERTY_TELEKINESIS_TARGET",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "o": "MDAMAGE_PROPERTY_SAINT_TARGET",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "o": "MDAMAGE_PROPERTY_NOTHING_TARGET",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "o": "MDAMAGE_PROPERTY_POISON_TARGET",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "o": "MDAMAGE_PROPERTY_DARKNESS_TARGET",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "o": "MDAMAGE_PROPERTY_UNDEAD_TARGET",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "o": "MDAMAGE_PROPERTY_WATER_TARGET",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "o": "MDAMAGE_PROPERTY_WIND_TARGET",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "o": "DEC_SPELL_CAST_TIME",
+      "min": 1,
+      "max": 15
+     },
+     {
+      "o": "DEC_SPELL_DELAY_TIME",
+      "min": 1,
+      "max": 5
+     }
+    ]
+   ],
+   "maxRandom": 1,
+   "random": [
+    {
+     "o": "DEC_SP_CONSUMPTION",
+     "min": 1,
+     "max": 10
+    },
+    {
+     "o": "VAR_AVOIDSUCCESSVALUE",
+     "min": 5,
+     "max": 30
+    },
+    {
+     "o": "HEAL_MODIFY_PERCENT",
+     "min": 3,
+     "max": 15
+    },
+    {
+     "o": "VAR_PLUSASPDPERCENT",
+     "min": 1,
+     "max": 10
+    },
+    {
+     "o": "RACE_MDAMAGE_ANGEL",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_MDAMAGE_ANIMAL",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_MDAMAGE_HUMAN",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_MDAMAGE_DEVIL",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_MDAMAGE_DRAGON",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_MDAMAGE_FISHS",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_MDAMAGE_NOTHING",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_MDAMAGE_INSECT",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_MDAMAGE_PLANT",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "RACE_MDAMAGE_UNDEAD",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "MDAMAGE_SIZE_LARGE_TARGET",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "MDAMAGE_SIZE_MIDIUM_TARGET",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "o": "MDAMAGE_SIZE_SMALL_TARGET",
+     "min": 1,
+     "max": 5
+    }
+   ],
+   "src": "https://ro.gnjoy.in.th/illusion-random-option-update/ (GGT values; slot 1 sure, slot 2 by chance)"
   }
  },
  "items": {

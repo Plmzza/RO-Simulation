@@ -17209,6 +17209,111 @@
 "장착 : 전 직업"
 ],
 "from": "Divine Pride thROG history 2026-11-24"
+},
+"5224": {
+"name": "Evolved Orc Hero Helm",
+"res": "",
+"desc": [
+"หมวกของฮีโร่เผ่าออร์คที่ได้รับการพัฒนา",
+"STR + 2, VIT + 1",
+"MaxHP + 10%",
+"",
+"ประเภท : Headgear พลังป้องกัน : 5",
+"ตำแหน่ง : Upper, Middle น้ำหนัก : 90",
+"เลเวลที่ต้องการ : 55",
+"อาชีพที่ใส่ได้ : ทุกอาชีพ ยกเว้น Novice"
+],
+"from": "Old Hat Box #14800 (Divine Pride, not on thROG); stats from the server item_db"
+},
+"5483": {
+"name": "Odin Mask",
+"res": "",
+"desc": [
+"หน้ากากของเทพ Odin",
+"เพิ่มความต้านทาน Damage จากมอนสเตอร์ประเภท Boss 2%",
+"",
+"ประเภท : Headgear พลังป้องกัน : 1",
+"ตำแหน่ง : Middle, Lower น้ำหนัก : 10",
+"เลเวลที่ต้องการ : 1",
+"อาชีพที่ใส่ได้ : ทุกอาชีพ"
+],
+"from": "Old Hat Box #14800 (Divine Pride, not on thROG); stats from the server item_db"
+},
+"18626": {
+"name": "Gelato Hat",
+"res": "",
+"desc": [
+"หมวกเจลาโต้หน้าตาน่าทาน",
+"",
+"ประเภท : Headgear พลังป้องกัน : 2",
+"ตำแหน่ง : Upper น้ำหนัก : 20",
+"เลเวลที่ต้องการ : 40",
+"อาชีพที่ใส่ได้ : ทุกอาชีพ"
+],
+"from": "Old Hat Box #14800 (Divine Pride, not on thROG); stats from the server item_db"
+},
+"400309": {
+"name": "Costume 20th Anniversary Hat",
+"res": "",
+"desc": [
+"Costume item from the server item_db (GGT client has no data).",
+"Location: Costume_Head_Top",
+"Required Level: 1"
+]
+},
+"440009": {
+"name": "Costume Beginner Black Moon Cat",
+"res": "",
+"desc": [
+"Costume item from the server item_db (GGT client has no data).",
+"Location: Costume_Head_Top, Costume_Head_Mid, Costume_Head_Low",
+"Required Level: 1"
+]
+},
+"20615": {
+"name": "Costume Beginner Blue Backpack",
+"res": "",
+"desc": [
+"Costume item from the server item_db (GGT client has no data).",
+"Location: Costume_Garment",
+"Required Level: 1"
+]
+},
+"20616": {
+"name": "Costume Beginner Purple Backpack",
+"res": "",
+"desc": [
+"Costume item from the server item_db (GGT client has no data).",
+"Location: Costume_Garment",
+"Required Level: 1"
+]
+},
+"440007": {
+"name": "Costume Beginner Squirrel Ear Hat",
+"res": "",
+"desc": [
+"Costume item from the server item_db (GGT client has no data).",
+"Location: Costume_Head_Top, Costume_Head_Mid, Costume_Head_Low",
+"Required Level: 1"
+]
+},
+"440006": {
+"name": "Costume Black Cat Hood",
+"res": "",
+"desc": [
+"Costume item from the server item_db (GGT client has no data).",
+"Location: Costume_Head_Top, Costume_Head_Mid, Costume_Head_Low",
+"Required Level: 1"
+]
+},
+"440003": {
+"name": "Costume Novice Rabbit Hood",
+"res": "",
+"desc": [
+"Costume item from the server item_db (GGT client has no data).",
+"Location: Costume_Head_Top, Costume_Head_Mid, Costume_Head_Low",
+"Required Level: 1"
+]
 }
 }
 }

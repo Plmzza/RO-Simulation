@@ -3443,5 +3443,193 @@
    ]
   },
   "note": "ช่อง 4 สุ่ม (ลงก่อน) แล้วช่อง 3 Time Jewel Lv.3 (NPC Time Jewelry Machine, glast_01)"
+ },
+ {
+  "key": "witty_full_rate_shadow",
+  "url": "https://ro.gnjoy.in.th/witty-full-rate-shadow-enchant/",
+  "targets": [
+   "Witty Shadow Pendant",
+   "Witty Shadow Earring",
+   "Full Rate Shadow Shoes",
+   "Full Rate Shadow Armor"
+  ],
+  "slots": {
+   "3": [
+    "STR+3",
+    "AGI+3",
+    "INT+3",
+    "VIT+3",
+    "DEX+3",
+    "LUK+3"
+   ],
+   "2": [
+    "S.Attack Power Lv.1",
+    "S.Attack Power Lv.2",
+    "S.Attack Power Lv.3",
+    "S.Attack Power Lv.4",
+    "S.Attack Power Lv.5",
+    "S.Casting Lv.1",
+    "S.Casting Lv.2",
+    "S.Casting Lv.3",
+    "S.Casting Lv.4",
+    "S.Casting Lv.5",
+    "S.Magic Power Lv.1",
+    "S.Magic Power Lv.2",
+    "S.Magic Power Lv.3",
+    "S.Magic Power Lv.4",
+    "S.Magic Power Lv.5",
+    "S.Vitality Lv.1",
+    "S.Vitality Lv.2",
+    "S.Vitality Lv.3",
+    "S.Vitality Lv.4",
+    "S.Vitality Lv.5",
+    "S.Critical Lv.1",
+    "S.Critical Lv.2",
+    "S.Critical Lv.3",
+    "S.Critical Lv.4",
+    "S.Critical Lv.5",
+    "S.Mentality Lv.1",
+    "S.Mentality Lv.2",
+    "S.Mentality Lv.3",
+    "S.Mentality Lv.4",
+    "S.Mentality Lv.5"
+   ]
+  },
+  "note": "Shadow Essence เลือกได้ ช่อง 3 อัพ Lv1-5 รีเซ็ตไม่ได้ (เพิ่ม 2026-12-04 จากหน้า GGT)"
+ },
+ {
+  "key": "orrivane_crown",
+  "url": "https://ro.gnjoy.in.th/lumina-equipment-enchant-update-23-sep-2026/",
+  "targets": [
+   "re:^Orrivane Crown \\("
+  ],
+  "slots": {
+   "3": [
+    "Spell 3Lv",
+    "Spell 5Lv",
+    "Attack Delay 2",
+    "Attack Delay 4",
+    "Expert Archer 3Lv",
+    "Expert Archer 5Lv",
+    "Expert Fighter 3Lv",
+    "Expert Fighter 5Lv",
+    "Expert Magician 3Lv",
+    "Expert Magician 5Lv",
+    "Post-Skill Delay Level 1",
+    "Post-Skill Delay Level 3"
+   ],
+   "2": [
+    "Mettle Jewel 1Lv",
+    "Mettle Jewel 2Lv",
+    "Mettle Jewel 3Lv",
+    "Mettle Jewel 4Lv",
+    "Mettle Jewel 5Lv",
+    "Adamantine Jewel 1Lv",
+    "Adamantine Jewel 2Lv",
+    "Adamantine Jewel 3Lv",
+    "Adamantine Jewel 4Lv",
+    "Adamantine Jewel 5Lv",
+    "Magic Essence Jewel 1Lv",
+    "Magic Essence Jewel 2Lv",
+    "Magic Essence Jewel 3Lv",
+    "Magic Essence Jewel 4Lv",
+    "Magic Essence Jewel 5Lv",
+    "Master Archer Jewel 1Lv",
+    "Master Archer Jewel 2Lv",
+    "Master Archer Jewel 3Lv",
+    "Master Archer Jewel 4Lv",
+    "Master Archer Jewel 5Lv",
+    "Acute Jewel 1Lv",
+    "Acute Jewel 2Lv",
+    "Acute Jewel 3Lv",
+    "Acute Jewel 4Lv",
+    "Acute Jewel 5Lv",
+    "Tenacity Jewel 1Lv",
+    "Tenacity Jewel 2Lv",
+    "Tenacity Jewel 3Lv",
+    "Tenacity Jewel 4Lv",
+    "Tenacity Jewel 5Lv"
+   ]
+  },
+  "note": "NPC Elenor: ช่อง 4 สุ่ม/การันตี, ช่อง 3 การันตี Jewel อัพ Lv1-5 (หน้า GGT เขียน 'Mettle Lv. 1' ใช้ Mettle Jewel ให้ตรงกับ Jewel ตัวอื่น) · Affection Jewel ไม่มีในไฟล์ client GGT จึงยังไม่ได้ใส่"
+ },
+ {
+  "key": "wkm_lt_faw_lt",
+  "url": "https://ro.gnjoy.in.th/white-knight-mantle-lt-fallen-angel-wing-lt-enchant/",
+  "targets": [
+   "White Knight Mantle (All)-LT",
+   "Fallen Angel Wing-LT"
+  ],
+  "slots": {
+   "3": [
+    "Expert Archer 1Lv",
+    "Expert Archer 2Lv",
+    "Expert Archer 3Lv",
+    "Expert Archer 4Lv",
+    "Expert Archer 5Lv",
+    "Expert Fighter 1Lv",
+    "Expert Fighter 2Lv",
+    "Expert Fighter 3Lv",
+    "Expert Fighter 4Lv",
+    "Expert Fighter 5Lv",
+    "Expert Magician 1Lv",
+    "Expert Magician 2Lv",
+    "Expert Magician 3Lv",
+    "Expert Magician 4Lv",
+    "Expert Magician 5Lv",
+    "Rune of Strength Lv 1",
+    "Rune of Agility Lv 1",
+    "Rune of Vitality Lv 1",
+    "Rune of Intelligence Lv 1",
+    "Rune of Dexterity Lv 1",
+    "Rune of Luck Lv 1"
+   ],
+   "2": [
+    "Expert Archer 1Lv",
+    "Expert Archer 2Lv",
+    "Expert Archer 3Lv",
+    "Expert Archer 4Lv",
+    "Expert Archer 5Lv",
+    "Expert Fighter 1Lv",
+    "Expert Fighter 2Lv",
+    "Expert Fighter 3Lv",
+    "Expert Fighter 4Lv",
+    "Expert Fighter 5Lv",
+    "Expert Magician 1Lv",
+    "Expert Magician 2Lv",
+    "Expert Magician 3Lv",
+    "Expert Magician 4Lv",
+    "Expert Magician 5Lv"
+   ],
+   "1": [
+    "Spirit of Knight Lv.1",
+    "Spirit of Knight Lv.2",
+    "Spirit of Knight Lv.3",
+    "Spirit of Knight Lv.4",
+    "Spirit of Knight Lv.5",
+    "Spirit of Knight Lv.6",
+    "Spirit of Knight Lv.7"
+   ]
+  },
+  "note": "Gacha Enchanter: ช่อง 4 สุ่ม, ช่อง 3-2 การันตี, อัพเลเวลได้ (ช่อง 4-3 ถึง Lv5, ช่อง 2 ถึง Lv7)"
+ },
+ {
+  "key": "king_schmidt_insignia_slot2",
+  "url": "https://ro.gnjoy.in.th/guarantee-enchant-edda-glast-heim/",
+  "targets": [
+   "re:^King Schmidt's .*Insignia$"
+  ],
+  "merge": true,
+  "slots": {
+   "1": [
+    "Flash",
+    "Strong",
+    "Celestial Bow",
+    "Divine Power",
+    "Rigid",
+    "White Cloud"
+   ]
+  },
+  "note": "การันตีช่อง 2 (หน้า GGT บอกแค่ช่อง 2 — ช่อง 4/3 ยังไม่มีข้อมูล)"
  }
 ]

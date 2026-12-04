@@ -24,7 +24,7 @@ for r in rules:
             continue
         if rx.search(n) and not (no and no.search(n)):
             ids.append(int(k))
-    ids = sorted((set(ids) | set(r.get('ids', []))) - removed)
+    ids = sorted(i for i in (set(ids) | set(r.get('ids', []))) - removed if str(i) in items)   # items left out of items.json drop out
     out.append([r['name'], ids])
     rows += [[r['name'], i, items.get(str(i), {}).get('name', '?'), items.get(str(i), {}).get('loc', [''])[0]] for i in ids]
 json.dump({'series': out}, open(out_p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
