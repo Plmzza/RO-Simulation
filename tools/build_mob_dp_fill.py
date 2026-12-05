@@ -68,13 +68,15 @@ for k, lst in spawn['mobs'].items():
         o['vars'].append(int(k))
     else:
         o['self'] = True
+# monsters that only spawn on quest maps but are real fights: listed anyway (user, 2026-12-05)
+QUEST_PICK = {1423, 1428, 1435, 1446, 1479, 1480, 1522, 1566, 1580, 1887, 1888, 1933, 3451, 3452, 3490}
 cands = sorted(own)
 for mid in cands:
     s = mobs.get(str(mid)) or {'name': NAMES.get(mid, str(mid)), 'hp': 0, 'lv': 0, **{k: 0 for k in STATS}}   # not in the server mob_db
     maps = own[mid]['maps']
     if not maps:
         why['no spawn'] += 1; continue
-    if not any(spawn['zones'][mp][1] in ('field', 'dungeon', 'memorial') for mp in maps):
+    if mid not in QUEST_PICK and not any(spawn['zones'][mp][1] in ('field', 'dungeon', 'memorial') for mp in maps):
         why['other map'] += 1; continue
     d = dp(mid)
     ign = set(s.get('ignore') or []) | set((d or {}).get('ignoreDP') or [])

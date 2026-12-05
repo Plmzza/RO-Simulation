@@ -61,6 +61,8 @@ for k, m in mobs.items():
     cands += [strip(c) for c in cands]
     n = next((c.lower() for c in cands if c.lower() in have), None)
     if n: mobspr[str(bid)] = n
+for k, n in json.load(open(os.path.join(ROOT, 'tools', 'mob_sprite_map.json'), encoding='utf-8'))['map'].items():   # monsters the client lub does not list
+    if k not in mobspr and n.lower() in have: mobspr[k] = n.lower()
 
 key = lambda n: n if re.fullmatch(r'[a-z0-9_\-]+', n) else 'k' + hashlib.md5(n.encode('utf-8')).hexdigest()[:10]
 def get(n, ext):

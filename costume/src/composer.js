@@ -20,6 +20,39 @@ function isStandOrSit(action) {
   return motion === 0 || motion === 2; // 0 = Stand, 2 = Sit
 }
 
+// ACT layer colour [r, g, b, a]: the client multiplies every pixel by it (translucent auras, ghosts, glows).
+const _tintCache = new WeakMap();
+function tinted(canvas, tint) {
+  if (!canvas || !tint || (tint[0] === 255 && tint[1] === 255 && tint[2] === 255 && tint[3] === 255)) return canvas;
+  let m = _tintCache.get(canvas);
+  if (!m) { m = new Map(); _tintCache.set(canvas, m); }
+  const key = tint.join(',');
+  let c = m.get(key);
+  if (c) return c;
+  c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
+  const cx = c.getContext('2d');
+  const d = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+  const p = d.data, [tr, tg, tb, ta] = tint;
+  for (let i = 0; i < p.length; i += 4) {
+    if (!p[i + 3]) continue;
+    p[i] = (p[i] * tr) / 255; p[i + 1] = (p[i + 1] * tg) / 255; p[i + 2] = (p[i + 2] * tb) / 255; p[i + 3] = (p[i + 3] * ta) / 255;
+  }
+  cx.putImageData(d, 0, 0);
+  m.set(key, c);
+  return c;
+}
+// source-over of one ABGR pixel (Uint32 view of canvas data) on another
+function blendOver(dst, src, sa) {
+  const da = dst >>> 24;
+  const oa = sa + (da * (255 - sa)) / 255;
+  if (oa <= 0) return 0;
+  const ch = (sh) => {
+    const sc = (src >>> sh) & 255, dc = (dst >>> sh) & 255;
+    return Math.round((sc * sa + (dc * da * (255 - sa)) / 255) / oa) & 255;
+  };
+  return ((Math.round(oa) & 255) << 24 | ch(16) << 16 | ch(8) << 8 | ch(0)) >>> 0;
+}
+
 export class CharacterComposer {
   /**
    * @param {Object} [options]
@@ -52,7 +85,7 @@ export class CharacterComposer {
 
   drawTransformedSprite(ctx, img, s, palette, parentOffsetX, parentOffsetY) {
     const pal = palette || img.palette;
-    const imgCanvas = img.toCanvas(pal);
+    const imgCanvas = tinted(img.toCanvas(pal), s.tint);
     if (!imgCanvas) return;
 
     const srcCtx = imgCanvas.getContext('2d');
@@ -122,8 +155,11 @@ export class CharacterComposer {
 
         if (px >= 0 && px < img.width && py >= 0 && py < img.height) {
           const srcPix = srcPixels[py * img.width + px];
-          if ((srcPix & 0xff000000) !== 0) {
+          const sa = srcPix >>> 24;
+          if (sa === 255) {
             outPixels[rowOffset + x] = srcPix;
+          } else if (sa !== 0) {                 // translucent layer pixel: blend over what is already drawn
+            outPixels[rowOffset + x] = blendOver(outPixels[rowOffset + x], srcPix, sa);
           }
         }
       }
@@ -154,7 +190,7 @@ export class CharacterComposer {
       return;
     }
 
-    const imgCanvas = img.toCanvas(pal);
+    const imgCanvas = tinted(img.toCanvas(pal), s.tint);
     if (!imgCanvas) return;
 
     const mirrored = (s.flags & 1) !== 0;
